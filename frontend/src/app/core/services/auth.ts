@@ -1,4 +1,4 @@
-import { Injectable, isDevMode } from '@angular/core'; 
+import { Injectable, isDevMode } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, tap, catchError, throwError } from 'rxjs';
 
@@ -6,22 +6,22 @@ import { Observable, tap, catchError, throwError } from 'rxjs';
   providedIn: 'root'
 })
 export class AuthService {
-  
-  private apiUrl = isDevMode() 
-    ? 'http://localhost:8000/api/v1' 
+
+  private apiUrl = isDevMode()
+    ? 'http://127.0.0.1:8001/api/v1'
     : 'https://blackpenguin.ai/api/v1';
 
   constructor(private http: HttpClient) {}
 
   registerAdmin(userData: any): Observable<any> {
     const payload = {
-      full_name: userData.fullName, 
+      full_name: userData.fullName,
       email: userData.email,
       password: userData.password,
       role: 'admin',
       is_active: true
     };
-    
+
     return this.http.post(`${this.apiUrl}/auth/register`, payload).pipe(
       catchError(this.handleError)
     );
@@ -29,7 +29,7 @@ export class AuthService {
 
   login(credentials: any): Observable<any> {
     const formData = new URLSearchParams();
-    formData.set('username', credentials.email); 
+    formData.set('username', credentials.email);
     formData.set('password', credentials.password);
 
     return this.http.post(`${this.apiUrl}/auth/login`, formData.toString(), {
@@ -60,7 +60,7 @@ export class AuthService {
   logout() {
     localStorage.removeItem('bp_token');
     localStorage.removeItem('bp_role');
-    localStorage.removeItem('bp_name'); 
+    localStorage.removeItem('bp_name');
   }
 
   getToken(): string | null {

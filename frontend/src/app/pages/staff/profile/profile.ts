@@ -1,4 +1,4 @@
-import { Component, OnInit, isDevMode, ChangeDetectorRef } from '@angular/core'; 
+import { Component, OnInit, isDevMode, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
@@ -37,14 +37,14 @@ export class StaffProfileComponent implements OnInit {
   isPassError: boolean = false;
 
   constructor(
-    private http: HttpClient, 
+    private http: HttpClient,
     private translate: TranslateService,
     private cdr: ChangeDetectorRef // 🚀 Control directo del renderizado
   ) {}
 
   private get apiUrl() {
-    return isDevMode() 
-      ? 'http://localhost:8000/api/v1/auth/me' 
+    return isDevMode()
+      ? 'http://127.0.0.1:8001/api/v1/auth/me'
       : 'https://blackpenguin.ai/api/v1/auth/me';
   }
 
@@ -104,7 +104,7 @@ export class StaffProfileComponent implements OnInit {
 
         this.statusMessage = this.translate.instant('PROFILE_PAGE.MSG_SAVE_SUCCESS') || '¡Perfil actualizado exitosamente!';
         this.cdr.detectChanges();
-        
+
         setTimeout(() => {
           this.statusMessage = '';
           this.cdr.detectChanges();
@@ -130,8 +130,8 @@ export class StaffProfileComponent implements OnInit {
     this.passMessage = '';
     this.cdr.detectChanges();
 
-    const url = isDevMode() 
-      ? 'http://localhost:8000/api/v1/auth/change-password' 
+    const url = isDevMode()
+      ? 'http://127.0.0.1:8001/api/v1/auth/change-password'
       : 'https://blackpenguin.ai/api/v1/auth/change-password';
 
     this.http.put(url, {
@@ -144,7 +144,7 @@ export class StaffProfileComponent implements OnInit {
         this.passMessage = this.translate.instant('PROFILE_PAGE.MSG_PASS_SUCCESS') || '¡Contraseña actualizada exitosamente!';
         this.passForm = { current_password: '', new_password: '', confirm_password: '' };
         this.cdr.detectChanges();
-        
+
         setTimeout(() => {
           this.passMessage = '';
           this.cdr.detectChanges();

@@ -1,0 +1,325 @@
+app-conversation-phones {
+* {
+  box-sizing: border-box;
+}
+h2,
+p,
+figure {
+  margin: 0;
+}
+.conversation-section {
+  padding: 88px 0 72px;
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+.conversation-container {
+  width: min(1440px, calc(100% - 80px));
+  margin-inline: auto;
+}
+.conversation-heading {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 64px;
+  margin-bottom: 56px;
+}
+.eyebrow {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+h2 {
+  font-size: clamp(36px, 4.2vw, 60px);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  font-weight: 600;
+}
+h2 span {
+  color: #93600c;
+}
+.conversation-heading > p {
+  font-size: 20px;
+  line-height: 1.6;
+  color: #626267;
+  max-width: 540px;
+}
+.phone-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.phone-example {
+  min-width: 0;
+}
+figcaption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #626267;
+}
+figcaption strong {
+  color: #1d1d1f;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border: 1px solid #d4d4d8;
+  border-radius: 20px;
+}
+.phone {
+  width: 80%;
+  zoom: 0.8;
+  margin-inline: auto;
+  border: 6px solid #242426;
+  border-radius: 38px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 1px 0 2px #b4b4b7,
+    0 22px 36px -18px #0004;
+}
+.phone.android {
+  border-radius: 30px;
+  border-color: #36383b;
+}
+.phone-status {
+  height: 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 18px;
+  position: relative;
+  font-size: 10px;
+  font-weight: 600;
+}
+.camera {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 70px;
+  height: 19px;
+  border-radius: 18px;
+  background: #171719;
+  transform: translateX(-50%);
+}
+.android .camera {
+  width: 9px;
+  height: 9px;
+  top: 10px;
+}
+.chat-header {
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e4e4e6;
+  background: #fafafa;
+}
+.back {
+  font-size: 28px;
+  color: #666;
+}
+.contact-avatar {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #f7e9ce;
+  color: #785211;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 50%;
+}
+.chat-header > div {
+  min-width: 0;
+  flex: 1;
+}
+.chat-header strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+}
+.chat-header div > span {
+  display: block;
+  font-size: 8px;
+  margin-top: 4px;
+  color: #707075;
+}
+.chat-header svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #737378;
+  stroke-width: 1.4;
+  flex-shrink: 0;
+}
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 10px 16px;
+  min-height: 505px;
+}
+.chat-date {
+  align-self: center;
+  color: #77777c;
+  font-size: 9px;
+  margin-bottom: 2px;
+}
+.message {
+  align-self: flex-start;
+  max-width: 90%;
+  padding: 9px 10px;
+  background: #ededf0;
+  color: #252528;
+  border-radius: 14px 14px 14px 4px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.message.buyer {
+  align-self: flex-end;
+  background: #34774b;
+  color: white;
+  border-radius: 14px 14px 4px 14px;
+}
+.whatsapp .chat-thread {
+  background: #f0ede5;
+}
+.whatsapp .chat-header {
+  background: #fbfbfa;
+}
+.whatsapp .message {
+  background: #fff;
+  box-shadow: 0 1px 1px #0001;
+}
+.whatsapp .message.buyer {
+  background: #d8f4ce;
+  color: #203727;
+}
+.meeting-card {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  background: #fff7e8;
+  border: 1px solid #e7c680;
+  padding: 11px 9px;
+  border-radius: 12px;
+  margin-top: auto;
+}
+.meeting-check {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f2a517;
+  color: #171719;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+.meeting-card strong,
+.meeting-card span:not(.meeting-check),
+.meeting-card small {
+  display: block;
+}
+.meeting-card strong {
+  font-size: 11px;
+}
+.meeting-card div > span {
+  font-size: 11px;
+  margin-top: 5px;
+}
+.meeting-card small {
+  font-size: 9px;
+  color: #766342;
+  margin-top: 4px;
+}
+.chat-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: #fafafa;
+  color: #777;
+  font-size: 20px;
+}
+.composer-placeholder {
+  flex: 1;
+  border: 1px solid #dedee2;
+  border-radius: 18px;
+  padding: 7px 10px;
+  font-size: 10px;
+}
+.send {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #34774b;
+  color: white;
+  font-size: 16px;
+}
+.home-indicator {
+  height: 4px;
+  width: 32%;
+  margin: 3px auto 7px;
+  border-radius: 10px;
+  background: #242426;
+}
+.sample-note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #717177;
+  text-align: center;
+  margin-top: 32px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 1150px) {
+  .phone-grid {
+    grid-template-columns: repeat(2, minmax(0, 300px));
+    justify-content: center;
+    gap: 40px;
+  }
+  .message {
+    font-size: 12px;
+  }
+  .chat-thread {
+    min-height: 530px;
+  }
+}
+@media (max-width: 734px) {
+  .conversation-container {
+    width: calc(100% - 40px);
+  }
+  .conversation-section {
+    padding-block: 56px;
+  }
+  .conversation-heading {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+  .conversation-heading > p {
+    font-size: 18px;
+  }
+  .phone-grid {
+    grid-template-columns: minmax(0, 310px);
+    gap: 36px;
+  }
+}
+
+
+}

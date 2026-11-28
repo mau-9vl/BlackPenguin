@@ -1,18 +1,30 @@
-<div *ngIf="initialState === 'loading'" class="flex h-full items-center justify-center bg-[#050505] p-8 text-white">
-  <div class="w-full max-w-md animate-pulse space-y-4" role="status" aria-live="polite">
-    <div class="h-5 w-48 rounded bg-white/10"></div>
-    <div class="h-3 w-full rounded bg-white/5"></div>
-    <div class="h-3 w-4/5 rounded bg-white/5"></div>
-    <p class="pt-3 text-sm text-gray-400">Preparing Company Onboarding...</p>
-  </div>
+<div
+  *ngIf="initialState === 'loading'"
+  class="flex h-full items-center justify-center bg-[#050505] p-8 text-white"
+>
+  <app-onboarding-feedback
+    activity="loading"
+    title="Opening Company Onboarding"
+    class="w-full max-w-md"
+  ></app-onboarding-feedback>
 </div>
 
-<div *ngIf="initialState === 'error'" class="flex h-full items-center justify-center bg-[#050505] p-8 text-white">
+<div
+  *ngIf="initialState === 'error'"
+  class="flex h-full items-center justify-center bg-[#050505] p-8 text-white"
+>
   <section class="max-w-md rounded-2xl border border-red-500/20 bg-red-500/10 p-6 text-center">
     <span class="material-symbols-outlined text-3xl text-red-300">cloud_off</span>
     <h1 class="mt-3 text-lg font-semibold">Unable to load Company Onboarding</h1>
-    <p class="mt-2 text-sm text-gray-400">The service could not verify the onboarding state. Your saved data was not removed.</p>
-    <button (click)="retryInitialState()" class="mt-5 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-black">Retry</button>
+    <p class="mt-2 text-sm text-gray-400">
+      The service could not verify the onboarding state. Your saved data was not removed.
+    </p>
+    <button
+      (click)="retryInitialState()"
+      class="mt-5 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-black"
+    >
+      Retry
+    </button>
   </section>
 </div>
 
@@ -25,24 +37,67 @@
   (skip)="startConversation()"
 ></app-onboarding-welcome>
 
-<div *ngIf="initialState === 'ready' && !showWelcome" class="flex h-full w-full flex-col overflow-hidden bg-[#050505] font-sans text-white md:flex-row">
+<div
+  *ngIf="initialState === 'ready' && !showWelcome"
+  class="flex h-full w-full flex-col overflow-hidden bg-[#050505] font-sans text-white md:flex-row"
+>
   <section class="relative flex h-full min-w-0 flex-1 flex-col">
-    <p *ngIf="profile.completion.has_pending_changes" role="status" class="border-b border-secondary/20 bg-secondary/10 px-5 py-3 text-sm text-secondary">
-      Changes pending approval. Your previously approved Company Profile remains active. Review and approve this revision to publish the changes; your conversation history is preserved.
+    <p
+      *ngIf="profile.completion.has_pending_changes"
+      role="status"
+      class="border-b border-secondary/20 bg-secondary/10 px-5 py-3 text-sm text-secondary"
+    >
+      Changes pending approval. Your previously approved Company Profile remains active. Review and
+      approve this revision to publish the changes; your conversation history is preserved.
     </p>
-    <header class="z-10 flex items-center justify-between border-b border-white/5 bg-black/40 p-4 backdrop-blur-md md:p-6">
+    <header
+      class="z-10 flex items-center justify-between border-b border-white/5 bg-black/40 p-4 backdrop-blur-md md:p-6"
+    >
       <div>
         <h1 class="text-xl font-light tracking-tight md:text-2xl">
-          Artificial Intelligence (AI) Corporate <span class="font-medium text-secondary">Onboarding</span>
+          Artificial Intelligence (AI) Corporate
+          <span class="font-medium text-secondary">Onboarding</span>
         </h1>
         <p class="mt-1 text-xs text-gray-400">Set up and validate your corporate profile.</p>
       </div>
     </header>
 
-    <div #chatScroll class="z-10 flex flex-1 flex-col gap-6 overflow-y-auto p-4 scroll-smooth md:p-8">
-      <nav aria-label="Edit Company onboarding"><button type="button" (click)="openCompanyTask('team')">Company users</button><button type="button" (click)="openCompanyTask('documents')">Add documents</button><button type="button" (click)="openCompanyTask('location')">Country / city / timezone</button><button type="button" (click)="openCompanyTask('review')">Review / approve profile</button></nav>
-      <app-onboarding-location *ngIf="companyEditorTask==='location' && !cardDeferred('field:country')" scope="company" [entityId]="profile.company_id" [records]="profile.ui_deferrals || {}" (deferred)="deferralsSaved($event)" (saved)="companyLocationSaved()"></app-onboarding-location>
-<section *ngIf="deferredCards.length" class="rounded-xl border border-amber-400/30 p-4"><h2>Configurations saved for later</h2><p class="text-xs text-gray-400">Saved drafts are not approvals. Resume required items before final approval.</p><ng-container *ngFor="let key of deferredCards"><app-configure-later  scope="company" [entityId]="profile.company_id" [card]="key" [label]="deferredLabel(key)" [draft]="{}" [records]="profile.ui_deferrals || {}" (saved)="deferralsSaved($event)"></app-configure-later></ng-container></section>
+    <div
+      #chatScroll
+      class="z-10 flex flex-1 flex-col gap-6 overflow-y-auto p-4 scroll-smooth md:p-8"
+    >
+      <nav aria-label="Edit Company onboarding">
+        <button type="button" (click)="openCompanyTask('team')">Company users</button
+        ><button type="button" (click)="openCompanyTask('documents')">Add documents</button
+        ><button type="button" (click)="openCompanyTask('location')">
+          Country / city / timezone</button
+        ><button type="button" (click)="openCompanyTask('review')">Review / approve profile</button>
+      </nav>
+      <app-onboarding-location
+        *ngIf="companyEditorTask === 'location' && !cardDeferred('field:country')"
+        scope="company"
+        [entityId]="profile.company_id"
+        [records]="profile.ui_deferrals || {}"
+        (deferred)="deferralsSaved($event)"
+        (saved)="companyLocationSaved()"
+      ></app-onboarding-location>
+      <section *ngIf="deferredCards.length" class="rounded-xl border border-amber-400/30 p-4">
+        <h2>Configurations saved for later</h2>
+        <p class="text-xs text-gray-400">
+          Saved drafts are not approvals. Resume required items before final approval.
+        </p>
+        <ng-container *ngFor="let key of deferredCards"
+          ><app-configure-later
+            scope="company"
+            [entityId]="profile.company_id"
+            [card]="key"
+            [label]="deferredLabel(key)"
+            [draft]="{}"
+            [records]="profile.ui_deferrals || {}"
+            (saved)="deferralsSaved($event)"
+          ></app-configure-later
+        ></ng-container>
+      </section>
       <ng-container *ngFor="let msg of visibleMessages">
         <div
           class="flex w-full"
@@ -56,312 +111,934 @@
             <app-onboarding-ai-message
               [message]="msg"
               [active]="isActiveQuestion(msg)"
-              [disabled]="isAnalyzing || (isCompleted && !(msg.ui_payload?.field && profile.ui_deferrals?.['field:'+msg.ui_payload!.field]?.resumed)) || hasPendingReview"
+              [disabled]="
+                isAnalyzing ||
+                (isCompleted &&
+                  !(
+                    msg.ui_payload?.field &&
+                    profile.ui_deferrals?.['field:' + msg.ui_payload!.field]?.resumed
+                  )) ||
+                hasPendingReview
+              "
               (selected)="chooseAnswer($event, msg)"
-              (deferred)="deferSelection($event,msg)"
+              (deferred)="deferSelection($event, msg)"
               (custom)="writeCustomAnswer(msg)"
-            ><app-configure-later *ngIf="msg.ui_payload?.field != null && msg.ui_payload?.input_type !== 'final_approval' && !msg.ui_payload?.options?.includes('Provide later') && isActiveQuestion(msg) && msg.ui_payload?.input_type !== 'complete' && msg.ui_payload?.input_type !== 'deferred_review' && companyEditorTask !== 'location'" scope="company" [entityId]="profile.company_id" [card]="questionCard(msg.ui_payload!)" [label]="msg.ui_payload!.label" [draft]="{answer: prompt}" [records]="profile.ui_deferrals || {}" (saved)="deferralsSaved($event)"></app-configure-later></app-onboarding-ai-message>
+              ><app-configure-later
+                *ngIf="
+                  msg.ui_payload?.field != null &&
+                  msg.ui_payload?.input_type !== 'final_approval' &&
+                  !msg.ui_payload?.options?.includes('Provide later') &&
+                  isActiveQuestion(msg) &&
+                  msg.ui_payload?.input_type !== 'complete' &&
+                  msg.ui_payload?.input_type !== 'deferred_review' &&
+                  companyEditorTask !== 'location'
+                "
+                scope="company"
+                [entityId]="profile.company_id"
+                [card]="questionCard(msg.ui_payload!)"
+                [label]="msg.ui_payload!.label"
+                [draft]="{ answer: prompt }"
+                [records]="profile.ui_deferrals || {}"
+                (saved)="deferralsSaved($event)"
+              ></app-configure-later
+            ></app-onboarding-ai-message>
 
-            <div *ngIf="msg.media_evidence as media" class="ml-11 mt-2 max-w-sm rounded-xl border border-green-500/20 bg-green-500/[0.06] p-3">
+            <div
+              *ngIf="msg.media_evidence as media"
+              class="ml-11 mt-2 max-w-sm rounded-xl border border-green-500/20 bg-green-500/[0.06] p-3"
+            >
               <div class="flex items-center gap-3">
-                <img *ngIf="companyMediaUrls.get(media.asset_id) as preview" [src]="preview" [alt]="media.name" class="h-16 w-20 rounded-lg border border-white/10 bg-black/30 object-contain p-1" />
-                <div class="min-w-0"><p class="text-xs font-semibold text-green-300">Official Company logo</p><p class="mt-1 truncate text-[10px] text-gray-500">{{ media.name }}</p></div>
+                <img
+                  *ngIf="companyMediaUrls.get(media.asset_id) as preview"
+                  [src]="preview"
+                  [alt]="media.name"
+                  class="h-16 w-20 rounded-lg border border-white/10 bg-black/30 object-contain p-1"
+                />
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-green-300">Official Company logo</p>
+                  <p class="mt-1 truncate text-[10px] text-gray-500">{{ media.name }}</p>
+                </div>
               </div>
             </div>
           </div>
 
-          <div *ngIf="msg.sender === 'user'" class="flex max-w-[85%] flex-col items-end md:max-w-[80%]">
-          <span class="mb-1 mr-2 text-[10px] text-gray-500">{{ userName }}</span>
-          <div class="rounded-2xl rounded-tr-sm border border-white/10 bg-white/10 px-5 py-3 text-sm leading-relaxed">
-            {{ msg.content }}
-          </div>
-          <div *ngIf="msg.attachments.length" class="mt-2 flex flex-col items-end gap-1.5">
-            <ng-container *ngFor="let attachment of msg.attachments">
-              <a *ngIf="attachment.url && attachment.kind !== 'uploaded_file'" [href]="attachment.url" target="_blank" rel="noopener noreferrer" class="attachment-chip">
-                <span class="material-symbols-outlined text-[16px]">language</span><span class="truncate">{{ attachment.name }}</span>
-              </a>
-              <button *ngIf="attachment.kind === 'uploaded_file'" (click)="downloadAttachment(attachment)" [disabled]="!attachment.download_url" class="attachment-chip disabled:opacity-60">
-                <span class="material-symbols-outlined text-[16px]">description</span><span class="truncate">{{ attachment.name }}</span><span class="text-[9px] text-gray-500">{{ formatBytes(attachment.size_bytes) }}</span>
-              </button>
-            </ng-container>
-          </div>
-          <span class="mt-1.5 px-1 text-[10px] text-gray-500">
-            {{ msg.created_at | date: 'dd/MM/yyyy HH:mm' }}
-          </span>
+          <div
+            *ngIf="msg.sender === 'user'"
+            class="flex max-w-[85%] flex-col items-end md:max-w-[80%]"
+          >
+            <span class="mb-1 mr-2 text-[10px] text-gray-500">{{ userName }}</span>
+            <div
+              class="rounded-2xl rounded-tr-sm border border-white/10 bg-white/10 px-5 py-3 text-sm leading-relaxed"
+            >
+              {{ msg.content }}
+            </div>
+            <div *ngIf="msg.attachments.length" class="mt-2 flex flex-col items-end gap-1.5">
+              <ng-container *ngFor="let attachment of msg.attachments">
+                <a
+                  *ngIf="attachment.url && attachment.kind !== 'uploaded_file'"
+                  [href]="attachment.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="attachment-chip"
+                >
+                  <span class="material-symbols-outlined text-[16px]">language</span
+                  ><span class="truncate">{{ attachment.name }}</span>
+                </a>
+                <button
+                  *ngIf="attachment.kind === 'uploaded_file'"
+                  (click)="downloadAttachment(attachment)"
+                  [disabled]="!attachment.download_url"
+                  class="attachment-chip disabled:opacity-60"
+                >
+                  <span class="material-symbols-outlined text-[16px]">description</span
+                  ><span class="truncate">{{ attachment.name }}</span
+                  ><span class="text-[9px] text-gray-500">{{
+                    formatBytes(attachment.size_bytes)
+                  }}</span>
+                </button>
+              </ng-container>
+            </div>
+            <span class="mt-1.5 px-1 text-[10px] text-gray-500">
+              {{ msg.created_at | date: 'dd/MM/yyyy HH:mm' }}
+            </span>
           </div>
         </div>
         <ng-container *ngFor="let source of sourcesForMessage(msg.id); trackBy: trackSource">
-          <ng-container *ngTemplateOutlet="sourceReview; context: { $implicit: source }"></ng-container>
+          <ng-container
+            *ngTemplateOutlet="sourceReview; context: { $implicit: source }"
+          ></ng-container>
         </ng-container>
       </ng-container>
 
       <ng-container *ngFor="let source of unlinkedSources; trackBy: trackSource">
-        <ng-container *ngTemplateOutlet="sourceReview; context: { $implicit: source }"></ng-container>
+        <ng-container
+          *ngTemplateOutlet="sourceReview; context: { $implicit: source }"
+        ></ng-container>
       </ng-container>
 
       <ng-template #sourceReview let-source>
-<app-configure-later  scope="company" [entityId]="profile.company_id" [card]="'source:'+source.id" [label]="source.name" [draft]="sourceDraft(source)" [records]="profile.ui_deferrals || {}" (saved)="deferralsSaved($event)"></app-configure-later>
-<ng-container *ngIf="!cardDeferred('source:'+source.id)">
-      <section *ngIf="source.status === 'processing'" class="processing-source ml-11 max-w-3xl" role="status" aria-live="polite">
-        <span class="processing-source__spinner" aria-hidden="true"></span>
-        <div class="min-w-0">
-          <p class="text-xs font-semibold text-gray-200">{{ source.processing_detail || ('Analyzing ' + source.name + '…') }}</p>
-          <p class="mt-1 text-[10px] text-gray-500">Agent step: {{ (source.processing_stage || 'queued').replaceAll('_', ' ') }}. Results will appear automatically.</p>
-        </div>
-      </section>
-      <details
-        *ngIf="source.status !== 'processing'"
-        [open]="isSourceExpanded(source)"
-        (toggle)="onSourceToggle(source, $event)"
-        class="source-card ml-12 max-w-3xl rounded-xl border border-white/10 bg-white/[0.025] px-3 py-2"
-      >
-        <summary class="flex cursor-pointer list-none items-center gap-2 text-xs text-gray-300">
-          <span class="material-symbols-outlined text-[17px] text-secondary">{{ source.kind === 'uploaded_file' ? 'description' : 'language' }}</span>
-          <span class="min-w-0 flex-1 truncate">{{ source.name }}</span>
-          <span *ngIf="source.size_bytes" class="text-[10px] text-gray-500">{{ formatBytes(source.size_bytes) }}</span>
-          <span class="text-[9px] uppercase text-gray-600">{{ source.status }}</span>
-        </summary>
-        <div *ngIf="source.status === 'failed' || canUseAsOfficialWebsite(source)" class="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <p *ngIf="source.status === 'failed'" class="text-xs text-red-300">{{ source.error_message }}</p>
-          <div class="flex flex-wrap gap-2">
-            <button
-              *ngIf="canUseAsOfficialWebsite(source)"
-              (click)="useAsOfficialWebsite(source)"
-              [disabled]="savingWebsiteSourceIds.has(source.id)"
-              class="rounded-lg border border-secondary/40 px-3 py-1.5 text-[10px] font-semibold text-secondary hover:bg-secondary/10 disabled:opacity-50"
-            >
-              {{ savingWebsiteSourceIds.has(source.id) ? 'Saving...' : 'Use as official website' }}
-            </button>
-            <button *ngIf="source.url && source.status === 'failed'" (click)="retrySource(source)" class="rounded-lg border border-red-300/30 px-3 py-1.5 text-[10px] font-semibold text-red-200 hover:bg-red-500/10">Retry processing</button>
-          </div>
-        </div>
-        <p *ngIf="source.status === 'ready' && source.proposals.length === 0" class="mt-3 text-xs text-gray-400">No reliable company details were found.</p>
-        <div *ngIf="source.proposals.length" class="mt-3 space-y-3 border-t border-white/5 pt-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="text-[10px] font-semibold uppercase tracking-wider text-secondary">Review {{ source.proposals.length }} extracted proposal{{ source.proposals.length === 1 ? '' : 's' }}</p>
-            <button
-              *ngIf="unchangedPendingProposals(source).length"
-              type="button"
-              (click)="confirmAllUnchanged(source)"
-              [disabled]="confirmingSourceIds.has(source.id)"
-              class="rounded-lg border border-secondary/30 px-3 py-1.5 text-[10px] font-semibold text-secondary disabled:opacity-50"
-            >
-              {{ confirmingSourceIds.has(source.id) ? 'Confirming...' : 'Confirm all unchanged (' + unchangedPendingProposals(source).length + ')' }}
-            </button>
-          </div>
-          <div
-            *ngFor="let proposal of source.proposals; trackBy: trackProposal"
-            [attr.data-proposal-id]="proposal.id"
-            class="border-t border-white/5 py-3 first:border-t-0 first:pt-0 last:pb-0"
+        <app-configure-later
+          scope="company"
+          [entityId]="profile.company_id"
+          [card]="'source:' + source.id"
+          [label]="source.name"
+          [draft]="sourceDraft(source)"
+          [records]="profile.ui_deferrals || {}"
+          (saved)="deferralsSaved($event)"
+        ></app-configure-later>
+        <ng-container *ngIf="!cardDeferred('source:' + source.id)">
+          <section *ngIf="source.status === 'processing'" class="processing-source ml-11 max-w-3xl">
+            <app-onboarding-feedback
+              activity="processing"
+              [title]="source.processing_detail || 'Analyzing ' + source.name + '…'"
+              class="w-full"
+            ></app-onboarding-feedback>
+          </section>
+          <details
+            *ngIf="source.status !== 'processing'"
+            [open]="isSourceExpanded(source)"
+            (toggle)="onSourceToggle(source, $event)"
+            class="source-card ml-12 max-w-3xl rounded-xl border border-white/10 bg-white/[0.025] px-3 py-2"
           >
-            <div class="flex items-center justify-between gap-3">
-              <label class="text-xs font-semibold text-gray-200">{{ proposal.label }}</label>
-              <span class="proposal-status" [attr.data-status]="proposal.status">{{ proposal.status }}</span>
+            <summary class="flex cursor-pointer list-none items-center gap-2 text-xs text-gray-300">
+              <span class="material-symbols-outlined text-[17px] text-secondary">{{
+                source.kind === 'uploaded_file' ? 'description' : 'language'
+              }}</span>
+              <span class="min-w-0 flex-1 truncate">{{ source.name }}</span>
+              <span *ngIf="source.size_bytes" class="text-[10px] text-gray-500">{{
+                formatBytes(source.size_bytes)
+              }}</span>
+              <span class="text-[9px] uppercase text-gray-600">{{ source.status }}</span>
+            </summary>
+            <div
+              *ngIf="source.status === 'failed' || canUseAsOfficialWebsite(source)"
+              class="mt-3 flex flex-wrap items-center justify-between gap-3"
+            >
+              <p *ngIf="source.status === 'failed'" class="text-xs text-red-300">
+                {{ source.error_message }}
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  *ngIf="canUseAsOfficialWebsite(source)"
+                  (click)="useAsOfficialWebsite(source)"
+                  [disabled]="savingWebsiteSourceIds.has(source.id)"
+                  class="rounded-lg border border-secondary/40 px-3 py-1.5 text-[10px] font-semibold text-secondary hover:bg-secondary/10 disabled:opacity-50"
+                >
+                  {{
+                    savingWebsiteSourceIds.has(source.id) ? 'Saving...' : 'Use as official website'
+                  }}
+                </button>
+                <button
+                  *ngIf="source.url && source.status === 'failed'"
+                  (click)="retrySource(source)"
+                  class="rounded-lg border border-red-300/30 px-3 py-1.5 text-[10px] font-semibold text-red-200 hover:bg-red-500/10"
+                >
+                  Retry processing
+                </button>
+              </div>
             </div>
-            <textarea
-              [(ngModel)]="proposal.draftValue"
-              [disabled]="(proposal.status !== 'pending' && !proposal.editing) || proposal.submitting === true"
-              [rows]="isStructuredProposal(proposal) ? 4 : 2"
-              class="mt-2 w-full resize-y rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs leading-5 text-white outline-none focus:border-secondary/60 disabled:opacity-60"
-            ></textarea>
-            <p class="mt-2 text-[11px] text-gray-400">Source: {{source.name}} · {{proposal.status === 'pending' ? 'Extracted suggestion — review required' : 'Reviewed value'}}</p>
-            <p *ngIf="proposal.evidence" class="mt-2 text-[11px] leading-relaxed text-gray-500">
-              {{ proposal.evidence }}
+            <p
+              *ngIf="source.status === 'ready' && source.proposals.length === 0"
+              class="mt-3 text-xs text-gray-400"
+            >
+              No reliable company details were found.
             </p>
-            <p *ngIf="proposal.errorMessage" class="mt-2 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-[11px] text-red-200">
-              {{ proposal.errorMessage }}
-            </p>
-            <div *ngIf="proposal.status === 'pending'" class="mt-3 flex flex-wrap gap-2">
-              <button (click)="decideProposal(source, proposal, 'confirm')" [disabled]="proposal.submitting === true" class="proposal-action primary disabled:opacity-50">
-                Save and confirm
-              </button>
+            <div
+              *ngIf="source.proposals.length"
+              class="mt-3 space-y-3 border-t border-white/5 pt-3"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-secondary">
+                  Review {{ source.proposals.length }} extracted proposal{{
+                    source.proposals.length === 1 ? '' : 's'
+                  }}
+                </p>
+                <button
+                  *ngIf="unchangedPendingProposals(source).length"
+                  type="button"
+                  (click)="confirmAllUnchanged(source)"
+                  [disabled]="confirmingSourceIds.has(source.id)"
+                  class="rounded-lg border border-secondary/30 px-3 py-1.5 text-[10px] font-semibold text-secondary disabled:opacity-50"
+                >
+                  {{
+                    confirmingSourceIds.has(source.id)
+                      ? 'Confirming...'
+                      : 'Confirm all unchanged (' + unchangedPendingProposals(source).length + ')'
+                  }}
+                </button>
+              </div>
+              <div
+                *ngFor="let proposal of source.proposals; trackBy: trackProposal"
+                [attr.data-proposal-id]="proposal.id"
+                class="border-t border-white/5 py-3 first:border-t-0 first:pt-0 last:pb-0"
+              >
+                <div class="flex items-center justify-between gap-3">
+                  <label class="text-xs font-semibold text-gray-200">{{ proposal.label }}</label>
+                  <span class="proposal-status" [attr.data-status]="proposal.status">{{
+                    proposal.status
+                  }}</span>
+                </div>
+                <textarea
+                  [(ngModel)]="proposal.draftValue"
+                  [disabled]="
+                    (proposal.status !== 'pending' && !proposal.editing) ||
+                    proposal.submitting === true
+                  "
+                  [rows]="isStructuredProposal(proposal) ? 4 : 2"
+                  class="mt-2 w-full resize-y rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs leading-5 text-white outline-none focus:border-secondary/60 disabled:opacity-60"
+                ></textarea>
+                <p class="mt-2 text-[11px] text-gray-400">
+                  Source: {{ source.name }} ·
+                  {{
+                    proposal.status === 'pending'
+                      ? 'Extracted suggestion — review required'
+                      : 'Reviewed value'
+                  }}
+                </p>
+                <p *ngIf="proposal.evidence" class="mt-2 text-[11px] leading-relaxed text-gray-500">
+                  {{ proposal.evidence }}
+                </p>
+                <p
+                  *ngIf="proposal.errorMessage"
+                  class="mt-2 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-[11px] text-red-200"
+                >
+                  {{ proposal.errorMessage }}
+                </p>
+                <div *ngIf="proposal.status === 'pending'" class="mt-3 flex flex-wrap gap-2">
+                  <button
+                    (click)="decideProposal(source, proposal, 'confirm')"
+                    [disabled]="proposal.submitting === true"
+                    class="proposal-action primary disabled:opacity-50"
+                  >
+                    Save and confirm
+                  </button>
 
-              <button (click)="decideProposal(source, proposal, 'reject')" [disabled]="proposal.submitting === true" class="proposal-action danger disabled:opacity-50">
-                Reject
-              </button>
+                  <button
+                    (click)="decideProposal(source, proposal, 'reject')"
+                    [disabled]="proposal.submitting === true"
+                    class="proposal-action danger disabled:opacity-50"
+                  >
+                    Reject
+                  </button>
+                </div>
+                <div
+                  *ngIf="proposal.status === 'corrected' && !proposal.editing"
+                  class="mt-3 flex flex-wrap items-center gap-2"
+                >
+                  <button
+                    type="button"
+                    (click)="editProposalRevision(source, proposal)"
+                    class="proposal-action"
+                  >
+                    Re-edit
+                  </button>
+                  <span class="text-[10px] text-gray-500"
+                    >Revision {{ proposal.revision || 1 }}</span
+                  >
+                </div>
+                <div
+                  *ngIf="proposal.status === 'corrected' && proposal.editing"
+                  class="mt-3 flex flex-wrap gap-2"
+                >
+                  <button
+                    type="button"
+                    (click)="saveProposalRevision(source, proposal)"
+                    [disabled]="proposal.submitting === true"
+                    class="proposal-action primary disabled:opacity-50"
+                  >
+                    {{ proposal.submitting ? 'Saving...' : 'Save revision' }}
+                  </button>
+                  <button
+                    type="button"
+                    (click)="cancelProposalRevision(source, proposal)"
+                    [disabled]="proposal.submitting === true"
+                    class="proposal-action disabled:opacity-50"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
             </div>
-            <div *ngIf="proposal.status === 'corrected' && !proposal.editing" class="mt-3 flex flex-wrap items-center gap-2">
-              <button type="button" (click)="editProposalRevision(source, proposal)" class="proposal-action">Re-edit</button>
-              <span class="text-[10px] text-gray-500">Revision {{ proposal.revision || 1 }}</span>
-            </div>
-            <div *ngIf="proposal.status === 'corrected' && proposal.editing" class="mt-3 flex flex-wrap gap-2">
-              <button type="button" (click)="saveProposalRevision(source, proposal)" [disabled]="proposal.submitting === true" class="proposal-action primary disabled:opacity-50">{{ proposal.submitting ? 'Saving...' : 'Save revision' }}</button>
-              <button type="button" (click)="cancelProposalRevision(source, proposal)" [disabled]="proposal.submitting === true" class="proposal-action disabled:opacity-50">Cancel</button>
-            </div>
-          </div>
-        </div>
-      </details>
-</ng-container>
+          </details>
+        </ng-container>
       </ng-template>
 
-      <app-review-card *ngIf="currentStage === 'enrichment' && !cardDeferred('enrichment')" title="Public contact information" status="Pending review" summary="Confirm public email, phone and social profiles; user login information is separate.">
-      <div class="flex max-w-3xl gap-4" data-active-onboarding-step="true">
-<app-configure-later  scope="company" [entityId]="profile.company_id" [card]="'enrichment'" [label]="'enrichment'" [draft]="publicPresenceDraft()" [records]="profile.ui_deferrals || {}" (saved)="deferralsSaved($event)"></app-configure-later>
-        <div class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-secondary/50 bg-secondary/20">
-          <span class="material-symbols-outlined text-[18px] text-secondary">contact_phone</span>
-        </div>
-        <section class="w-full rounded-2xl rounded-tl-sm border border-white/10 bg-white/5 p-4 md:p-5">
-          <h2 class="text-sm font-semibold text-white">Public contact information and social media</h2>
-          <p class="mt-1 text-xs leading-relaxed text-gray-400">The information already confirmed from the website is preserved. Complete only the missing channels, or edit a confirmed value if needed.</p>
-          <form (ngSubmit)="savePublicPresence()" class="mt-4 space-y-2">
-            <div *ngIf="isPublicPresenceResolved('public_contact_emails') && !shouldEditPublicPresence('public_contact_emails')" class="flex items-start gap-3 rounded-lg border border-green-500/20 bg-green-500/[0.06] px-3 py-2"><span class="material-symbols-outlined text-base text-green-400">mail</span><div class="min-w-0 flex-1"><p class="text-[9px] font-bold uppercase tracking-wider text-green-400">Confirmed emails</p><p class="mt-1 break-words text-xs text-gray-200">{{ publicEmails }}</p></div><button type="button" (click)="editPublicPresence('public_contact_emails')" class="text-[10px] text-secondary">Edit</button></div>
-            <div *ngIf="shouldEditPublicPresence('public_contact_emails')"><input name="public_emails" [(ngModel)]="publicEmails" (ngModelChange)="markPublicPresenceDirty('public_contact_emails')" type="text" placeholder="Public emails, e.g. info@example.com" class="w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs outline-none focus:border-secondary/50" [class.border-red-400/60]="!!publicPresenceFieldError('public_contact_emails')"><p *ngIf="publicPresenceFieldError('public_contact_emails')" class="field-error">{{ publicPresenceFieldError('public_contact_emails') }}</p></div>
-            <div *ngIf="isPublicPresenceResolved('public_contact_phones') && !shouldEditPublicPresence('public_contact_phones')" class="flex items-start gap-3 rounded-lg border border-green-500/20 bg-green-500/[0.06] px-3 py-2"><span class="material-symbols-outlined text-base text-green-400">call</span><div class="min-w-0 flex-1"><p class="text-[9px] font-bold uppercase tracking-wider text-green-400">Confirmed phones</p><p class="mt-1 break-words text-xs text-gray-200">{{ publicPhones }}</p></div><button type="button" (click)="editPublicPresence('public_contact_phones')" class="text-[10px] text-secondary">Edit</button></div>
-            <div *ngIf="shouldEditPublicPresence('public_contact_phones')"><input name="public_phones" [(ngModel)]="publicPhones" (ngModelChange)="markPublicPresenceDirty('public_contact_phones')" type="text" placeholder="Public phone numbers" class="w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs outline-none focus:border-secondary/50" [class.border-red-400/60]="!!publicPresenceFieldError('public_contact_phones')"><p *ngIf="publicPresenceFieldError('public_contact_phones')" class="field-error">{{ publicPresenceFieldError('public_contact_phones') }}</p></div>
-            <div *ngIf="isPublicPresenceResolved('corporate_social_profiles') && !shouldEditPublicPresence('corporate_social_profiles')" class="flex items-start gap-3 rounded-lg border border-green-500/20 bg-green-500/[0.06] px-3 py-2"><span class="material-symbols-outlined text-base text-green-400">share</span><div class="min-w-0 flex-1"><p class="text-[9px] font-bold uppercase tracking-wider text-green-400">Confirmed social profiles</p><p class="mt-1 break-words text-xs text-gray-200">{{ socialProfiles }}</p></div><button type="button" (click)="editPublicPresence('corporate_social_profiles')" class="text-[10px] text-secondary">Edit</button></div>
-            <div *ngIf="shouldEditPublicPresence('corporate_social_profiles')"><textarea name="social_profiles" [(ngModel)]="socialProfiles" (ngModelChange)="markPublicPresenceDirty('corporate_social_profiles')" rows="2" placeholder="Official LinkedIn, Instagram, Facebook, X, YouTube, or TikTok URLs" class="w-full resize-y rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs outline-none focus:border-secondary/50" [class.border-red-400/60]="!!publicPresenceFieldError('corporate_social_profiles')"></textarea><p *ngIf="publicPresenceFieldError('corporate_social_profiles')" class="field-error">{{ publicPresenceFieldError('corporate_social_profiles') }}</p></div>
-            <p *ngIf="publicPresenceErrorCount" class="form-help" role="status"><span class="material-symbols-outlined text-sm">info</span>{{ publicPresenceResolvedCount ? 'Other channels are optional. Add a valid value or keep the channels already confirmed.' : 'Enter at least one valid public channel and correct the highlighted fields.' }}</p>
-            <div class="flex items-center gap-3 pt-1">
-              <button [disabled]="!canSavePublicPresence" [title]="canSavePublicPresence ? '' : 'Enter at least one valid public channel.'" class="rounded-lg bg-secondary px-3 py-2 text-[10px] font-semibold text-black disabled:cursor-not-allowed disabled:opacity-40">{{ publicPresenceSaving ? 'Saving...' : (publicPresenceErrorCount ? 'Complete valid information' : 'Save public information') }}</button>
-              <button *ngIf="canKeepConfirmedChannels" type="button" (click)="keepConfirmedChannels()" class="rounded-lg border border-secondary/30 px-3 py-2 text-xs text-secondary">Keep confirmed channels and continue</button>
-              <span *ngIf="publicPresenceSaved" class="text-[10px] text-green-400">Saved</span>
-
-            </div>
-          </form>
-          <p *ngIf="publicPresenceError" class="mt-3 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-[10px] text-red-200">{{ publicPresenceError }}</p>
-        </section>
-      </div>
-
-      </app-review-card>
-      <app-review-card *ngIf="(currentStage === 'team' || companyEditorTask === 'team') && !cardDeferred('team')" title="Company users" status="Team setup" [summary]="team.members.length + ' saved user(s). Default access: all current and future Projects, unless selected exceptions apply.'">
-      <div class="flex max-w-3xl gap-4" data-active-onboarding-step="true">
-<app-configure-later  scope="company" [entityId]="profile.company_id" [card]="'team'" [label]="'team'" [draft]="teamInvite" [records]="profile.ui_deferrals || {}" (saved)="deferralsSaved($event)"></app-configure-later>
-        <div class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-secondary/50 bg-secondary/20">
-          <span class="material-symbols-outlined text-[18px] text-secondary">group_add</span>
-        </div>
-        <section class="w-full rounded-2xl rounded-tl-sm border border-white/10 bg-white/5 p-4 md:p-5">
-          <p class="mb-2 text-[9px] font-semibold uppercase tracking-wider text-secondary">Step 2 of 4 · Team</p>
-          <h2 class="text-sm font-semibold text-white">Set up company users</h2>
-          <p class="mt-1 text-xs leading-relaxed text-gray-400">Create Company users here or later in Team / Users. Project onboarding assigns existing users; it does not create them. User login emails are separate from the company's public contact information.</p>
-          <p class="mt-2 text-xs leading-relaxed text-gray-400">By default, users have access to all current and future Projects; Sales and Marketing participation follows their role. The Administrator has both capabilities. Choose Selected Projects for exceptions or edit them later in Team / Users.</p>
-          <div *ngIf="team.administrator" class="mt-4 rounded-xl border border-green-500/20 bg-green-500/5 p-3 text-xs">
-            <span class="font-semibold text-green-300">Company administrator</span>
-            <span class="mt-1 block text-gray-300">{{ team.administrator.first_name }} {{ team.administrator.last_name }}</span>
-            <span class="block text-gray-500">{{ team.administrator.email }}</span>
+      <app-review-card
+        *ngIf="currentStage === 'enrichment' && !cardDeferred('enrichment')"
+        title="Public contact information"
+        status="Pending review"
+        summary="Confirm public email, phone and social profiles; user login information is separate."
+      >
+        <div class="flex max-w-3xl gap-4" data-active-onboarding-step="true">
+          <app-configure-later
+            scope="company"
+            [entityId]="profile.company_id"
+            [card]="'enrichment'"
+            [label]="'enrichment'"
+            [draft]="publicPresenceDraft()"
+            [records]="profile.ui_deferrals || {}"
+            (saved)="deferralsSaved($event)"
+          ></app-configure-later>
+          <div
+            class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-secondary/50 bg-secondary/20"
+          >
+            <span class="material-symbols-outlined text-[18px] text-secondary">contact_phone</span>
           </div>
-          <div *ngIf="team.members.length" class="mt-3 space-y-2">
-            <div *ngFor="let member of team.members" class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-xs">
-              <div class="min-w-0">
-                <span class="block truncate text-gray-200">{{ member.first_name }} {{ member.last_name }}</span>
-                <span class="block truncate text-[10px] text-gray-500">{{ member.email }}</span>
-                <span class="mt-1 block text-[9px] font-semibold uppercase tracking-wider"
-                  [ngClass]="member.auth_status === 'active' ? 'text-green-400' : (member.auth_status === 'provisioning_failed' ? 'text-red-300' : 'text-amber-300')">
-                  {{ teamMemberStatusLabel(member) }}
-                </span>
-                <span *ngIf="member.invitation_error_message" class="mt-1 block max-w-md text-[9px] leading-relaxed text-red-200">{{ member.invitation_error_message }}</span>
+          <section
+            class="w-full rounded-2xl rounded-tl-sm border border-white/10 bg-white/5 p-4 md:p-5"
+          >
+            <h2 class="text-sm font-semibold text-white">
+              Public contact information and social media
+            </h2>
+            <p class="mt-1 text-xs leading-relaxed text-gray-400">
+              The information already confirmed from the website is preserved. Complete only the
+              missing channels, or edit a confirmed value if needed.
+            </p>
+            <form (ngSubmit)="savePublicPresence()" class="mt-4 space-y-2">
+              <div
+                *ngIf="
+                  isPublicPresenceResolved('public_contact_emails') &&
+                  !shouldEditPublicPresence('public_contact_emails')
+                "
+                class="flex items-start gap-3 rounded-lg border border-green-500/20 bg-green-500/[0.06] px-3 py-2"
+              >
+                <span class="material-symbols-outlined text-base text-green-400">mail</span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-[9px] font-bold uppercase tracking-wider text-green-400">
+                    Confirmed emails
+                  </p>
+                  <p class="mt-1 break-words text-xs text-gray-200">{{ publicEmails }}</p>
+                </div>
+                <button
+                  type="button"
+                  (click)="editPublicPresence('public_contact_emails')"
+                  class="text-[10px] text-secondary"
+                >
+                  Edit
+                </button>
               </div>
-              <span class="rounded-full bg-secondary/10 px-2 py-1 text-[9px] font-semibold uppercase text-secondary">{{ member.role === 'mkt' ? 'Marketing' : member.role }}</span>
-              <div *ngIf="member.auth_status === 'provisioning_failed'" class="flex shrink-0 gap-2">
-                <button type="button" (click)="resendTeamMember(member.id)" [disabled]="teamMemberBusyIds.has(member.id)" class="rounded-lg border border-secondary/30 px-2 py-1 text-[9px] font-semibold text-secondary disabled:opacity-40">Resend</button>
-                <button type="button" (click)="revokeTeamMember(member.id)" [disabled]="teamMemberBusyIds.has(member.id)" class="rounded-lg border border-red-500/30 px-2 py-1 text-[9px] font-semibold text-red-300 disabled:opacity-40">Remove</button>
+              <div *ngIf="shouldEditPublicPresence('public_contact_emails')">
+                <input
+                  name="public_emails"
+                  [(ngModel)]="publicEmails"
+                  (ngModelChange)="markPublicPresenceDirty('public_contact_emails')"
+                  type="text"
+                  placeholder="Public emails, e.g. info@example.com"
+                  class="w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs outline-none focus:border-secondary/50"
+                  [class.border-red-400/60]="!!publicPresenceFieldError('public_contact_emails')"
+                />
+                <p *ngIf="publicPresenceFieldError('public_contact_emails')" class="field-error">
+                  {{ publicPresenceFieldError('public_contact_emails') }}
+                </p>
               </div>
-            </div>
-          </div>
-          <form (ngSubmit)="inviteTeamMember()" class="mt-4 space-y-2">
-            <p *ngIf="teamInviteAttempted && teamInviteErrorCount" class="form-help" role="status"><span class="material-symbols-outlined text-sm">info</span>Complete {{ teamInviteErrorCount }} required field{{ teamInviteErrorCount === 1 ? '' : 's' }} to add the user.</p>
-            <p *ngIf="teamSuccess" class="rounded-lg border border-green-500/25 bg-green-500/10 px-3 py-2 text-[10px] text-green-300" role="status">{{ teamSuccess }}</p>
-            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <label class="field-label">First name *<input name="team_first_name" [(ngModel)]="teamInvite.first_name" required placeholder="First name" class="form-input" [class.form-input-invalid]="teamInviteAttempted && !!teamInviteErrors['first_name']"><span *ngIf="teamInviteAttempted && teamInviteErrors['first_name']" class="field-error">{{ teamInviteErrors['first_name'] }}</span></label>
-              <label class="field-label">Last name *<input name="team_last_name" [(ngModel)]="teamInvite.last_name" required placeholder="Last name" class="form-input" [class.form-input-invalid]="teamInviteAttempted && !!teamInviteErrors['last_name']"><span *ngIf="teamInviteAttempted && teamInviteErrors['last_name']" class="field-error">{{ teamInviteErrors['last_name'] }}</span></label>
-            </div>
-            <label class="field-label">Email address *<input name="team_email" [(ngModel)]="teamInvite.email" required type="email" placeholder="name@example.com" class="form-input" [class.form-input-invalid]="teamInviteAttempted && !!teamInviteErrors['email']"><span *ngIf="teamInviteAttempted && teamInviteErrors['email']" class="field-error">{{ teamInviteErrors['email'] }}</span></label>
-            <p class="rounded-lg border border-secondary/15 bg-secondary/5 p-3 text-[10px] text-gray-300">A secure Firebase activation link will be sent. Work and personal email addresses are accepted, and the user creates their own password.</p>
-            <select name="team_role" [(ngModel)]="teamInvite.role" class="w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs outline-none focus:border-secondary/50">
-              <option value="assistant">Assistant</option>
-              <option value="mkt">Marketing</option>
-              <option value="sales">Sales</option>
-            </select>
-            <div class="rounded-lg border border-white/10 bg-black/20 p-3 space-y-2">
-              <label class="field-label">Timezone</label>
-              <app-timezone-select [value]="teamInvite.timezone || companyTimezone" (valueChange)="teamInvite.timezone = $event" ariaLabel="Team member timezone"></app-timezone-select>
-              <span class="text-[10px] text-gray-500">Defaults to the Company timezone ({{ companyTimezone }}).</span>
-              <p class="text-[10px] text-gray-500">Preselected from this device. The exact IANA timezone is saved.</p>
-            </div>
-            <div class="rounded-lg border border-white/10 bg-black/20 p-3 space-y-2">
-              <p class="field-label">Project access</p>
-              <label class="flex gap-2 text-xs"><input type="radio" name="team_project_scope" [(ngModel)]="teamInvite.project_access_scope" value="all" class="accent-secondary"> All current and future Projects</label>
-              <label class="flex gap-2 text-xs"><input type="radio" name="team_project_scope" [(ngModel)]="teamInvite.project_access_scope" value="selected" class="accent-secondary"> Selected Projects</label>
-              <div *ngIf="teamInvite.project_access_scope === 'selected'" class="grid gap-2 sm:grid-cols-2"><label *ngFor="let project of teamProjects" class="flex items-center gap-2 rounded border border-white/10 p-2 text-[10px]"><input type="checkbox" [checked]="teamProjectSelected(project.id)" (change)="toggleTeamProject(project.id, $any($event.target).checked)" class="accent-secondary">{{ project.name }}</label></div>
-              <span *ngIf="teamInviteAttempted && teamInviteErrors['project_ids']" class="field-error">{{ teamInviteErrors['project_ids'] }}</span>
-            </div>
-            <div class="flex flex-wrap gap-2 pt-1">
-              <button [disabled]="teamSaving" class="rounded-lg bg-secondary px-3 py-2 text-[10px] font-semibold text-black disabled:cursor-not-allowed disabled:opacity-40">{{ teamSavingAction === 'add' ? 'Sending...' : 'Send invitation' }}</button>
-            </div>
-          </form>
-          <button type="button" (click)="continueTeamSetup()" [disabled]="teamSaving" class="mt-3 rounded-lg border border-secondary/30 px-3 py-2 text-[10px] font-semibold text-secondary disabled:opacity-50">
-            {{ teamSavingAction === 'continue' ? 'Saving team setup...' : 'Save team setup and continue' }}
-          </button>
-          <p *ngIf="teamError" class="mt-3 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-[10px] text-red-200">{{ teamError }}</p>
-          <a routerLink="/app/users" class="mt-3 inline-flex text-[10px] font-semibold text-secondary hover:underline">Manage all users</a>
-        </section>
-      </div>
-
+              <div
+                *ngIf="
+                  isPublicPresenceResolved('public_contact_phones') &&
+                  !shouldEditPublicPresence('public_contact_phones')
+                "
+                class="flex items-start gap-3 rounded-lg border border-green-500/20 bg-green-500/[0.06] px-3 py-2"
+              >
+                <span class="material-symbols-outlined text-base text-green-400">call</span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-[9px] font-bold uppercase tracking-wider text-green-400">
+                    Confirmed phones
+                  </p>
+                  <p class="mt-1 break-words text-xs text-gray-200">{{ publicPhones }}</p>
+                </div>
+                <button
+                  type="button"
+                  (click)="editPublicPresence('public_contact_phones')"
+                  class="text-[10px] text-secondary"
+                >
+                  Edit
+                </button>
+              </div>
+              <div *ngIf="shouldEditPublicPresence('public_contact_phones')">
+                <input
+                  name="public_phones"
+                  [(ngModel)]="publicPhones"
+                  (ngModelChange)="markPublicPresenceDirty('public_contact_phones')"
+                  type="text"
+                  placeholder="Public phone numbers"
+                  class="w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs outline-none focus:border-secondary/50"
+                  [class.border-red-400/60]="!!publicPresenceFieldError('public_contact_phones')"
+                />
+                <p *ngIf="publicPresenceFieldError('public_contact_phones')" class="field-error">
+                  {{ publicPresenceFieldError('public_contact_phones') }}
+                </p>
+              </div>
+              <div
+                *ngIf="
+                  isPublicPresenceResolved('corporate_social_profiles') &&
+                  !shouldEditPublicPresence('corporate_social_profiles')
+                "
+                class="flex items-start gap-3 rounded-lg border border-green-500/20 bg-green-500/[0.06] px-3 py-2"
+              >
+                <span class="material-symbols-outlined text-base text-green-400">share</span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-[9px] font-bold uppercase tracking-wider text-green-400">
+                    Confirmed social profiles
+                  </p>
+                  <p class="mt-1 break-words text-xs text-gray-200">{{ socialProfiles }}</p>
+                </div>
+                <button
+                  type="button"
+                  (click)="editPublicPresence('corporate_social_profiles')"
+                  class="text-[10px] text-secondary"
+                >
+                  Edit
+                </button>
+              </div>
+              <div *ngIf="shouldEditPublicPresence('corporate_social_profiles')">
+                <textarea
+                  name="social_profiles"
+                  [(ngModel)]="socialProfiles"
+                  (ngModelChange)="markPublicPresenceDirty('corporate_social_profiles')"
+                  rows="2"
+                  placeholder="Official LinkedIn, Instagram, Facebook, X, YouTube, or TikTok URLs"
+                  class="w-full resize-y rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs outline-none focus:border-secondary/50"
+                  [class.border-red-400/60]="
+                    !!publicPresenceFieldError('corporate_social_profiles')
+                  "
+                ></textarea>
+                <p
+                  *ngIf="publicPresenceFieldError('corporate_social_profiles')"
+                  class="field-error"
+                >
+                  {{ publicPresenceFieldError('corporate_social_profiles') }}
+                </p>
+              </div>
+              <p *ngIf="publicPresenceErrorCount" class="form-help" role="status">
+                <span class="material-symbols-outlined text-sm">info</span
+                >{{
+                  publicPresenceResolvedCount
+                    ? 'Other channels are optional. Add a valid value or keep the channels already confirmed.'
+                    : 'Enter at least one valid public channel and correct the highlighted fields.'
+                }}
+              </p>
+              <div class="flex items-center gap-3 pt-1">
+                <button
+                  [disabled]="!canSavePublicPresence"
+                  [title]="canSavePublicPresence ? '' : 'Enter at least one valid public channel.'"
+                  class="rounded-lg bg-secondary px-3 py-2 text-[10px] font-semibold text-black disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  {{
+                    publicPresenceSaving
+                      ? 'Saving...'
+                      : publicPresenceErrorCount
+                        ? 'Complete valid information'
+                        : 'Save public information'
+                  }}
+                </button>
+                <button
+                  *ngIf="canKeepConfirmedChannels"
+                  type="button"
+                  (click)="keepConfirmedChannels()"
+                  class="rounded-lg border border-secondary/30 px-3 py-2 text-xs text-secondary"
+                >
+                  Keep confirmed channels and continue
+                </button>
+                <span *ngIf="publicPresenceSaved" class="text-[10px] text-green-400">Saved</span>
+              </div>
+            </form>
+            <p
+              *ngIf="publicPresenceError"
+              class="mt-3 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-[10px] text-red-200"
+            >
+              {{ publicPresenceError }}
+            </p>
+          </section>
+        </div>
       </app-review-card>
-      <app-review-card *ngIf="currentStage === 'logo_review' && !cardDeferred('field:company_logo')" title="Company logo" status="Pending confirmation" summary="Choose, upload or configure the official image later.">
-      <div class="flex max-w-3xl gap-4" data-testid="company-logo-step" data-active-onboarding-step="true">
-<app-configure-later  scope="company" [entityId]="profile.company_id" [card]="'field:company_logo'" [label]="'logo review'" [draft]="{selectedLogoId: selectedLogoId}" [records]="profile.ui_deferrals || {}" (saved)="deferralsSaved($event)"></app-configure-later>
-        <div class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-secondary/50 bg-secondary/20"><span class="material-symbols-outlined text-[18px] text-secondary">image</span></div>
-        <section class="w-full rounded-2xl rounded-tl-sm border border-white/10 bg-white/5 p-4 md:p-5">
-          <h2 class="text-sm font-semibold">Company logo</h2><p class="mt-1 text-xs leading-relaxed text-gray-400">Choose a candidate extracted from the website, upload the official logo, or provide it later.</p>
-          <div *ngIf="companyMedia.length" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <button *ngFor="let asset of companyMedia" type="button" (click)="selectCompanyLogo(asset)" [disabled]="logoBusy" class="relative flex h-24 items-center justify-center overflow-hidden rounded-xl border bg-black/40 p-2 transition" [class.border-secondary]="selectedLogoId === asset.id" [class.ring-2]="selectedLogoId === asset.id" [class.ring-secondary/30]="selectedLogoId === asset.id" [class.border-white/10]="selectedLogoId !== asset.id">
-              <img *ngIf="companyMediaUrls.get(asset.id) as preview" [src]="preview" [alt]="asset.name" class="h-full w-full object-contain" />
-              <span *ngIf="selectedLogoId === asset.id" class="absolute right-1.5 top-1.5 rounded-full bg-secondary p-1 text-black material-symbols-outlined text-sm">check</span>
+      <app-review-card
+        *ngIf="(currentStage === 'team' || companyEditorTask === 'team') && !cardDeferred('team')"
+        title="Company users"
+        status="Team setup"
+        [summary]="
+          team.members.length +
+          ' saved user(s). Default access: all current and future Projects, unless selected exceptions apply.'
+        "
+      >
+        <div class="flex max-w-3xl gap-4" data-active-onboarding-step="true">
+          <app-configure-later
+            scope="company"
+            [entityId]="profile.company_id"
+            [card]="'team'"
+            [label]="'team'"
+            [draft]="teamInvite"
+            [records]="profile.ui_deferrals || {}"
+            (saved)="deferralsSaved($event)"
+          ></app-configure-later>
+          <div
+            class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-secondary/50 bg-secondary/20"
+          >
+            <span class="material-symbols-outlined text-[18px] text-secondary">group_add</span>
+          </div>
+          <section
+            class="w-full rounded-2xl rounded-tl-sm border border-white/10 bg-white/5 p-4 md:p-5"
+          >
+            <p class="mb-2 text-[9px] font-semibold uppercase tracking-wider text-secondary">
+              Step 2 of 4 · Team
+            </p>
+            <h2 class="text-sm font-semibold text-white">Set up company users</h2>
+            <p class="mt-1 text-xs leading-relaxed text-gray-400">
+              Create Company users here or later in Team / Users. Project onboarding assigns
+              existing users; it does not create them. User login emails are separate from the
+              company's public contact information.
+            </p>
+            <p class="mt-2 text-xs leading-relaxed text-gray-400">
+              By default, users have access to all current and future Projects; Sales and Marketing
+              participation follows their role. The Administrator has both capabilities. Choose
+              Selected Projects for exceptions or edit them later in Team / Users.
+            </p>
+            <div
+              *ngIf="team.administrator"
+              class="mt-4 rounded-xl border border-green-500/20 bg-green-500/5 p-3 text-xs"
+            >
+              <span class="font-semibold text-green-300">Company administrator</span>
+              <span class="mt-1 block text-gray-300"
+                >{{ team.administrator.first_name }} {{ team.administrator.last_name }}</span
+              >
+              <span class="block text-gray-500">{{ team.administrator.email }}</span>
+            </div>
+            <div *ngIf="team.members.length" class="mt-3 space-y-2">
+              <div
+                *ngFor="let member of team.members"
+                class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-xs"
+              >
+                <div class="min-w-0">
+                  <span class="block truncate text-gray-200"
+                    >{{ member.first_name }} {{ member.last_name }}</span
+                  >
+                  <span class="block truncate text-[10px] text-gray-500">{{ member.email }}</span>
+                  <span
+                    class="mt-1 block text-[9px] font-semibold uppercase tracking-wider"
+                    [ngClass]="
+                      member.auth_status === 'active'
+                        ? 'text-green-400'
+                        : member.auth_status === 'provisioning_failed'
+                          ? 'text-red-300'
+                          : 'text-amber-300'
+                    "
+                  >
+                    {{ teamMemberStatusLabel(member) }}
+                  </span>
+                  <span
+                    *ngIf="member.invitation_error_message"
+                    class="mt-1 block max-w-md text-[9px] leading-relaxed text-red-200"
+                    >{{ member.invitation_error_message }}</span
+                  >
+                </div>
+                <span
+                  class="rounded-full bg-secondary/10 px-2 py-1 text-[9px] font-semibold uppercase text-secondary"
+                  >{{ member.role === 'mkt' ? 'Marketing' : member.role }}</span
+                >
+                <div
+                  *ngIf="member.auth_status === 'provisioning_failed'"
+                  class="flex shrink-0 gap-2"
+                >
+                  <button
+                    type="button"
+                    (click)="resendTeamMember(member.id)"
+                    [disabled]="teamMemberBusyIds.has(member.id)"
+                    class="rounded-lg border border-secondary/30 px-2 py-1 text-[9px] font-semibold text-secondary disabled:opacity-40"
+                  >
+                    Resend
+                  </button>
+                  <button
+                    type="button"
+                    (click)="revokeTeamMember(member.id)"
+                    [disabled]="teamMemberBusyIds.has(member.id)"
+                    class="rounded-lg border border-red-500/30 px-2 py-1 text-[9px] font-semibold text-red-300 disabled:opacity-40"
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+            <form (ngSubmit)="inviteTeamMember()" class="mt-4 space-y-2">
+              <p
+                *ngIf="teamInviteAttempted && teamInviteErrorCount"
+                class="form-help"
+                role="status"
+              >
+                <span class="material-symbols-outlined text-sm">info</span>Complete
+                {{ teamInviteErrorCount }} required field{{ teamInviteErrorCount === 1 ? '' : 's' }}
+                to add the user.
+              </p>
+              <p
+                *ngIf="teamSuccess"
+                class="rounded-lg border border-green-500/25 bg-green-500/10 px-3 py-2 text-[10px] text-green-300"
+                role="status"
+              >
+                {{ teamSuccess }}
+              </p>
+              <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <label class="field-label"
+                  >First name *<input
+                    name="team_first_name"
+                    [(ngModel)]="teamInvite.first_name"
+                    required
+                    placeholder="First name"
+                    class="form-input"
+                    [class.form-input-invalid]="
+                      teamInviteAttempted && !!teamInviteErrors['first_name']
+                    "
+                  /><span
+                    *ngIf="teamInviteAttempted && teamInviteErrors['first_name']"
+                    class="field-error"
+                    >{{ teamInviteErrors['first_name'] }}</span
+                  ></label
+                >
+                <label class="field-label"
+                  >Last name *<input
+                    name="team_last_name"
+                    [(ngModel)]="teamInvite.last_name"
+                    required
+                    placeholder="Last name"
+                    class="form-input"
+                    [class.form-input-invalid]="
+                      teamInviteAttempted && !!teamInviteErrors['last_name']
+                    "
+                  /><span
+                    *ngIf="teamInviteAttempted && teamInviteErrors['last_name']"
+                    class="field-error"
+                    >{{ teamInviteErrors['last_name'] }}</span
+                  ></label
+                >
+              </div>
+              <label class="field-label"
+                >Email address *<input
+                  name="team_email"
+                  [(ngModel)]="teamInvite.email"
+                  required
+                  type="email"
+                  placeholder="name@example.com"
+                  class="form-input"
+                  [class.form-input-invalid]="teamInviteAttempted && !!teamInviteErrors['email']"
+                /><span
+                  *ngIf="teamInviteAttempted && teamInviteErrors['email']"
+                  class="field-error"
+                  >{{ teamInviteErrors['email'] }}</span
+                ></label
+              >
+              <p
+                class="rounded-lg border border-secondary/15 bg-secondary/5 p-3 text-[10px] text-gray-300"
+              >
+                A secure Firebase activation link will be sent. Work and personal email addresses
+                are accepted, and the user creates their own password.
+              </p>
+              <select
+                name="team_role"
+                [(ngModel)]="teamInvite.role"
+                class="w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs outline-none focus:border-secondary/50"
+              >
+                <option value="assistant">Assistant</option>
+                <option value="mkt">Marketing</option>
+                <option value="sales">Sales</option>
+              </select>
+              <div class="rounded-lg border border-white/10 bg-black/20 p-3 space-y-2">
+                <label class="field-label">Timezone</label>
+                <app-timezone-select
+                  [value]="teamInvite.timezone || companyTimezone"
+                  (valueChange)="teamInvite.timezone = $event"
+                  ariaLabel="Team member timezone"
+                ></app-timezone-select>
+                <span class="text-[10px] text-gray-500"
+                  >Defaults to the Company timezone ({{ companyTimezone }}).</span
+                >
+                <p class="text-[10px] text-gray-500">
+                  Preselected from this device. The exact IANA timezone is saved.
+                </p>
+              </div>
+              <div class="rounded-lg border border-white/10 bg-black/20 p-3 space-y-2">
+                <p class="field-label">Project access</p>
+                <label class="flex gap-2 text-xs"
+                  ><input
+                    type="radio"
+                    name="team_project_scope"
+                    [(ngModel)]="teamInvite.project_access_scope"
+                    value="all"
+                    class="accent-secondary"
+                  />
+                  All current and future Projects</label
+                >
+                <label class="flex gap-2 text-xs"
+                  ><input
+                    type="radio"
+                    name="team_project_scope"
+                    [(ngModel)]="teamInvite.project_access_scope"
+                    value="selected"
+                    class="accent-secondary"
+                  />
+                  Selected Projects</label
+                >
+                <div
+                  *ngIf="teamInvite.project_access_scope === 'selected'"
+                  class="grid gap-2 sm:grid-cols-2"
+                >
+                  <label
+                    *ngFor="let project of teamProjects"
+                    class="flex items-center gap-2 rounded border border-white/10 p-2 text-[10px]"
+                    ><input
+                      type="checkbox"
+                      [checked]="teamProjectSelected(project.id)"
+                      (change)="toggleTeamProject(project.id, $any($event.target).checked)"
+                      class="accent-secondary"
+                    />{{ project.name }}</label
+                  >
+                </div>
+                <span
+                  *ngIf="teamInviteAttempted && teamInviteErrors['project_ids']"
+                  class="field-error"
+                  >{{ teamInviteErrors['project_ids'] }}</span
+                >
+              </div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button
+                  [disabled]="teamSaving"
+                  class="rounded-lg bg-secondary px-3 py-2 text-[10px] font-semibold text-black disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  {{ teamSavingAction === 'add' ? 'Sending...' : 'Send invitation' }}
+                </button>
+              </div>
+            </form>
+            <button
+              type="button"
+              (click)="continueTeamSetup()"
+              [disabled]="teamSaving"
+              class="mt-3 rounded-lg border border-secondary/30 px-3 py-2 text-[10px] font-semibold text-secondary disabled:opacity-50"
+            >
+              {{
+                teamSavingAction === 'continue'
+                  ? 'Saving team setup...'
+                  : 'Save team setup and continue'
+              }}
             </button>
+            <p
+              *ngIf="teamError"
+              class="mt-3 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-[10px] text-red-200"
+            >
+              {{ teamError }}
+            </p>
+            <a
+              routerLink="/app/users"
+              class="mt-3 inline-flex text-[10px] font-semibold text-secondary hover:underline"
+              >Manage all users</a
+            >
+          </section>
+        </div>
+      </app-review-card>
+      <app-review-card
+        *ngIf="currentStage === 'logo_review' && !cardDeferred('field:company_logo')"
+        title="Company logo"
+        status="Pending confirmation"
+        summary="Choose, upload or configure the official image later."
+      >
+        <div
+          class="flex max-w-3xl gap-4"
+          data-testid="company-logo-step"
+          data-active-onboarding-step="true"
+        >
+          <app-configure-later
+            scope="company"
+            [entityId]="profile.company_id"
+            [card]="'field:company_logo'"
+            [label]="'logo review'"
+            [draft]="{ selectedLogoId: selectedLogoId }"
+            [records]="profile.ui_deferrals || {}"
+            (saved)="deferralsSaved($event)"
+          ></app-configure-later>
+          <div
+            class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-secondary/50 bg-secondary/20"
+          >
+            <span class="material-symbols-outlined text-[18px] text-secondary">image</span>
           </div>
-          <p *ngIf="selectedLogoId" class="mt-3 flex items-center gap-2 text-[10px] text-green-400"><span class="material-symbols-outlined text-base">check_circle</span>Logo selected. Confirm to continue.</p>
-          <div class="mt-4 flex flex-wrap gap-2"><button type="button" (click)="confirmCompanyLogo()" [disabled]="logoBusy || !selectedLogoId" class="rounded-lg bg-secondary px-4 py-2 text-[10px] font-semibold text-black disabled:opacity-40">{{ logoBusy ? 'Confirming...' : 'Confirm Company Logo' }}</button><label class="cursor-pointer rounded-lg border border-secondary/30 px-4 py-2 text-[10px] font-semibold text-secondary"><input type="file" accept="image/jpeg,image/png,image/webp" class="hidden" (change)="uploadCompanyLogo($event)" [disabled]="logoBusy" />Upload logo</label></div>
-        </section>
-      </div>
-
+          <section
+            class="w-full rounded-2xl rounded-tl-sm border border-white/10 bg-white/5 p-4 md:p-5"
+          >
+            <h2 class="text-sm font-semibold">Company logo</h2>
+            <p class="mt-1 text-xs leading-relaxed text-gray-400">
+              Choose a candidate extracted from the website, upload the official logo, or provide it
+              later.
+            </p>
+            <div *ngIf="companyMedia.length" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <button
+                *ngFor="let asset of companyMedia"
+                type="button"
+                (click)="selectCompanyLogo(asset)"
+                [disabled]="logoBusy"
+                class="relative flex h-24 items-center justify-center overflow-hidden rounded-xl border bg-black/40 p-2 transition"
+                [class.border-secondary]="selectedLogoId === asset.id"
+                [class.ring-2]="selectedLogoId === asset.id"
+                [class.ring-secondary/30]="selectedLogoId === asset.id"
+                [class.border-white/10]="selectedLogoId !== asset.id"
+              >
+                <img
+                  *ngIf="companyMediaUrls.get(asset.id) as preview"
+                  [src]="preview"
+                  [alt]="asset.name"
+                  class="h-full w-full object-contain"
+                />
+                <span
+                  *ngIf="selectedLogoId === asset.id"
+                  class="absolute right-1.5 top-1.5 rounded-full bg-secondary p-1 text-black material-symbols-outlined text-sm"
+                  >check</span
+                >
+              </button>
+            </div>
+            <p
+              *ngIf="selectedLogoId"
+              class="mt-3 flex items-center gap-2 text-[10px] text-green-400"
+            >
+              <span class="material-symbols-outlined text-base">check_circle</span>Logo selected.
+              Confirm to continue.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <button
+                type="button"
+                (click)="confirmCompanyLogo()"
+                [disabled]="logoBusy || !selectedLogoId"
+                class="rounded-lg bg-secondary px-4 py-2 text-[10px] font-semibold text-black disabled:opacity-40"
+              >
+                {{ logoBusy ? 'Confirming...' : 'Confirm Company Logo' }}</button
+              ><label
+                class="cursor-pointer rounded-lg border border-secondary/30 px-4 py-2 text-[10px] font-semibold text-secondary"
+                ><input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  class="hidden"
+                  (change)="uploadCompanyLogo($event)"
+                  [disabled]="logoBusy"
+                />Upload logo</label
+              >
+            </div>
+          </section>
+        </div>
       </app-review-card>
-      <app-review-card *ngIf="team.members.length && currentStage !== 'team' && companyEditorTask !== 'team'" title="Saved Company team" status="Saved · invitations may still be pending" [summary]="team.members.length + ' user(s) saved. Expand to review names, roles and invitation status.'" [complete]="true">
-        <p *ngFor="let member of team.members" class="text-xs">{{member.first_name}} {{member.last_name}} · {{member.email}} · {{member.role}} · {{teamMemberStatusLabel(member)}}</p>
-        <button type="button" class="structured-secondary" (click)="openCompanyTask('team')">Review team setup</button>
+      <app-review-card
+        *ngIf="team.members.length && currentStage !== 'team' && companyEditorTask !== 'team'"
+        title="Saved Company team"
+        status="Saved · invitations may still be pending"
+        [summary]="
+          team.members.length +
+          ' user(s) saved. Expand to review names, roles and invitation status.'
+        "
+        [complete]="true"
+      >
+        <p *ngFor="let member of team.members" class="text-xs">
+          {{ member.first_name }} {{ member.last_name }} · {{ member.email }} · {{ member.role }} ·
+          {{ teamMemberStatusLabel(member) }}
+        </p>
+        <button type="button" class="structured-secondary" (click)="openCompanyTask('team')">
+          Review team setup
+        </button>
       </app-review-card>
-      <div *ngIf="isCompleted" class="flex max-w-3xl gap-4" data-testid="company-onboarding-complete" data-active-onboarding-step="true">
-        <div class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-green-500/40 bg-green-500/10">
+      <div
+        *ngIf="isCompleted"
+        class="flex max-w-3xl gap-4"
+        data-testid="company-onboarding-complete"
+        data-active-onboarding-step="true"
+      >
+        <div
+          class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-green-500/40 bg-green-500/10"
+        >
           <span class="material-symbols-outlined text-[18px] text-green-400">verified</span>
         </div>
-        <section class="w-full rounded-2xl rounded-tl-sm border border-green-500/30 bg-green-500/10 p-5">
+        <section
+          class="w-full rounded-2xl rounded-tl-sm border border-green-500/30 bg-green-500/10 p-5"
+        >
           <h2 class="text-sm font-semibold text-green-300">Company Profile approved</h2>
-          <p class="mt-1 text-xs leading-relaxed text-green-100/70">Your company information is ready. Continue to Projects to create or manage a Project Onboarding.</p>
-          <a routerLink="/app/company" class="mt-4 inline-flex items-center gap-2 rounded-lg bg-secondary px-4 py-2 text-xs font-semibold text-black transition hover:brightness-110">
+          <p class="mt-1 text-xs leading-relaxed text-green-100/70">
+            Your company information is ready. Continue to Projects to create or manage a Project
+            Onboarding.
+          </p>
+          <a
+            routerLink="/app/company"
+            class="mt-4 inline-flex items-center gap-2 rounded-lg bg-secondary px-4 py-2 text-xs font-semibold text-black transition hover:brightness-110"
+          >
             View Company Summary
             <span class="material-symbols-outlined text-[17px]">arrow_forward</span>
           </a>
         </section>
       </div>
 
-      <div *ngIf="isAnalyzing" class="flex max-w-[80%] gap-4">
-        <div class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-secondary/50 bg-secondary/20">
-          <span class="material-symbols-outlined text-[18px] text-secondary">smart_toy</span>
-        </div>
-        <div class="flex items-center gap-2 rounded-2xl rounded-tl-sm border border-white/10 bg-white/5 p-4">
-          <span class="h-2 w-2 animate-bounce rounded-full bg-secondary"></span>
-          <span class="h-2 w-2 animate-bounce rounded-full bg-secondary [animation-delay:0.2s]"></span>
-          <span class="h-2 w-2 animate-bounce rounded-full bg-secondary [animation-delay:0.4s]"></span>
-        </div>
-      </div>
+      <app-onboarding-feedback
+        *ngIf="isAnalyzing || isUploading"
+        [activity]="isUploading ? 'uploading' : 'working'"
+        class="ml-11 max-w-3xl"
+      ></app-onboarding-feedback>
     </div>
 
     <footer class="z-10 border-t border-white/5 bg-[#050505] p-4">
       <div class="mx-auto max-w-4xl">
-        <div *ngIf="errorMessage" class="mb-3 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs text-red-200">
+        <div
+          *ngIf="errorMessage"
+          class="mb-3 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs text-red-200"
+        >
           {{ errorMessage }}
         </div>
-        <div *ngIf="isCompleted" class="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-green-500/20 bg-green-500/5 px-4 py-3">
+        <div
+          *ngIf="isCompleted"
+          class="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-green-500/20 bg-green-500/5 px-4 py-3"
+        >
           <div>
             <p class="text-xs font-semibold text-green-300">Company Profile approved</p>
-            <p class="mt-1 text-[10px] text-gray-400">You can continue using the chat to update any Company information.</p>
+            <p class="mt-1 text-[10px] text-gray-400">
+              You can continue using the chat to update any Company information.
+            </p>
           </div>
-          <a routerLink="/app/company" class="inline-flex items-center gap-2 rounded-lg border border-green-500/20 px-3 py-2 text-[10px] font-semibold text-green-300">
+          <a
+            routerLink="/app/company"
+            class="inline-flex items-center gap-2 rounded-lg border border-green-500/20 px-3 py-2 text-[10px] font-semibold text-green-300"
+          >
             Back to Company Overview
             <span class="material-symbols-outlined text-[17px]">arrow_forward</span>
           </a>
         </div>
         <div class="relative rounded-2xl border border-white/5 bg-[#111] p-4 shadow-2xl">
           <textarea
+            aria-label="Message the company onboarding assistant"
             [(ngModel)]="prompt"
             (keydown)="handleKeyDown($event)"
             [disabled]="isAnalyzing || hasPendingReview || hasExclusiveStep"
@@ -375,7 +1052,9 @@
             [class.opacity-40]="isUploading || hasPendingReview || hasExclusiveStep"
             title="Attach company documents"
           >
-            <span class="material-symbols-outlined text-[20px]">{{ isUploading ? 'progress_activity' : 'attach_file' }}</span>
+            <span class="material-symbols-outlined text-[20px]">{{
+              isUploading ? 'progress_activity' : 'attach_file'
+            }}</span>
             <input
               type="file"
               multiple
@@ -389,37 +1068,67 @@
             (click)="toggleRecording()"
             [disabled]="!speechSupported || isAnalyzing || hasPendingReview || hasExclusiveStep"
             class="absolute bottom-2 right-12 rounded-xl p-2 transition disabled:opacity-30"
-            [ngClass]="isRecording ? 'bg-red-500/20 text-red-300' : 'text-gray-400 hover:bg-white/10 hover:text-white'"
-            [title]="speechSupported ? (isRecording ? 'Stop dictation' : 'Dictate message') : 'Speech recognition is not supported in this browser'"
+            [ngClass]="
+              isRecording
+                ? 'bg-red-500/20 text-red-300'
+                : 'text-gray-400 hover:bg-white/10 hover:text-white'
+            "
+            [title]="
+              speechSupported
+                ? isRecording
+                  ? 'Stop dictation'
+                  : 'Dictate message'
+                : 'Speech recognition is not supported in this browser'
+            "
           >
-            <span class="material-symbols-outlined text-[20px]">{{ isRecording ? 'stop_circle' : 'mic' }}</span>
+            <span class="material-symbols-outlined text-[20px]">{{
+              isRecording ? 'stop_circle' : 'mic'
+            }}</span>
           </button>
           <button
             (click)="sendMessage()"
             [disabled]="!canSend"
             class="absolute bottom-2 right-2 rounded-xl bg-white p-2 transition-colors disabled:bg-white/20 disabled:opacity-50"
           >
-            <span class="material-symbols-outlined text-[20px]" [ngClass]="canSend ? 'text-black' : 'text-gray-400'">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              [ngClass]="canSend ? 'text-black' : 'text-gray-400'"
+            >
               arrow_upward
             </span>
           </button>
         </div>
         <p class="mt-3 text-center font-mono text-[10px] text-gray-600">
-          Paste a website or social URL, or attach up to 10 PDF, DOCX, or TXT files. Extracted details require your confirmation.
+          Paste a website or social URL, or attach up to 10 PDF, DOCX, or TXT files. Extracted
+          details require your confirmation.
         </p>
       </div>
     </footer>
   </section>
 
-  <aside class="z-20 flex h-full w-full shrink-0 flex-col border-l border-white/10 bg-[#0a0a0a] md:w-80 lg:w-96">
-    <nav aria-label="Company review tasks" class="flex flex-wrap gap-2 p-4"><button type="button" (click)="openCompanyTask('team')" [disabled]="isAnalyzing">Company users</button><button type="button" (click)="openCompanyTask('documents')" [disabled]="isAnalyzing">Add documents</button><button type="button" (click)="openCompanyTask('location')" [disabled]="isAnalyzing">Location / timezone</button><button type="button" (click)="openCompanyTask('review')" [disabled]="isAnalyzing">Review / approve profile</button></nav>
+  <aside
+    class="z-20 flex h-full w-full shrink-0 flex-col border-l border-white/10 bg-[#0a0a0a] md:w-80 lg:w-96"
+  >
+    <nav aria-label="Company review tasks" class="flex flex-wrap gap-2 p-4">
+      <button type="button" (click)="openCompanyTask('team')" [disabled]="isAnalyzing">
+        Company users</button
+      ><button type="button" (click)="openCompanyTask('documents')" [disabled]="isAnalyzing">
+        Add documents</button
+      ><button type="button" (click)="openCompanyTask('location')" [disabled]="isAnalyzing">
+        Location / timezone</button
+      ><button type="button" (click)="openCompanyTask('review')" [disabled]="isAnalyzing">
+        Review / approve profile
+      </button>
+    </nav>
     <header class="border-b border-white/10 p-6">
       <div class="flex items-center justify-between gap-4">
         <h2 class="flex items-center gap-2 text-sm font-bold uppercase tracking-widest">
           <span class="material-symbols-outlined text-[20px] text-secondary">radar</span>
           Core Company Profile
         </h2>
-        <span class="text-2xl font-semibold text-secondary">{{ profile.completion.percentage }}%</span>
+        <span class="text-2xl font-semibold text-secondary"
+          >{{ profile.completion.percentage }}%</span
+        >
       </div>
       <div class="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
         <div
@@ -428,7 +1137,8 @@
         ></div>
       </div>
       <p class="mt-3 text-[11px] leading-relaxed text-gray-500">
-        Required and applicable conditional profile: {{ profile.completion.percentage }}%. Public channels: {{ publicPresenceResolvedCount }} of 3 confirmed.
+        Required and applicable conditional profile: {{ profile.completion.percentage }}%. Public
+        channels: {{ publicPresenceResolvedCount }} of 3 confirmed.
       </p>
     </header>
 
@@ -441,13 +1151,21 @@
           </span>
         </div>
         <div class="space-y-3">
-          <div *ngFor="let field of requiredFields; trackBy: trackField" class="flex items-start gap-3">
-            <span class="material-symbols-outlined mt-0.5 text-[18px]" [ngClass]="statusClass(field.status)">
+          <div
+            *ngFor="let field of requiredFields; trackBy: trackField"
+            class="flex items-start gap-3"
+          >
+            <span
+              class="material-symbols-outlined mt-0.5 text-[18px]"
+              [ngClass]="statusClass(field.status)"
+            >
               {{ statusIcon(field.status) }}
             </span>
             <div class="min-w-0">
               <p class="text-xs text-gray-200">{{ field.label }}</p>
-              <p class="text-[10px]" [ngClass]="statusClass(field.status)">{{ statusLabel(field.status) }}</p>
+              <p class="text-[10px]" [ngClass]="statusClass(field.status)">
+                {{ statusLabel(field.status) }}
+              </p>
             </div>
           </div>
         </div>
@@ -456,25 +1174,56 @@
       <section [class.opacity-50]="profile.completion.required.remaining > 0">
         <div class="mb-3 flex items-center justify-between">
           <h3 class="text-xs font-bold uppercase tracking-wider text-white">Team users</h3>
-          <a routerLink="/app/users" class="text-[10px] text-secondary hover:underline">Open users</a>
+          <a routerLink="/app/users" class="text-[10px] text-secondary hover:underline"
+            >Open users</a
+          >
         </div>
         <p *ngIf="profile.completion.required.remaining > 0" class="mb-3 text-[10px] text-gray-500">
           Available after completing Required.
         </p>
         <div class="space-y-3">
           <div class="flex items-start gap-3">
-            <span class="material-symbols-outlined mt-0.5 text-[18px] text-green-500">check_circle</span>
+            <span class="material-symbols-outlined mt-0.5 text-[18px] text-green-500"
+              >check_circle</span
+            >
             <div class="min-w-0">
               <p class="text-xs text-gray-200">Company administrator</p>
-              <p class="truncate text-[10px] text-green-500">{{ team.administrator?.email || 'Registered administrator' }}</p>
+              <p class="truncate text-[10px] text-green-500">
+                {{ team.administrator?.email || 'Registered administrator' }}
+              </p>
             </div>
           </div>
           <div *ngFor="let role of team.roles" class="flex items-start gap-3">
-            <span class="material-symbols-outlined mt-0.5 text-[18px]" [ngClass]="profile.completion.required.remaining > 0 ? 'text-gray-700' : teamStatusClass(role.status)">{{ profile.completion.required.remaining > 0 ? 'lock' : teamStatusIcon(role.status) }}</span>
+            <span
+              class="material-symbols-outlined mt-0.5 text-[18px]"
+              [ngClass]="
+                profile.completion.required.remaining > 0
+                  ? 'text-gray-700'
+                  : teamStatusClass(role.status)
+              "
+              >{{
+                profile.completion.required.remaining > 0 ? 'lock' : teamStatusIcon(role.status)
+              }}</span
+            >
             <div class="min-w-0">
               <p class="text-xs text-gray-200">{{ role.label }}</p>
-              <p class="text-[10px]" [ngClass]="profile.completion.required.remaining > 0 ? 'text-gray-600' : teamStatusClass(role.status)">
-                {{ profile.completion.required.remaining > 0 ? 'Waiting for Required' : teamStatusLabel(role.status) }}{{ profile.completion.required.remaining === 0 && role.active_users ? ' · ' + role.active_users + ' active' : '' }}
+              <p
+                class="text-[10px]"
+                [ngClass]="
+                  profile.completion.required.remaining > 0
+                    ? 'text-gray-600'
+                    : teamStatusClass(role.status)
+                "
+              >
+                {{
+                  profile.completion.required.remaining > 0
+                    ? 'Waiting for Required'
+                    : teamStatusLabel(role.status)
+                }}{{
+                  profile.completion.required.remaining === 0 && role.active_users
+                    ? ' · ' + role.active_users + ' active'
+                    : ''
+                }}
               </p>
             </div>
           </div>
@@ -485,18 +1234,27 @@
         <div class="mb-3 flex items-center justify-between">
           <h3 class="text-xs font-bold uppercase tracking-wider text-white">Conditional</h3>
           <span class="text-[11px] text-gray-400">
-            {{ profile.completion.conditional.evaluated }} of {{ profile.completion.conditional.total }} evaluated
+            {{ profile.completion.conditional.evaluated }} of
+            {{ profile.completion.conditional.total }} evaluated
           </span>
         </div>
         <div class="space-y-3">
-          <div *ngFor="let field of conditionalFields; trackBy: trackField" class="flex items-start gap-3">
-            <span class="material-symbols-outlined mt-0.5 text-[18px]" [ngClass]="statusClass(field.status)">
+          <div
+            *ngFor="let field of conditionalFields; trackBy: trackField"
+            class="flex items-start gap-3"
+          >
+            <span
+              class="material-symbols-outlined mt-0.5 text-[18px]"
+              [ngClass]="statusClass(field.status)"
+            >
               {{ statusIcon(field.status) }}
             </span>
             <div class="min-w-0">
               <p class="text-xs text-gray-200">{{ field.label }}</p>
               <p class="text-[10px]" [ngClass]="statusClass(field.status)">
-                {{ field.applicable === null ? 'Applicability pending' : statusLabel(field.status) }}
+                {{
+                  field.applicable === null ? 'Applicability pending' : statusLabel(field.status)
+                }}
               </p>
             </div>
           </div>
@@ -508,20 +1266,33 @@
         <div class="mt-3 space-y-2 text-[11px] text-gray-400">
           <div class="flex justify-between">
             <span>Recommended fields captured</span>
-            <span>{{ profile.completion.recommended.captured }} / {{ profile.completion.recommended.total }}</span>
+            <span
+              >{{ profile.completion.recommended.captured }} /
+              {{ profile.completion.recommended.total }}</span
+            >
           </div>
           <div class="flex justify-between">
             <span>Optional fields captured</span>
-            <span>{{ profile.completion.optional.captured }} / {{ profile.completion.optional.total }}</span>
+            <span
+              >{{ profile.completion.optional.captured }} /
+              {{ profile.completion.optional.total }}</span
+            >
           </div>
           <p class="pt-1 text-[10px] text-gray-600">Does not affect completion.</p>
         </div>
       </section>
 
-      <section *ngIf="profile.completion.blockers.length" class="rounded-xl border border-red-500/20 bg-red-500/5 p-4">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-red-300">Required to complete</h3>
+      <section
+        *ngIf="profile.completion.blockers.length"
+        class="rounded-xl border border-red-500/20 bg-red-500/5 p-4"
+      >
+        <h3 class="text-xs font-bold uppercase tracking-wider text-red-300">
+          Required to complete
+        </h3>
         <ul class="mt-3 space-y-2 text-[11px] text-red-200/80">
-          <li *ngFor="let blocker of profile.completion.blockers.slice(0, 5)">• {{ blocker.label }}</li>
+          <li *ngFor="let blocker of profile.completion.blockers.slice(0, 5)">
+            • {{ blocker.label }}
+          </li>
         </ul>
       </section>
     </div>
@@ -533,19 +1304,33 @@
       >
         <span class="material-symbols-outlined text-[28px]">verified</span>
         <div class="text-xs">
-          <span class="mb-0.5 block font-bold uppercase tracking-wider text-green-300">Profile complete</span>
+          <span class="mb-0.5 block font-bold uppercase tracking-wider text-green-300"
+            >Profile complete</span
+          >
           Ready to begin project onboarding.
-          <a routerLink="/app/projects" class="mt-2 inline-flex items-center gap-1 font-semibold text-secondary hover:underline">
-            Continue to Projects <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+          <a
+            routerLink="/app/projects"
+            class="mt-2 inline-flex items-center gap-1 font-semibold text-secondary hover:underline"
+          >
+            Continue to Projects
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
           </a>
         </div>
       </div>
       <ng-template #incomplete>
-        <div class="flex items-center gap-3 rounded-xl border border-secondary/20 bg-secondary/10 p-4 text-secondary">
+        <div
+          class="flex items-center gap-3 rounded-xl border border-secondary/20 bg-secondary/10 p-4 text-secondary"
+        >
           <span class="material-symbols-outlined text-[28px]">pending_actions</span>
           <div class="text-xs">
-            <span class="mb-0.5 block font-bold uppercase tracking-wider text-yellow-300">Profile in progress</span>
-            {{ profile.completion.final_approved ? 'Resolve the remaining fields.' : 'Validation and final approval are still required.' }}
+            <span class="mb-0.5 block font-bold uppercase tracking-wider text-yellow-300"
+              >Profile in progress</span
+            >
+            {{
+              profile.completion.final_approved
+                ? 'Resolve the remaining fields.'
+                : 'Validation and final approval are still required.'
+            }}
           </div>
         </div>
       </ng-template>

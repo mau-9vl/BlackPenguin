@@ -1,3 +1,4 @@
+import { ClientPageActionsDirective } from '../../../shared/ui/client-page-actions';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
@@ -9,7 +10,7 @@ import { CompanyOverviewService } from './company-overview.service';
 @Component({
   selector: 'app-company-overview',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [ClientPageActionsDirective, CommonModule, RouterModule],
   templateUrl: './company-overview.html',
   styleUrls: ['./company-overview.scss'],
 })
@@ -27,8 +28,9 @@ export class CompanyOverviewComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.service.getOverview().subscribe({
-      next: overview => {
-        this.overview = overview; this.loading = false;
+      next: (overview) => {
+        this.overview = overview;
+        this.loading = false;
         if (overview.logo_url) this.loadLogo(overview.logo_url);
         this.cdr.detectChanges();
       },
@@ -44,14 +46,23 @@ export class CompanyOverviewComponent implements OnInit, OnDestroy {
     });
   }
 
-  ngOnDestroy(): void { if (this.logoObjectUrl) URL.revokeObjectURL(this.logoObjectUrl); }
+  ngOnDestroy(): void {
+    if (this.logoObjectUrl) URL.revokeObjectURL(this.logoObjectUrl);
+  }
+
+  clearLogo(): void {
+    if (this.logoObjectUrl) URL.revokeObjectURL(this.logoObjectUrl);
+    this.logoObjectUrl = null;
+  }
 
   list(value: unknown): string {
     if (Array.isArray(value)) return value.join(', ');
     return typeof value === 'string' ? value : value ? JSON.stringify(value) : 'Pending';
   }
 
-  emailHref(email: string): string { return `mailto:${email.trim()}`; }
+  emailHref(email: string): string {
+    return `mailto:${email.trim()}`;
+  }
 
   phoneHref(phone: string): string {
     const normalized = phone.trim().replace(/(?!^\+)\D/g, '');
@@ -71,14 +82,35 @@ export class CompanyOverviewComponent implements OnInit, OnDestroy {
   }
 
   socialMark(url: string): string {
-    return ({ LinkedIn: 'in', Instagram: '◎', Facebook: 'f', X: '𝕏', YouTube: '▶', TikTok: '♪', Pinterest: 'P' } as Record<string, string>)[this.socialNetwork(url)] || '↗';
+    return (
+      (
+        {
+          LinkedIn: 'in',
+          Instagram: '◎',
+          Facebook: 'f',
+          X: '𝕏',
+          YouTube: '▶',
+          TikTok: '♪',
+          Pinterest: 'P',
+        } as Record<string, string>
+      )[this.socialNetwork(url)] || '↗'
+    );
   }
 
   private safeHost(url: string): string {
-    try { return new URL(url).hostname.toLowerCase(); } catch { return ''; }
+    try {
+      return new URL(url).hostname.toLowerCase();
+    } catch {
+      return '';
+    }
   }
 
   private loadLogo(url: string): void {
-    this.service.getLogo(url).subscribe({ next: blob => { this.logoObjectUrl = URL.createObjectURL(blob); this.cdr.detectChanges(); } });
+    this.service.getLogo(url).subscribe({
+      next: (blob) => {
+        this.logoObjectUrl = URL.createObjectURL(blob);
+        this.cdr.detectChanges();
+      },
+    });
   }
 }

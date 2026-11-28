@@ -1,0 +1,237 @@
+/* Starfield inspired by red-duck-82, amir_6539 (MIT). See THIRD_PARTY_UI_NOTICES.md. */
+.bp-client-app {
+  position: relative;
+  isolation: isolate;
+  background: #090a0f !important;
+}
+.bp-client-app .client-starfield {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+}
+.bp-client-app .star-layer {
+  position: absolute;
+  inset: 0;
+  height: 200%;
+  background-size: 100% 50%;
+  background-repeat: repeat-y;
+  animation: bp-star-drift 180s linear infinite;
+}
+.bp-client-app .stars-far {
+  background-image:
+    radial-gradient(circle at 45.75% 97.18%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 68.23% 72.52%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 37.67% 93.67%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 5.3% 31.18%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 79.91% 50.66%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 31.97% 38.78%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 71.39% 58.99%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 89.73% 17.17%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 54.54% 16.28%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 53.07% 12.59%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 71.8% 57.02%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 44.47% 38.64%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 60.58% 52.8%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 31.83% 90.06%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 37.88% 62.83%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 88.36% 90.75%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 95.27% 8.22%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 91.49% 61.68%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 11.06% 73.14%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 47.6% 85.29%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 67.22% 39.77%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 33.89% 34.41%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 15.86% 96.19%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 17.76% 73.17%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 28.37% 71.76%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 42.6% 67.78%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 37.58% 70.09%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 21.83% 62.52%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 16.11% 12.87%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 17.36% 21.01%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 53.77% 70.2%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 13.49% 67.18%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 1.44% 54.59%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 71.22% 72.22%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 16.45% 25.51%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 97.39% 44.85%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 1.3% 22.51%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 62.63% 95.83%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 79.92% 31.96%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 77.27% 21.32%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 51.14% 84.97%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 95.71% 19.54%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 77.62% 1.56%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 91.66% 14.58%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 95.88% 77.1%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 36.86% 39.95%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 95.95% 43.88%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 12.34% 26.85%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 21.92% 61.99%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 61.75% 16.8%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 28.62% 72.45%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 96.29% 21.63%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 98.13% 55.05%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 12.91% 20.86%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 71.39% 82.69%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 65.35% 38.04%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 2.93% 55.76%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 3.03% 96.63%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 54.24% 57.85%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 41.7% 7.25%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 62.66% 98.77%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 59.8% 96.62%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 2.72% 94.71%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 28.59% 81.8%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px),
+    radial-gradient(circle at 97.95% 91.73%, rgba(242, 242, 240, 0.5) 0.65px, transparent 1.25px);
+  animation-duration: 180s;
+}
+.bp-client-app .stars-mid {
+  background-image:
+    radial-gradient(circle at 13.03% 10.79%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 3.91% 96.82%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 98.66% 69.76%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 43.32% 71.44%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 63.49% 38.14%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 46.63% 10.22%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 56.22% 15.54%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 14.92% 8.33%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 44.58% 52.74%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 35.14% 15.19%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 58.93% 23.57%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 56.12% 4.93%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 83.86% 30.9%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 96.53% 35.52%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 79.5% 83.05%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 48.43% 13.66%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 96.67% 66.58%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 68.96% 16.31%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 64.48% 49.36%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 79.61% 18.68%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 84.79% 89.3%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 87.36% 19.38%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 12.41% 20.31%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 82.86% 55.8%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 8.21% 32.28%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 31.78% 90.05%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 14.9% 24.33%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 35.16% 43.66%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 91.97% 87.44%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 83.57% 84.33%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 77.87% 90.36%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px),
+    radial-gradient(circle at 81.41% 86.93%, rgba(242, 242, 240, 0.65) 1px, transparent 1.6px);
+  animation-duration: 130s;
+}
+.bp-client-app .stars-near {
+  background-image:
+    radial-gradient(circle at 37.79% 23.25%, rgba(242, 242, 240, 0.85) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 10.49% 92.58%, rgba(242, 242, 240, 0.85) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 93.17% 49.98%, rgba(242, 242, 240, 0.85) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 16.07% 56.26%, rgba(242, 242, 240, 0.85) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 18.27% 71.57%, rgba(242, 242, 240, 0.85) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 81.02% 67.7%, rgba(242, 242, 240, 0.85) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 8.82% 75.18%, rgba(242, 242, 240, 0.85) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 24.22% 55.13%, rgba(242, 242, 240, 0.85) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 45.73% 71.92%, rgba(242, 242, 240, 0.85) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 15.58% 82.46%, rgba(242, 242, 240, 0.85) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 49.17% 23.68%, rgba(242, 242, 240, 0.85) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 51.61% 20.8%, rgba(242, 242, 240, 0.85) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 71.48% 77.69%, rgba(242, 242, 240, 0.85) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 62.11% 56.49%, rgba(242, 242, 240, 0.85) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 59.56% 91.65%, rgba(242, 242, 240, 0.85) 1.5px, transparent 2.1px);
+  animation-duration: 90s;
+}
+.bp-client-app .client-starfield.is-paused .star-layer {
+  animation-play-state: paused;
+}
+.bp-client-app > #client-main {
+  --app-canvas: transparent;
+  --app-ink: #f2f2f0;
+  --app-muted: #b4b3bc;
+  --app-surface: #151517;
+  --app-surface-subtle: #222226;
+  --app-border: #343338;
+  --app-control-border: #68656b;
+  --app-accent: #f2a517;
+  --app-accent-soft: #342914;
+  background: transparent !important;
+}
+.bp-client-app .client-account-bar {
+  background: rgba(21, 21, 23, 0.94);
+}
+.bp-client-app:not([data-theme='dark']) .client-account-bar {
+  --app-ink: #0b0b0b;
+  --app-muted: #62656b;
+  --app-surface: #fff;
+  --app-surface-subtle: #edeef1;
+  --app-border: #dfe2e6;
+  --app-control-border: #928c80;
+  --app-accent: #855300;
+  --app-accent-soft: #fff1d3;
+  background: rgba(255, 255, 255, 0.94);
+}
+@keyframes bp-star-drift {
+  to {
+    transform: translateY(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp-client-app .star-layer {
+    animation: none;
+  }
+  .bp-client-app .starfield-toggle {
+    display: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .bp-client-app .star-layer {
+    display: none;
+  }
+}
+
+/* A continuous white navigation frame: 68px rail and matching top bar. */
+.bp-client-app .client-sidebar {
+  margin: 0;
+  height: 100%;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: none;
+}
+.bp-client-app .client-account-bar {
+  min-height: 68px;
+  background: #ffffff;
+}
+.bp-client-app:not([data-theme='dark']) .client-account-bar {
+  background: #ffffff;
+}
+.bp-client-app .client-brand-row {
+  min-height: 68px;
+  height: 68px;
+  flex-shrink: 0;
+}
+.bp-client-app.sidebar-collapsed:not(.mobile-nav-open) .client-sidebar {
+  width: 68px;
+  min-width: 68px;
+}
+@media (max-width: 899px) {
+  .bp-client-app .client-sidebar {
+    height: 100dvh;
+  }
+}
+.bp-client-app .client-sidebar,
+.bp-client-app .client-account-bar {
+  --app-ink: #0b0b0b;
+  --app-muted: #62656b;
+  --app-surface: #ffffff;
+  --app-surface-subtle: #edeef1;
+  --app-border: #dfe2e6;
+  --app-control-border: #928c80;
+  --app-accent: #855300;
+  --app-accent-soft: #fff1d3;
+  --app-glass: rgba(255,255,255,.94);
+}
+.bp-client-app .client-sidebar { border-width: 0 1px 0 0 !important; }
+.bp-client-app .client-account-bar { height: 68px; padding-block: 5px; }

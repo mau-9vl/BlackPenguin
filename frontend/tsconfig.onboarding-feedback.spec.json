@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.spec.json",
+  "include": [
+    "src/app/shared/ui/onboarding-feedback/*.spec.ts",
+    "src/app/shared/ui/onboarding-welcome/*.spec.ts",
+    "src/app/pages/client/projects/project-chat/project-chat.spec.ts"
+  ]
+}

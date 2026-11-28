@@ -23,7 +23,7 @@ export class LegalEditorComponent implements OnInit {
   };
 
   constructor(
-    private http: HttpClient, 
+    private http: HttpClient,
     private toast: ToastService,
     private cdr: ChangeDetectorRef // 🚀 Inyectamos el control de renderizado
   ) {}
@@ -33,7 +33,7 @@ export class LegalEditorComponent implements OnInit {
   }
 
   private get baseUrl() {
-    return isDevMode() ? 'http://localhost:8000' : 'https://blackpenguin.ai';
+    return isDevMode() ? 'http://127.0.0.1:8001' : 'https://blackpenguin.ai';
   }
 
   private get headers() {
@@ -56,9 +56,9 @@ export class LegalEditorComponent implements OnInit {
   loadDocument() {
     this.isLoading = true;
     this.cdr.detectChanges(); // 🚀 Muestra el backdrop con el spinner asíncrono
-    
+
     const url = `${this.baseUrl}/api/v1/system/legal/${this.activeDoc}?lang=${this.activeLang}`;
-    
+
     this.http.get<any>(url).subscribe({
       next: (data) => {
         this.documentData.last_updated_label = data.last_updated_label || '';
@@ -77,9 +77,9 @@ export class LegalEditorComponent implements OnInit {
   saveDocument() {
     this.isSaving = true;
     this.cdr.detectChanges(); // 🚀 Deshabilita el botón e inyecta el loader de guardado
-    
+
     const url = `${this.baseUrl}/api/v1/system/legal/${this.activeDoc}?lang=${this.activeLang}`;
-    
+
     this.http.put<any>(url, this.documentData, { headers: this.headers }).subscribe({
       next: () => {
         this.toast.showSuccess('Documento actualizado en la base de datos.');

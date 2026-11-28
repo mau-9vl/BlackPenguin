@@ -1,0 +1,32 @@
+:host { display: block; min-width: 0; }
+.feedback {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(233, 173, 0, 0.18);
+  border-radius: 1rem;
+  background: linear-gradient(115deg, rgba(233, 173, 0, 0.07), rgba(255, 255, 255, 0.025));
+}
+.orb { width: 3rem; height: 3rem; flex: 0 0 3rem; color: #e9ad00; }
+.orb-halo { fill: currentColor; opacity: 0.055; }
+.orb-orbits {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 5.5;
+  transform-origin: 32px 32px;
+  animation: orb-orbit 5s linear infinite;
+}
+.orb-orbits ellipse:nth-child(2) { opacity: 0.65; }
+.orb-orbits ellipse:nth-child(3) { opacity: 0.35; }
+.orb-core { fill: currentColor; animation: orb-breathe 1.8s ease-in-out infinite; }
+.feedback-copy { min-width: 0; }
+.feedback-title { margin: 0; color: #f0e8d5; font-size: 0.8rem; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.feedback-detail { margin: 0.2rem 0 0; color: #9ca3af; font-size: 0.72rem; line-height: 1.6; overflow-wrap: anywhere; }
+@keyframes orb-orbit { to { transform: rotate(360deg); } }
+@keyframes orb-breathe { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .orb-orbits, .orb-core { animation: none; }
+}

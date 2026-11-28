@@ -26,7 +26,7 @@ export class DataDeletionComponent implements OnInit {
   }
 
   private getUrl(): string {
-    const baseUrl = isDevMode() ? 'http://localhost:8000' : 'https://blackpenguin.ai';
+    const baseUrl = isDevMode() ? 'http://127.0.0.1:8001' : 'https://blackpenguin.ai';
     return `${baseUrl}/api/v1/system/legal/data_deletion?lang=${this.currentLang}`;
   }
 

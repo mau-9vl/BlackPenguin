@@ -1,32 +1,32 @@
 <section class="sales-page">
-  <header>
-    <div><p>{{role==='sales'?'MY SALES WORKSPACE':(role==='admin'?'COMPANY SALES CONTROL + TESTING':'TEAM SCHEDULE')}}</p><h1>Schedule</h1><span>{{role==='sales'?'Manage availability and prepare assigned property visits.':(role==='admin'?'Manage the team or act as Sales for end-to-end Company testing.':'Master control for Sales availability and appointments.')}}</span></div>
+  <ng-template appClientActions><header>
+    <div><h1 class="section-title">Schedule</h1></div>
     <div class="header-actions filters">
       <select *ngIf="isManager" [(ngModel)]="salesUserId" (change)="filtersChanged()" aria-label="Filter by Sales-capable user"><option value="">All Sales-capable users</option><option *ngFor="let user of salesUsers" [value]="user.id">{{salesUserLabel(user)}} · {{user.email}}</option></select>
       <select [(ngModel)]="projectId" (change)="filtersChanged()" aria-label="Filter by project"><option value="">All projects</option><option *ngFor="let project of projects" [value]="project.id">{{project.name}}</option></select>
     </div>
-  </header>
+  </header></ng-template>
 
   <div *ngIf="error" class="notice error">{{error}}<button (click)="error=''">×</button></div>
   <div *ngIf="success" class="notice success">{{success}}<button (click)="success=''">×</button></div>
   <div *ngIf="projectId && scheduleMessage" class="notice" [class.error]="scheduleStatus==='no_sales_assignments'">{{scheduleMessage}}</div>
 
   <nav class="schedule-tabs" aria-label="Schedule sections">
-    <button [class.active]="section==='availability'" (click)="setSection('availability')"><span class="material-symbols-outlined">event_available</span><span><b>Available time slots</b><small>Create and maintain working blocks</small></span></button>
-    <button [class.active]="section==='appointments'" (click)="setSection('appointments')"><span class="material-symbols-outlined">calendar_month</span><span><b>Appointments assigned</b><small>Review, confirm and report visits</small></span></button>
+    <button class="bp-brand-card" [class.active]="section==='availability'" (click)="setSection('availability')"><span class="material-symbols-outlined">event_available</span><span><b>Available time slots</b><small>Create and maintain working blocks</small></span></button>
+    <button class="bp-brand-card" [class.active]="section==='appointments'" (click)="setSection('appointments')"><span class="material-symbols-outlined">calendar_month</span><span><b>Appointments assigned</b><small>Review, confirm and report visits</small></span></button>
   </nav>
 
-  <section class="timezone-bar">
+  <section class="bp-brand-card timezone-bar">
     <div><span class="material-symbols-outlined">public</span><span><b>{{projectId?'Project timezone':'My default timezone'}}</b><small>{{projectId?'All appointment times for '+selectedProject?.name:'Select a Project to work in its physical-location timezone.'}}</small></span></div>
     <app-timezone-select [(value)]="timezone" [disabled]="isManager&&!projectId" [compact]="true" ariaLabel="Schedule timezone"></app-timezone-select>
     <button *ngIf="isManager&&projectId" class="primary compact" (click)="saveProjectTimezone()" [disabled]="projectTimezoneSaving">{{projectTimezoneSaving?'Saving…':'Save Project timezone'}}</button>
   </section>
 
-  <div class="metrics"><article><small>APPOINTMENTS</small><strong>{{meetings.length}}</strong></article><article><small>AVAILABILITY BLOCKS</small><strong>{{availability.length}}</strong></article><article><small>PENDING</small><strong>{{count('scheduled')}}</strong></article><article><small>IN PROGRESS</small><strong>{{count('in_progress')}}</strong></article></div>
+  <div class="metrics"><article class="bp-brand-card operational-metric"><small class="brand-card-heading"><span class="brand-card-icon material-symbols-outlined" aria-hidden="true">event</span>APPOINTMENTS</small><strong>{{meetings.length}}</strong></article><article class="bp-brand-card operational-metric"><small class="brand-card-heading"><span class="brand-card-icon material-symbols-outlined" aria-hidden="true">calendar_month</span>AVAILABILITY BLOCKS</small><strong>{{availability.length}}</strong></article><article class="bp-brand-card operational-metric"><small class="brand-card-heading"><span class="brand-card-icon material-symbols-outlined" aria-hidden="true">schedule</span>PENDING</small><strong>{{count('scheduled')}}</strong></article><article class="bp-brand-card operational-metric"><small class="brand-card-heading"><span class="brand-card-icon material-symbols-outlined" aria-hidden="true">pending_actions</span>IN PROGRESS</small><strong>{{count('in_progress')}}</strong></article></div>
   <div *ngIf="loading" class="loading">Loading calendar…</div>
 
   <div class="layout" *ngIf="!loading">
-    <aside class="project">
+    <aside class="bp-brand-card project">
       <p>{{section==='availability'?'AVAILABILITY':'APPOINTMENTS'}}</p>
       <h2>{{section==='availability'?'Working hours':'Property visits'}}</h2>
       <small *ngIf="section==='availability'">Blocks cannot overlap for the same Sales-capable user. Different Sales-capable users may be available at the same time.</small>
@@ -35,7 +35,7 @@
       <div class="calendar-connect" *ngIf="section==='appointments'&&isPersonalSalesActor"><span class="material-symbols-outlined">{{calendarStatus==='connected'?'event_available':'calendar_add_on'}}</span><b>Google Calendar</b><small>{{!calendarPlatformAvailable?'Google Calendar is not yet available. Black Penguin must complete the platform OAuth configuration.':(calendarStatus==='not_connected'?'Connect your calendar so busy events are excluded from your Black Penguin slots.':('Connected'+(calendarAccountEmail?' as '+calendarAccountEmail:'')+(calendarLastSyncedAt?' · Last checked '+(calendarLastSyncedAt|date:'short'):'')))}}</small><button *ngIf="calendarStatus!=='connected'" class="primary" (click)="connectGoogleCalendar()" [disabled]="!calendarPlatformAvailable">CONNECT GOOGLE CALENDAR</button><button *ngIf="calendarStatus==='connected'" class="secondary" (click)="connectGoogleCalendar()">RECONNECT</button><button *ngIf="calendarStatus==='connected'" class="secondary" (click)="disconnectGoogleCalendar()">DISCONNECT</button></div>
     </aside>
 
-    <main class="calendar" [class.week-view]="view==='week'" [class.day-view]="view==='day'">
+    <main class="bp-brand-card calendar" [class.week-view]="view==='week'" [class.day-view]="view==='day'">
       <div class="calendar-toolbar">
         <button class="today" (click)="goToday()">Today</button>
         <div class="calendar-head"><button (click)="move(-1)">‹</button><h2>{{calendarTitle}}</h2><button (click)="move(1)">›</button></div>
@@ -51,7 +51,7 @@
       </div>
     </main>
 
-    <aside class="detail" *ngIf="selectedDay&&!selected&&section==='availability'">
+    <aside class="bp-brand-card detail" *ngIf="selectedDay&&!selected&&section==='availability'">
       <p>{{editingBlock?'EDIT':'NEW'}} AVAILABILITY</p><h2>{{selectedDay|date:'fullDate'}}</h2>
       <small *ngIf="isManager&&!salesUserId" class="validation">Choose a Sales-capable user to create or edit their blocks.</small>
       <small *ngIf="role==='admin'&&salesUserId===administratorSalesUserId" class="text-green-300">You are acting as Sales for this Company test flow.</small>
@@ -75,7 +75,7 @@
       <div class="day-blocks" *ngIf="availabilityFor(selectedDay).length"><h3>Saved blocks</h3><div *ngFor="let block of availabilityFor(selectedDay)"><span>{{block.sales_user_name?block.sales_user_name+' · ':''}}{{formatBlockTime(block.starts_at,block.timezone)}}–{{formatBlockTime(block.ends_at,block.timezone)}}</span><span class="row-actions" *ngIf="canManageBlock(block)"><button (click)="editAvailability(block)" aria-label="Edit availability"><span class="material-symbols-outlined">edit</span></button><button (click)="removeAvailability(block)" aria-label="Delete availability"><span class="material-symbols-outlined">delete</span></button></span></div></div>
     </aside>
 
-    <aside class="detail" *ngIf="selectedDay&&!selected&&section==='appointments'&&isManager">
+    <aside class="bp-brand-card detail" *ngIf="selectedDay&&!selected&&section==='appointments'&&isManager">
       <p>NEW APPOINTMENT</p><h2>{{selectedDay|date:'fullDate'}}</h2>
       <small *ngIf="!projectId||!salesUserId" class="validation">Choose a Project and a Sales-capable user before creating an appointment.</small>
       <label>Lead<select [(ngModel)]="newAppointment.lead_id" [disabled]="!projectId"><option value="">Choose a Project lead</option><option *ngFor="let lead of leads" [value]="lead.id">{{lead.full_name}} · {{lead.phone}}</option></select></label>
@@ -86,7 +86,7 @@
       <button (click)="createAppointment()" [disabled]="saving||!projectId||!salesUserId||!newAppointment.lead_id||(projectLocations.length>1&&!newAppointment.visit_location)">{{saving?'Saving…':'CREATE APPOINTMENT'}}</button>
     </aside>
 
-    <aside class="detail empty" *ngIf="selectedDay&&!selected&&section==='appointments'&&role==='sales'">Assigned appointments appear automatically. Select an appointment to review and confirm it.</aside>
+    <aside class="bp-brand-card detail empty" *ngIf="selectedDay&&!selected&&section==='appointments'&&role==='sales'">Assigned appointments appear automatically. Select an appointment to review and confirm it.</aside>
 
     <aside class="detail appointment" *ngIf="selected">
       <app-agent-context [meetingId]="selected.id"></app-agent-context>
@@ -100,7 +100,7 @@
       <section class="visit-form" *ngIf="canReportSelectedMeeting"><h3>Visit report{{role==='admin'?' · Administrator test mode':''}}</h3><label>Status<select [(ngModel)]="selected.status"><option *ngFor="let item of statusOptions(selected.status)" [value]="item.value">{{item.label}}</option></select></label><label>Notes<textarea [(ngModel)]="selected.visit_notes" rows="3" placeholder="Observations and follow-up notes"></textarea></label><label>Visit details<textarea [(ngModel)]="selected.visit_details" rows="3" placeholder="Property, preferences and relevant details"></textarea></label><label>Visit photo<input type="file" accept="image/jpeg,image/png,image/webp" (change)="selectFile($event,'visit_photo')"></label><button class="secondary" (click)="uploadAttachment('visit_photo')" [disabled]="!visitPhoto||attachmentSaving">UPLOAD PHOTO</button><ng-container *ngIf="selected.status==='sale_closed'"><label>Closing date<input type="date" [(ngModel)]="closingDate"></label><label>Sale evidence<input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" (change)="selectFile($event,'sale_evidence')"></label><button class="secondary" (click)="uploadAttachment('sale_evidence')" [disabled]="!saleEvidence||attachmentSaving">UPLOAD EVIDENCE</button><small class="validation" *ngIf="!hasEvidence()">Evidence is required before completing the sale.</small></ng-container><div class="attachments" *ngIf="selected.attachments?.length"><h3>Attachments</h3><button *ngFor="let attachment of selected.attachments" (click)="downloadAttachment(attachment)"><span class="material-symbols-outlined">attachment</span>{{attachment.original_filename}}</button></div><button (click)="saveMeeting()" [disabled]="saving||(selected.status==='sale_closed'&&(!closingDate||!hasEvidence()))">{{saving?'Saving…':'SAVE REPORT'}}</button></section>
     </aside>
 
-    <aside class="detail empty" *ngIf="!selected&&!selectedDay">Select a day or {{section==='availability'?'an availability block':'an appointment'}}.</aside>
+    <aside class="bp-brand-card detail empty" *ngIf="!selected&&!selectedDay">Select a day or {{section==='availability'?'an availability block':'an appointment'}}.</aside>
   </div>
   <div class="chat-modal" *ngIf="chatOpen && selectedLead" (click)="closeChat()">
     <section (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Full lead conversation">

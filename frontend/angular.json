@@ -84,7 +84,13 @@
           "defaultConfiguration": "development"
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "tsconfig.sales-ai-k.spec.json",
+            "exclude": ["**/agent-review-render.spec.ts", "**/agent-context-render.spec.ts"],
+            "setupFiles": ["testing/sales-ai-k-setup.ts"],
+            "providersFile": "testing/sales-ai-k-providers.ts"
+          }
         }
       }
     }

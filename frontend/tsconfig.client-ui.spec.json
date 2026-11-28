@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.spec.json",
+  "include": [
+    "src/app/shared/theme/client-theme.spec.ts",
+    "src/app/shared/layout/layout.spec.ts",
+    "src/app/pages/client/dashboard/dashboard.spec.ts",
+    "src/app/pages/client/leads/leads.spec.ts",
+    "src/app/pages/client/marketing/marketing.spec.ts",
+    "src/app/core/guards/company-completion.guard.spec.ts",
+    "src/app/pages/client/projects/project-list/project-list.spec.ts",
+    "src/app/pages/client/agent/agent.spec.ts",
+    "src/app/pages/client/sales/sales.spec.ts"
+  ]
+}

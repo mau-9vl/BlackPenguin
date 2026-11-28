@@ -1,0 +1,243 @@
+<section class="product-showcase" aria-label="AI agent network and product preview">
+  <div class="workflow-visual">
+    <div class="network-heading">
+      <h3 class="network-title">Every lead.<br /><span>Multiple AI agents.</span></h3>
+      <p class="network-intro">
+        Working together for a better conversation—and the right next step toward conversion.
+      </p>
+    </div>
+    <figure
+      class="agent-network"
+      [class.is-paused]="networkPaused"
+      aria-label="Sixty leads, each connected to six specialist AI agent roles"
+    >
+      <svg
+        appLivingNetwork
+        [networkMotionPaused]="networkPaused"
+        viewBox="35 25 510 500"
+        role="img"
+        aria-labelledby="agent-network-title agent-network-description"
+      >
+        <defs>
+          <radialGradient
+            *ngFor="let palette of communities; let i = index"
+            [attr.id]="'bp-community-' + i"
+            cx="30%"
+            cy="25%"
+            r="85%"
+          >
+            <stop offset="0%" [attr.stop-color]="palette.light" />
+            <stop offset="55%" [attr.stop-color]="palette.color" />
+            <stop offset="100%" [attr.stop-color]="palette.dark" />
+          </radialGradient>
+        </defs>
+        <title id="agent-network-title">Sixty leads. A connected AI network.</title>
+        <desc id="agent-network-description">
+          Each of sixty illustrative leads connects to six specialist agents for knowledge,
+          qualification, conversation, follow-up, booking and handoff. Animated connections
+          illustrate coordinated AI activity across the network.
+        </desc>
+        <g class="network-field">
+          <g aria-hidden="true" class="network-connections">
+            <g *ngFor="let link of networkConnections; let i = index">
+              <line
+                [attr.x1]="link.x1"
+                [attr.y1]="link.y1"
+                [attr.x2]="link.x2"
+                [attr.y2]="link.y2"
+                class="organic-connection"
+              />
+              <circle
+                [attr.cx]="link.x1"
+                [attr.cy]="link.y1"
+                r="2"
+                class="agent-to-agent-signal"
+                *ngIf="i % 3 === 0"
+                [style.--dx]="link.x2 - link.x1 + 'px'"
+                [style.--dy]="link.y2 - link.y1 + 'px'"
+                [style.animation-delay]="i * -0.67 + 's'"
+                [style.animation-duration]="5 + (i % 5) * 0.7 + 's'"
+              />
+            </g>
+          </g>
+          <g
+            *ngFor="let lead of leads; let i = index"
+            class="moving-cluster lead-cluster"
+            tabindex="0"
+            role="group"
+            [attr.aria-label]="lead.label + ' and its six specialist AI agents'"
+          >
+            <line
+              *ngFor="let link of lead.links"
+              [attr.x1]="link.x1"
+              [attr.y1]="link.y1"
+              [attr.x2]="link.x2"
+              [attr.y2]="link.y2"
+              class="cluster-bridge"
+            />
+            <g *ngFor="let node of lead.satellites">
+              <line
+                [attr.x1]="node.parent.x"
+                [attr.y1]="node.parent.y"
+                [attr.x2]="node.x"
+                [attr.y2]="node.y"
+                class="cluster-link"
+              />
+              <circle
+                [attr.cx]="node.x"
+                [attr.cy]="node.y"
+                [attr.r]="node.r"
+                class="cluster-dot dot-white"
+                [attr.data-node-name]="lead.label + ' · Context node'"
+                [attr.data-node-role]="agents[node.parent.role].name + ' context for this lead.'"
+                [style.fill]="'url(#bp-community-' + lead.community + ')'"
+              />
+            </g>
+            <g *ngFor="let node of lead.nodes; let role = index">
+              <line
+                [attr.x1]="lead.x"
+                [attr.y1]="lead.y"
+                [attr.x2]="node.x"
+                [attr.y2]="node.y"
+                class="network-link"
+                [class.is-selected]="selectedAgent === role"
+              />
+              <circle
+                [attr.cx]="lead.x"
+                [attr.cy]="lead.y"
+                r="1.8"
+                class="network-particle"
+                *ngIf="role === 0"
+                [style.--dx]="node.x - lead.x + 'px'"
+                [style.--dy]="node.y - lead.y + 'px'"
+                [style.animation-delay]="(i + role) * -0.55 + 's'"
+              />
+              <circle
+                [attr.cx]="node.x"
+                [attr.cy]="node.y"
+                r="2.8"
+                class="team-agent-node"
+                [attr.data-node-name]="lead.label + ' · ' + agents[role].short + ' AI'"
+                [attr.data-node-role]="agents[role].detail"
+                [style.fill]="'url(#bp-community-' + lead.community + ')'"
+                [class.is-selected]="selectedAgent === role"
+              >
+                <title>{{ lead.label }} · {{ agents[role].name }}</title>
+              </circle>
+            </g>
+            <circle
+              [attr.cx]="lead.nodes[0].x"
+              [attr.cy]="lead.nodes[0].y"
+              r="2"
+              class="agent-to-agent-signal"
+              [style.--dx]="lead.nodes[1].x - lead.nodes[0].x + 'px'"
+              [style.--dy]="lead.nodes[1].y - lead.nodes[0].y + 'px'"
+              [style.animation-delay]="i * -0.7 + 's'"
+            />
+            <circle [attr.cx]="lead.x" [attr.cy]="lead.y" r="7" class="lead-halo" />
+            <circle
+              [attr.cx]="lead.x"
+              [attr.cy]="lead.y"
+              r="4.5"
+              class="lead-node"
+              [attr.data-node-name]="lead.label"
+              data-node-role="Buyer lead supported by six specialist AI agents."
+              [style.fill]="'url(#bp-community-' + lead.community + ')'"
+            />
+            <text *ngIf="i < 6" [attr.x]="lead.x" [attr.y]="lead.y + 18" class="multi-lead-caption">
+              {{ agents[i].short }}
+            </text>
+          </g>
+        </g>
+      </svg>
+      <div class="network-tooltip" role="tooltip" hidden><strong></strong><span></span></div>
+    </figure>
+  </div>
+  <div class="preview-column">
+    <div class="product-principles">
+      <div>
+        <h3>Project knowledge. Fewer repeated explanations.</h3>
+        <p>Build company and project profiles from websites, documents, and structured review.</p>
+      </div>
+      <div>
+        <h3>Conversation history. Ready for the next rep.</h3>
+        <p>See buyer preferences and prior messages before your team takes over.</p>
+      </div>
+      <div>
+        <h3>Team controls. More confident oversight.</h3>
+        <p>Use role-based access, review extracted information, and manage project readiness.</p>
+      </div>
+    </div>
+    <figure class="product-preview">
+      <div class="product-frame">
+        <div class="frame-bar">
+          <span class="frame-brand">Black Penguin</span><span>Project onboarding</span
+          ><span class="frame-demo">Demo data</span>
+        </div>
+        <div class="preview-media">
+          <img
+            src="/marketing/onboarding-demo-cover.webp"
+            width="1440"
+            height="936"
+            alt="BlackPenguin project onboarding with the BP Onboarding orb, website input, and four setup steps."
+            fetchpriority="high"
+            decoding="async"
+          />
+
+          <div
+            id="demo-video-notice"
+            class="demo-video-notice"
+            *ngIf="demoNoticeVisible"
+            role="status"
+          >
+            <p>Demo video coming soon.</p>
+            <a href="#waitlist">Book a guided demo <span aria-hidden="true">↗</span></a>
+            <button
+              type="button"
+              aria-label="Close demo video message"
+              (click)="demoNoticeVisible = false; demoPlay.focus()"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+        <div class="demo-player-controls" role="group" aria-label="Demo player controls">
+          <button class="player-control" type="button" disabled aria-label="Shuffle demos">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 6h2c5 0 9 12 14 12h2M17 14l4 4-4 4M3 18h2c2 0 4-2 6-6s5-6 8-6h2M17 2l4 4-4 4"
+              />
+            </svg>
+          </button>
+          <button class="player-control" type="button" disabled aria-label="Previous demo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="filled" d="M5 4h3v16H5zM19 4v16L8 12z" />
+            </svg>
+          </button>
+          <button
+            class="preview-play"
+            #demoPlay
+            type="button"
+            aria-label="Play product demo"
+            [attr.aria-expanded]="demoNoticeVisible"
+            aria-controls="demo-video-notice"
+            (click)="demoNoticeVisible = !demoNoticeVisible"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13l10-6.5z" /></svg>
+          </button>
+          <button class="player-control" type="button" disabled aria-label="Next demo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="filled" d="M16 4h3v16h-3zM5 4l11 8-11 8z" />
+            </svg>
+          </button>
+          <button class="player-control" type="button" disabled aria-label="Repeat demo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 9V7a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h10M14 15l4 4-4 4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <figcaption>Product preview · demonstration data</figcaption>
+    </figure>
+  </div>
+</section>

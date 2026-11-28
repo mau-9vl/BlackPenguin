@@ -4,38 +4,50 @@ import { describe, expect, it, vi } from 'vitest';
 import { LeadsComponent } from './leads';
 
 describe('LeadsComponent', () => {
-  const component = () => new LeadsComponent(
-    {} as any,
-    { markForCheck: () => undefined } as any,
-    { navigate: () => Promise.resolve(true) } as any,
-  );
+  const component = () =>
+    new LeadsComponent(
+      {} as any,
+      { markForCheck: () => undefined } as any,
+      { navigate: () => Promise.resolve(true) } as any,
+    );
 
   it('keeps the compatibility score and protected-trait-safe segments', () => {
     const value = component();
-    expect(value.score({ intent_score: .73 })).toBe(73);
+    expect(value.score({ intent_score: 0.73 })).toBe(73);
     expect(value.segments).toContain('downsizing');
     expect(value.segments).not.toContain('retirement_age');
   });
 
   it('adds a new Meta lead and opens its conversation without F5', () => {
     const navigations: any[] = [];
-    const lead = { id: 'lead-1', project_id: 'project-1', platform: 'meta', full_name: 'Meta Lead' };
+    const lead = {
+      id: 'lead-1',
+      project_id: 'project-1',
+      platform: 'meta',
+      full_name: 'Meta Lead',
+    };
     const http = {
-      get: (url: string) => url.includes('/leads/lead-1')
-        ? of({ ...lead, conversation_id: 'conversation-1' })
-        : of([lead]),
+      get: (url: string) =>
+        url.includes('/leads/lead-1')
+          ? of({ ...lead, conversation_id: 'conversation-1' })
+          : of([lead]),
     };
     const component = new LeadsComponent(
       http as any,
       { markForCheck: () => undefined } as any,
-      { navigate: (...args: any[]) => { navigations.push(args); return Promise.resolve(true); } } as any,
+      {
+        navigate: (...args: any[]) => {
+          navigations.push(args);
+          return Promise.resolve(true);
+        },
+      } as any,
     );
     (component as any).snapshotReady = true;
     (component as any).knownLeadIds = new Set(['existing']);
 
     (component as any).pollLeads();
 
-    expect(component.leads.map(item => item.id)).toEqual(['lead-1']);
+    expect(component.leads.map((item) => item.id)).toEqual(['lead-1']);
     expect(component.selected.conversation_id).toBe('conversation-1');
     expect(navigations[0][0]).toEqual(['/app/agent']);
     expect(navigations[0][1].queryParams).toEqual({ project: 'project-1', lead: 'lead-1' });
@@ -48,11 +60,15 @@ describe('LeadsComponent', () => {
       budget: { minimum: 500000, currency: 'USD' },
     });
 
-    expect(rows.some(row => row.group && row.label === 'Selected product')).toBe(true);
-    expect(rows.some(row => row.label === 'Name' && row.value === 'Shoreline Collection')).toBe(true);
-    expect(rows.some(row => row.label === 'Minimum' && row.value === '500,000')).toBe(true);
-    expect(rows.every(row => !row.value.includes('{'))).toBe(true);
-    expect(value.structuredSummary('{"budget":{"minimum":500000}}')).toEqual({ budget: { minimum: 500000 } });
+    expect(rows.some((row) => row.group && row.label === 'Selected product')).toBe(true);
+    expect(rows.some((row) => row.label === 'Name' && row.value === 'Shoreline Collection')).toBe(
+      true,
+    );
+    expect(rows.some((row) => row.label === 'Minimum' && row.value === '500,000')).toBe(true);
+    expect(rows.every((row) => !row.value.includes('{'))).toBe(true);
+    expect(value.structuredSummary('{"budget":{"minimum":500000}}')).toEqual({
+      budget: { minimum: 500000 },
+    });
     expect(value.structuredSummary('Human-readable summary')).toBeNull();
   });
 
@@ -63,7 +79,9 @@ describe('LeadsComponent', () => {
       http as any,
       { markForCheck: () => undefined } as any,
       { navigate: () => Promise.resolve(true) } as any,
-      { snapshot: { queryParamMap: { get: (key: string) => key === 'lead' ? 'lead-1' : null } } } as any,
+      {
+        snapshot: { queryParamMap: { get: (key: string) => (key === 'lead' ? 'lead-1' : null) } },
+      } as any,
     );
     value.ngOnInit();
     expect(value.selected).toEqual(lead);
@@ -71,7 +89,11 @@ describe('LeadsComponent', () => {
 
   it('loads superadmin leads even when the project filter request fails', () => {
     const lead = { id: 'legacy-lead', project_id: null, full_name: 'Legacy Lead' };
-    const http = { get: vi.fn((url: string) => url.includes('/admin/companies/') ? throwError(() => new Error('failed')) : of([lead])) };
+    const http = {
+      get: vi.fn((url: string) =>
+        url.includes('/admin/companies/') ? throwError(() => new Error('failed')) : of([lead]),
+      ),
+    };
     const value = new LeadsComponent(
       http as any,
       { markForCheck: () => undefined } as any,
@@ -83,12 +105,19 @@ describe('LeadsComponent', () => {
     value.selectCompany();
 
     expect(value.leads).toEqual([lead]);
-    expect(http.get).toHaveBeenCalledWith(expect.stringContaining('/sales/admin/leads?company_id=company-1'));
+    expect(http.get).toHaveBeenCalledWith(
+      expect.stringContaining('/sales/admin/leads?company_id=company-1'),
+    );
   });
 
   it('exports the active filters and downloads an individual Lead Record', () => {
     const calls: Array<{ url: string; options: any }> = [];
-    const http = { get: (url: string, options: any) => { calls.push({ url, options }); return of(new Blob(['ok'])); } };
+    const http = {
+      get: (url: string, options: any) => {
+        calls.push({ url, options });
+        return of(new Blob(['ok']));
+      },
+    };
     const value = new LeadsComponent(
       http as any,
       { markForCheck: () => undefined } as any,
@@ -96,7 +125,9 @@ describe('LeadsComponent', () => {
     );
     const files: string[] = [];
     (value as any).saveBlob = (_blob: Blob, filename: string) => files.push(filename);
-    value.projectId = 'project-1'; value.tier = 'hot'; value.search = 'George';
+    value.projectId = 'project-1';
+    value.tier = 'hot';
+    value.search = 'George';
     value.selected = { id: 'lead-1' };
 
     value.exportCurrentView();
@@ -112,10 +143,16 @@ describe('LeadsComponent', () => {
   });
 
   it('validates deletion reasons and renders structured backend errors', () => {
-    const http = { delete: vi.fn().mockReturnValue(throwError(() => ({
-      status: 422,
-      error: { detail: [{ loc: ['body', 'reason'], msg: 'String should have at least 5 characters' }] },
-    }))) };
+    const http = {
+      delete: vi.fn().mockReturnValue(
+        throwError(() => ({
+          status: 422,
+          error: {
+            detail: [{ loc: ['body', 'reason'], msg: 'String should have at least 5 characters' }],
+          },
+        })),
+      ),
+    };
     const value = new LeadsComponent(
       http as any,
       { markForCheck: () => undefined } as any,
@@ -133,5 +170,24 @@ describe('LeadsComponent', () => {
     value.deleteLead();
     expect(value.error).toBe('Reason: String should have at least 5 characters');
     expect(value.error).not.toContain('[object Object]');
+  });
+});
+
+describe('Client lead table', () => {
+  it('sorts a filtered view without mutating server order', () => {
+    const component = new LeadsComponent(
+      {} as any,
+      { markForCheck: () => undefined } as any,
+      {} as any,
+    );
+    component.leads = [
+      { full_name: 'Zoe', phone: '+15550000001', email: 'zoe@example.com', intent_score: 0.2 },
+      { full_name: 'Alex', phone: '+15550000002', email: 'alex@example.com', intent_score: 0.8 },
+    ];
+    component.sortBy = 'name';
+    expect(component.visible.map((row) => row.full_name)).toEqual(['Alex', 'Zoe']);
+    expect(component.leads[0].full_name).toBe('Zoe');
+    component.search = 'zoe@';
+    expect(component.visible.map((row) => row.full_name)).toEqual(['Zoe']);
   });
 });

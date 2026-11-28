@@ -17,7 +17,7 @@ import { ModalComponent } from '../../../../shared/ui/modal/modal';
 export class WaitlistPageComponent implements OnInit {
   entries: any[] = [];
   isLoading: boolean = true;
-  
+
   showDeleteModal: boolean = false;
   entryToDeleteId: string | null = null;
   isDeleting: boolean = false;
@@ -32,7 +32,7 @@ export class WaitlistPageComponent implements OnInit {
     this.loadWaitlist();
   }
 
-  private get baseUrl() { return isDevMode() ? 'http://localhost:8000' : 'https://blackpenguin.ai'; }
+  private get baseUrl() { return isDevMode() ? 'http://127.0.0.1:8001' : 'https://blackpenguin.ai'; }
   private get headers() {
     return new HttpHeaders().set('Authorization', `Bearer ${localStorage.getItem('bp_token')}`);
   }

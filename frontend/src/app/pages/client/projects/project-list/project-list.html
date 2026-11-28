@@ -1,59 +1,158 @@
 <div class="bp-page">
-  <div class="absolute top-0 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+  <div
+    class="absolute top-0 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] pointer-events-none z-0"
+  ></div>
 
   <div class="bp-page__container bp-page__container--data">
-    <div class="bp-page-header">
+    <ng-template appClientActions><div class="bp-page-header">
       <div>
-        <h1 class="text-3xl font-light tracking-tight">Real Estate <span class="text-secondary font-medium">Projects</span></h1>
-        <p class="text-sm text-gray-400 mt-1">Manage your developments and train the AI on their specifics.</p>
+        <h1 class="section-title">Projects</h1>
       </div>
-      <button *ngIf="canManageProjects" (click)="createProject()" [disabled]="isCreating" class="px-5 py-2.5 bg-white text-black text-sm font-semibold rounded-xl hover:bg-secondary transition-colors flex items-center gap-2 disabled:cursor-wait disabled:opacity-60">
-        <span class="material-symbols-outlined text-[18px]" [class.animate-spin]="isCreating">{{ isCreating ? 'progress_activity' : 'add' }}</span>
+      <button
+        *ngIf="canManageProjects"
+        (click)="createProject()"
+        [disabled]="isCreating"
+        class="px-5 py-2.5 bg-white text-black text-sm font-semibold rounded-xl hover:bg-secondary transition-colors flex items-center gap-2 disabled:cursor-wait disabled:opacity-60"
+      >
+        <span class="material-symbols-outlined text-[18px]" [class.animate-spin]="isCreating">{{
+          isCreating ? 'progress_activity' : 'add'
+        }}</span>
         {{ isCreating ? 'Creating workspace...' : 'New Project' }}
+      </button>
+    </div></ng-template>
+
+    <div *ngIf="isLoading" class="flex justify-center py-20">
+      <div
+        class="animate-spin h-8 w-8 border-2 border-secondary border-t-transparent rounded-full"
+      ></div>
+    </div>
+
+    <div
+      *ngIf="!isLoading && projects.length === 0"
+      class="liquid-glass border border-white/5 rounded-2xl p-12 text-center"
+    >
+      <span class="material-symbols-outlined text-4xl text-gray-500 mb-3">domain_disabled</span>
+      <h3 class="text-lg font-medium text-white mb-1">No projects yet</h3>
+      <p class="text-sm text-gray-400 mb-6">
+        Create your first real estate project to start the AI onboarding.
+      </p>
+      <button
+        *ngIf="canManageProjects"
+        (click)="createProject()"
+        [disabled]="isCreating"
+        class="px-5 py-2 bg-secondary/10 text-secondary border border-secondary/20 hover:bg-secondary/20 transition-colors rounded-lg text-sm font-medium disabled:opacity-50"
+      >
+        {{ isCreating ? 'Creating...' : 'Create First Project' }}
       </button>
     </div>
 
-    <div *ngIf="isLoading" class="flex justify-center py-20">
-      <div class="animate-spin h-8 w-8 border-2 border-secondary border-t-transparent rounded-full"></div>
+    <div *ngIf="!isLoading && projects.length > 0" class="project-list-toolbar">
+      <label for="project-search">Search projects</label
+      ><input
+        id="project-search"
+        type="search"
+        [(ngModel)]="search"
+        placeholder="Search name or location"
+      /><span>{{ visibleProjects.length }} of {{ projects.length }} projects</span>
     </div>
-
-    <div *ngIf="!isLoading && projects.length === 0" class="liquid-glass border border-white/5 rounded-2xl p-12 text-center">
-      <span class="material-symbols-outlined text-4xl text-gray-500 mb-3">domain_disabled</span>
-      <h3 class="text-lg font-medium text-white mb-1">No projects yet</h3>
-      <p class="text-sm text-gray-400 mb-6">Create your first real estate project to start the AI onboarding.</p>
-      <button *ngIf="canManageProjects" (click)="createProject()" [disabled]="isCreating" class="px-5 py-2 bg-secondary/10 text-secondary border border-secondary/20 hover:bg-secondary/20 transition-colors rounded-lg text-sm font-medium disabled:opacity-50">{{ isCreating ? 'Creating...' : 'Create First Project' }}</button>
+    <div
+      *ngIf="!isLoading && projects.length > 0 && !visibleProjects.length"
+      class="app-panel project-no-results"
+    >
+      <h2>No matching projects</h2>
+      <p>Try a different project name or location.</p>
+      <button type="button" class="app-button" (click)="search = ''">Clear search</button>
     </div>
-
-    <div *ngIf="!isLoading && projects.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div *ngFor="let p of projects" class="bg-white/5 border border-white/10 hover:border-white/20 hover:bg-white/10 transition-all rounded-2xl p-6 flex flex-col justify-between">
+    <div *ngIf="!isLoading && projects.length > 0" class="portfolio-grid grid gap-5">
+      <div
+        *ngFor="let p of visibleProjects"
+        class="bp-brand-card rounded-2xl p-5 flex flex-col justify-between"
+      >
         <div>
           <div class="flex justify-between items-start mb-4">
-            <h3 class="text-lg font-medium text-white flex items-center gap-2">{{ p.name }} <span *ngIf="p.is_demo" class="text-[10px] uppercase tracking-wider px-2 py-1 rounded-full border border-cyan-400/20 text-cyan-300 bg-cyan-400/5">Demo</span></h3>
-            <span *ngIf="p.profile?.completion?.can_complete" class="material-symbols-outlined text-green-400 text-sm bg-green-400/10 p-1.5 rounded-md">verified</span>
-            <span *ngIf="!p.profile?.completion?.can_complete" class="material-symbols-outlined text-yellow-400 text-sm bg-yellow-400/10 p-1.5 rounded-md">pending</span>
+            <h3 class="text-lg font-medium text-white flex items-center gap-2">
+              {{ p.name }}
+              <span
+                *ngIf="p.is_demo"
+                class="text-[10px] uppercase tracking-wider px-2 py-1 rounded-full border border-cyan-400/20 text-cyan-300 bg-cyan-400/5"
+                >Demo</span
+              >
+            </h3>
+            <span
+              *ngIf="p.profile?.completion?.can_complete"
+              class="material-symbols-outlined text-green-400 text-sm bg-green-400/10 p-1.5 rounded-md"
+              >verified</span
+            >
+            <span
+              *ngIf="!p.profile?.completion?.can_complete"
+              class="material-symbols-outlined text-yellow-400 text-sm bg-yellow-400/10 p-1.5 rounded-md"
+              >pending</span
+            >
           </div>
-          <p class="text-xs text-gray-400 mb-4 flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">location_on</span> {{ p.city || 'No city defined' }}</p>
-          
-          <div class="space-y-2 mb-6">
-            <div class="flex justify-between text-[10px] uppercase tracking-wider">
+          <p class="text-xs text-gray-400 mb-4 flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px]">location_on</span>
+            {{ p.city || 'No city defined' }}
+          </p>
+
+          <div class="brand-card-inset space-y-2 mb-5">
+            <div
+              class="project-readiness flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs"
+            >
               <span class="text-gray-400">Project profile</span>
               <span class="text-secondary">{{ p.profile?.completion?.percentage || 0 }}%</span>
-              <span [class.text-green-400]="p.profile?.completion?.sales_activation_status === 'ready'" [class.text-gray-500]="p.profile?.completion?.sales_activation_status !== 'ready'">Sales {{ p.profile?.completion?.sales_activation_status === 'ready' ? 'ready' : 'not ready' }}</span>
+              <span
+                [class.text-green-400]="p.profile?.completion?.sales_activation_status === 'ready'"
+                [class.text-gray-500]="p.profile?.completion?.sales_activation_status !== 'ready'"
+                >Sales
+                {{
+                  p.profile?.completion?.sales_activation_status === 'ready' ? 'ready' : 'not ready'
+                }}</span
+              >
             </div>
             <div class="w-full h-1.5 bg-black rounded-full overflow-hidden flex">
-              <div class="h-full bg-green-500 transition-all" [style.width.%]="p.profile?.completion?.percentage || 0"></div>
+              <div
+                class="h-full bg-green-500 transition-all"
+                [style.width.%]="p.profile?.completion?.percentage || 0"
+              ></div>
             </div>
-            <p *ngIf="p.profile?.completion?.required_fields_complete && p.profile?.completion?.finalization_blockers?.length" class="rounded-lg border border-amber-500/20 bg-amber-500/[0.07] px-3 py-2 text-[10px] leading-4 text-amber-200">
-              Profile 100% · {{ p.profile.completion.finalization_blockers.length }} final review item{{ p.profile.completion.finalization_blockers.length === 1 ? '' : 's' }} pending
+            <p
+              *ngIf="
+                p.profile?.completion?.required_fields_complete &&
+                p.profile?.completion?.finalization_blockers?.length
+              "
+              class="rounded-lg border border-amber-500/20 bg-amber-500/[0.07] px-3 py-2 text-[10px] leading-4 text-amber-200"
+            >
+              Profile 100% · {{ p.profile.completion.finalization_blockers.length }} final review
+              item{{ p.profile.completion.finalization_blockers.length === 1 ? '' : 's' }} pending
             </p>
           </div>
         </div>
 
         <div class="flex gap-2">
-          <a [routerLink]="isSales || p.onboarding_status === 'completed' ? ['/app/projects', p.id] : ['/app/projects', p.id, 'onboarding']" class="min-w-0 flex-1 py-2.5 bg-black/50 border border-white/10 hover:border-secondary/50 hover:text-secondary text-white text-sm font-medium rounded-xl transition-colors text-center cursor-pointer block">
-            {{ isSales || p.onboarding_status === 'completed' ? 'View Project' : (p.profile?.completion?.required_fields_complete && p.profile?.completion?.finalization_blockers?.length ? 'Review pending items' : 'Continue Onboarding') }}
+          <a
+            [routerLink]="
+              isSales || p.onboarding_status === 'completed'
+                ? ['/app/projects', p.id]
+                : ['/app/projects', p.id, 'onboarding']
+            "
+            class="brand-card-action min-w-0 flex-1 py-2.5 bg-black/50 border border-white/10 hover:border-secondary/50 hover:text-secondary text-white text-sm font-medium rounded-xl transition-colors text-center cursor-pointer block"
+          >
+            {{
+              isSales || p.onboarding_status === 'completed'
+                ? 'View Project'
+                : p.profile?.completion?.required_fields_complete &&
+                    p.profile?.completion?.finalization_blockers?.length
+                  ? 'Review pending items'
+                  : 'Continue Onboarding'
+            }}
           </a>
-          <button *ngIf="canManageProjects && !p.is_demo" (click)="openDeleteModal(p)" class="flex w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-black/50 text-gray-400 transition hover:border-red-400/40 hover:bg-red-500/10 hover:text-red-300" [attr.aria-label]="'Delete ' + p.name" title="Archive or delete project">
+          <button
+            *ngIf="canManageProjects && !p.is_demo"
+            (click)="openDeleteModal(p)"
+            class="flex w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-black/50 text-gray-400 transition hover:border-red-400/40 hover:bg-red-500/10 hover:text-red-300"
+            [attr.aria-label]="'Delete ' + p.name"
+            title="Archive or delete project"
+          >
             <span class="material-symbols-outlined text-[19px]">delete</span>
           </button>
         </div>
@@ -61,42 +160,93 @@
     </div>
   </div>
 
-  <div *ngIf="showDeleteModal" class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm sm:items-center sm:p-6">
-    <div class="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#0a0a0a] p-6 shadow-2xl sm:max-h-[calc(100dvh-3rem)]">
+  <div
+    *ngIf="showDeleteModal"
+    class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm sm:items-center sm:p-6"
+  >
+    <div
+      class="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#0a0a0a] p-6 shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
+    >
       <div class="flex items-start justify-between gap-4">
         <div>
           <h2 class="text-xl font-light text-white">Project actions</h2>
           <p class="mt-1 text-sm text-gray-400">{{ projectToDelete?.name }}</p>
         </div>
-        <button (click)="closeDeleteModal()" [disabled]="isDeleting" class="rounded-lg p-1 text-gray-500 hover:bg-white/10 hover:text-white disabled:opacity-40"><span class="material-symbols-outlined">close</span></button>
+        <button
+          (click)="closeDeleteModal()"
+          [disabled]="isDeleting"
+          class="rounded-lg p-1 text-gray-500 hover:bg-white/10 hover:text-white disabled:opacity-40"
+        >
+          <span class="material-symbols-outlined">close</span>
+        </button>
       </div>
 
-      <div *ngIf="isCheckingDeletion" class="flex items-center justify-center gap-3 py-10 text-sm text-gray-400">
-        <span class="h-5 w-5 animate-spin rounded-full border-2 border-secondary border-t-transparent"></span>
+      <div
+        *ngIf="isCheckingDeletion"
+        class="flex items-center justify-center gap-3 py-10 text-sm text-gray-400"
+      >
+        <span
+          class="h-5 w-5 animate-spin rounded-full border-2 border-secondary border-t-transparent"
+        ></span>
         Checking project activity...
       </div>
 
       <div *ngIf="!isCheckingDeletion && deletionImpact" class="mt-6">
         <div class="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
-          <div class="rounded-xl bg-white/5 p-3"><span class="block text-gray-500">Leads</span><strong class="mt-1 block text-white">{{ deletionImpact.leads }}</strong></div>
-          <div class="rounded-xl bg-white/5 p-3"><span class="block text-gray-500">Meetings</span><strong class="mt-1 block text-white">{{ deletionImpact.meetings }}</strong></div>
-          <div class="rounded-xl bg-white/5 p-3"><span class="block text-gray-500">Campaigns</span><strong class="mt-1 block text-white">{{ deletionImpact.campaigns }}</strong></div>
-          <div class="rounded-xl bg-white/5 p-3"><span class="block text-gray-500">Files</span><strong class="mt-1 block text-white">{{ deletionImpact.files }}</strong></div>
+          <div class="rounded-xl bg-white/5 p-3">
+            <span class="block text-gray-500">Leads</span
+            ><strong class="mt-1 block text-white">{{ deletionImpact.leads }}</strong>
+          </div>
+          <div class="rounded-xl bg-white/5 p-3">
+            <span class="block text-gray-500">Meetings</span
+            ><strong class="mt-1 block text-white">{{ deletionImpact.meetings }}</strong>
+          </div>
+          <div class="rounded-xl bg-white/5 p-3">
+            <span class="block text-gray-500">Campaigns</span
+            ><strong class="mt-1 block text-white">{{ deletionImpact.campaigns }}</strong>
+          </div>
+          <div class="rounded-xl bg-white/5 p-3">
+            <span class="block text-gray-500">Files</span
+            ><strong class="mt-1 block text-white">{{ deletionImpact.files }}</strong>
+          </div>
         </div>
 
-        <div *ngIf="deletionImpact.can_delete; else archiveRecommended" class="mt-5 rounded-xl border border-red-500/20 bg-red-500/5 p-4">
-          <p class="text-sm text-red-200">Permanent deletion removes the profile, onboarding chat, sources, draft campaigns, brokers, and stored files. This cannot be undone.</p>
-          <label class="mt-4 block text-[10px] font-bold uppercase tracking-widest text-gray-500">Type the exact project name</label>
-          <input [(ngModel)]="confirmProjectName" [placeholder]="projectToDelete?.name" class="mt-2 w-full rounded-xl border border-white/10 bg-black px-4 py-2.5 text-sm text-white outline-none focus:border-red-400/50" />
-          <button (click)="deleteProject()" [disabled]="isDeleting || confirmProjectName !== projectToDelete?.name" class="mt-4 w-full rounded-xl bg-red-500/15 py-2.5 text-sm font-semibold text-red-200 transition hover:bg-red-500/25 disabled:cursor-not-allowed disabled:opacity-40">
+        <div
+          *ngIf="deletionImpact.can_delete; else archiveRecommended"
+          class="mt-5 rounded-xl border border-red-500/20 bg-red-500/5 p-4"
+        >
+          <p class="text-sm text-red-200">
+            Permanent deletion removes the profile, onboarding chat, sources, draft campaigns,
+            brokers, and stored files. This cannot be undone.
+          </p>
+          <label class="mt-4 block text-[10px] font-bold uppercase tracking-widest text-gray-500"
+            >Type the exact project name</label
+          >
+          <input
+            [(ngModel)]="confirmProjectName"
+            [placeholder]="projectToDelete?.name"
+            class="mt-2 w-full rounded-xl border border-white/10 bg-black px-4 py-2.5 text-sm text-white outline-none focus:border-red-400/50"
+          />
+          <button
+            (click)="deleteProject()"
+            [disabled]="isDeleting || confirmProjectName !== projectToDelete?.name"
+            class="mt-4 w-full rounded-xl bg-red-500/15 py-2.5 text-sm font-semibold text-red-200 transition hover:bg-red-500/25 disabled:cursor-not-allowed disabled:opacity-40"
+          >
             {{ isDeleting ? 'Deleting...' : 'Delete permanently' }}
           </button>
         </div>
 
         <ng-template #archiveRecommended>
           <div class="mt-5 rounded-xl border border-secondary/20 bg-secondary/5 p-4">
-            <p class="text-sm text-gray-300">This project has commercial activity. Permanent deletion is blocked to protect leads, meetings, and active campaigns.</p>
-            <button (click)="archiveProject()" [disabled]="isDeleting" class="mt-4 w-full rounded-xl bg-secondary/15 py-2.5 text-sm font-semibold text-secondary transition hover:bg-secondary/25 disabled:opacity-40">
+            <p class="text-sm text-gray-300">
+              This project has commercial activity. Permanent deletion is blocked to protect leads,
+              meetings, and active campaigns.
+            </p>
+            <button
+              (click)="archiveProject()"
+              [disabled]="isDeleting"
+              class="mt-4 w-full rounded-xl bg-secondary/15 py-2.5 text-sm font-semibold text-secondary transition hover:bg-secondary/25 disabled:opacity-40"
+            >
               {{ isDeleting ? 'Archiving...' : 'Archive project' }}
             </button>
           </div>

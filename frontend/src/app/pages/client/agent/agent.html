@@ -1,43 +1,72 @@
 <section class="agent-page">
-  <header class="agent-header">
+  <ng-template appClientActions><header class="agent-header">
     <div>
-      <p>{{ role === 'sales' ? 'ASSIGNED LEAD CONVERSATIONS' : 'AI SALES AGENT' }}</p>
-      <h1>{{ role === 'sales' ? 'Lead chats' : 'Lead conversations' }}</h1>
-      <span
-        >{{ role === 'sales' ? 'Review the messaging history and context for leads assigned to you.' : 'Monitor live SMS and WhatsApp conversations, AI activity and human handoffs.' }}</span
-      >
+      <h1 class="section-title">Conversations</h1>
     </div>
     <div class="header-actions" *ngIf="role !== 'sales'">
-      <select [(ngModel)]="projectId" (change)="projectChanged()">
+      <select
+        aria-label="Filter conversations by project"
+        [(ngModel)]="projectId"
+        (change)="projectChanged()"
+      >
         <option value="">All leads</option>
         <option *ngFor="let project of options" [value]="project.id">
           {{ project.name }}
         </option></select
       ><button class="primary" (click)="openSetup('live_meta')">Add lead</button>
     </div>
-  </header>
-  <div class="demo-banner" [class.live-warning]="setupOpen && setupMode === 'live_meta'" *ngIf="role !== 'sales' && (setupOpen || !selected || !isLive)">
+  </header></ng-template>
+  <div
+    class="demo-banner"
+    [class.live-warning]="setupOpen && setupMode === 'live_meta'"
+    *ngIf="role !== 'sales' && (setupOpen || !selected || !isLive)"
+  >
     <span class="material-symbols-outlined">science</span>
     <div>
-      <strong>{{ setupOpen && setupMode === 'live_meta' ? 'Live messaging' : (isMetaSimulation ? 'Real Meta lead · simulated delivery' : 'Safe simulation') }}</strong
-      ><small
-        >{{ setupOpen && setupMode === 'live_meta' ? 'The lead is registered and contacted through the Company’s verified SMS or WhatsApp channel. Provider charges apply.' : (isMetaSimulation ? 'This lead came from the configured Meta form. Live messaging is disabled, so replies stay inside Black Penguin.' : 'No external message is sent. Calendar availability is checked; a real test event is created only when explicitly requested after booking.') }}</small
-      >
+      <strong>{{
+        setupOpen && setupMode === 'live_meta'
+          ? 'Live messaging'
+          : isMetaSimulation
+            ? 'Real Meta lead · simulated delivery'
+            : 'Safe simulation'
+      }}</strong
+      ><small>{{
+        setupOpen && setupMode === 'live_meta'
+          ? 'The lead is registered and contacted through the Company’s verified SMS or WhatsApp channel. Provider charges apply.'
+          : isMetaSimulation
+            ? 'This lead came from the configured Meta form. Live messaging is disabled, so replies stay inside Black Penguin.'
+            : 'No external message is sent. Calendar availability is checked; a real test event is created only when explicitly requested after booking.'
+      }}</small>
     </div>
   </div>
-  <div *ngIf="error" class="notice error">{{ error }}<button (click)="error = ''">×</button></div>
-  <div *ngIf="success" class="notice success">
+  <div *ngIf="error" class="notice error" role="alert">
+    {{ error }}<button (click)="error = ''">×</button>
+  </div>
+  <div *ngIf="success" class="notice success" role="status">
     {{ success }}<button (click)="success = ''">×</button>
   </div>
 
-  <section class="setup-card" *ngIf="setupOpen && role !== 'sales'">
+  <section class="bp-brand-card setup-card" *ngIf="setupOpen && role !== 'sales'">
     <div class="setup-head">
       <div>
         <p>{{ setupMode === 'live_meta' ? 'NEW LEAD' : 'SIMULATED META LEAD FORM' }}</p>
-        <h2>{{ setupMode === 'live_meta' ? 'Add a lead and start messaging' : 'Create a test lead' }}</h2>
-        <span>{{ setupMode === 'live_meta' ? 'Enter the minimum contact data. Commercial preferences are qualified progressively by the agent.' : "The form submission starts the agent's first simulated message automatically." }}</span>
+        <h2>
+          {{ setupMode === 'live_meta' ? 'Add a lead and start messaging' : 'Create a test lead' }}
+        </h2>
+        <span>{{
+          setupMode === 'live_meta'
+            ? 'Enter the minimum contact data. Commercial preferences are qualified progressively by the agent.'
+            : "The form submission starts the agent's first simulated message automatically."
+        }}</span>
       </div>
-      <button (click)="setupOpen = false" *ngIf="selected">×</button>
+      <button
+        type="button"
+        class="app-button"
+        (click)="setupOpen = false"
+        aria-label="Close lead form"
+      >
+        View inbox
+      </button>
     </div>
     <div class="setup-grid">
       <label *ngIf="setupMode === 'live_meta'"
@@ -45,7 +74,9 @@
           <option *ngFor="let source of leadSources" [value]="source.code">
             {{ source.label }}
           </option></select
-        ><small>Additional source data is captured automatically when an integration supplies it.</small></label
+        ><small
+          >Additional source data is captured automatically when an integration supplies it.</small
+        ></label
       >
       <label
         >Project *<select [(ngModel)]="projectId" (change)="projectChanged()">
@@ -61,9 +92,11 @@
           <option *ngFor="let campaign of availableCampaigns" [value]="campaign.id">
             {{ campaign.name }} · {{ campaign.status }}
           </option></select
-        ><small *ngIf="!availableCampaigns.length" class="field-error"
-          >{{ setupMode === 'live_meta' ? 'Map at least one Meta campaign to a Lead Form in Project onboarding.' : 'This Project needs a campaign before it can be tested.' }}</small
-        ></label
+        ><small *ngIf="!availableCampaigns.length" class="field-error">{{
+          setupMode === 'live_meta'
+            ? 'Map at least one Meta campaign to a Lead Form in Project onboarding.'
+            : 'This Project needs a campaign before it can be tested.'
+        }}</small></label
       >
       <label
         >First name *<input
@@ -85,12 +118,35 @@
           type="tel"
           placeholder="e.g. +1 305 555 0142"
           [class.invalid]="form.phone.length > 0 && !phoneValid"
-        /><small *ngIf="form.phone.length > 0 && phoneError" class="field-error">{{ phoneError }}</small></label>
-      <div *ngIf="setupMode === 'live_meta' && (channelPreviewLoading || channelPreview)" class="flex min-h-[58px] items-center gap-2 rounded-[10px] border px-3 py-2 text-xs" [ngClass]="channelPreview?.ready ? 'border-green-800 bg-green-950/40 text-green-300' : channelPreview ? 'border-red-900 bg-red-950/40 text-red-300' : 'border-yellow-800 bg-yellow-950/40 text-yellow-400'">
-        <span class="material-symbols-outlined">{{ channelPreview?.channel === 'whatsapp' ? 'chat' : 'sms' }}</span>
+        /><small *ngIf="form.phone.length > 0 && phoneError" class="field-error">{{
+          phoneError
+        }}</small></label
+      >
+      <div
+        *ngIf="setupMode === 'live_meta' && (channelPreviewLoading || channelPreview)"
+        class="flex min-h-[58px] items-center gap-2 rounded-[10px] border px-3 py-2 text-xs"
+        [ngClass]="
+          channelPreview?.ready
+            ? 'border-green-800 bg-green-950/40 text-green-300'
+            : channelPreview
+              ? 'border-red-900 bg-red-950/40 text-red-300'
+              : 'border-yellow-800 bg-yellow-950/40 text-yellow-400'
+        "
+      >
+        <span class="material-symbols-outlined">{{
+          channelPreview?.channel === 'whatsapp' ? 'chat' : 'sms'
+        }}</span>
         <div class="flex flex-col gap-1">
-          <strong class="text-[10px] tracking-wider">{{ channelPreviewLoading ? 'Checking Company route…' : ((channelPreview.channel || 'No channel') | uppercase) + ' · ' + (channelPreview.country_name || 'Unsupported destination') }}</strong>
-          <small *ngIf="!channelPreviewLoading" class="text-[10px] leading-snug text-gray-500">{{ channelPreview.detail }}</small>
+          <strong class="text-[10px] tracking-wider">{{
+            channelPreviewLoading
+              ? 'Checking Company route…'
+              : (channelPreview.channel || 'No channel' | uppercase) +
+                ' · ' +
+                (channelPreview.country_name || 'Unsupported destination')
+          }}</strong>
+          <small *ngIf="!channelPreviewLoading" class="text-[10px] leading-snug text-gray-500">{{
+            channelPreview.detail
+          }}</small>
         </div>
       </div>
       <label
@@ -99,7 +155,10 @@
           type="email"
           placeholder="lead@example.com"
           [class.invalid]="form.email.length > 0 && !emailValid"
-        /><small *ngIf="form.email.length > 0 && emailError" class="field-error">{{ emailError }}</small></label>
+        /><small *ngIf="form.email.length > 0 && emailError" class="field-error">{{
+          emailError
+        }}</small></label
+      >
       <label *ngIf="setupMode === 'simulation'"
         >Product interested *<select
           [(ngModel)]="form.product_id"
@@ -142,18 +201,24 @@
         <small>Optional. Must be equal to or above the minimum.</small></label
       >
     </div>
-    <section class="meta-form-card product-card" *ngIf="setupMode === 'live_meta' && leadSourceCode === 'meta'">
+    <section
+      class="meta-form-card product-card"
+      *ngIf="setupMode === 'live_meta' && leadSourceCode === 'meta'"
+    >
       <header>
         <span class="material-symbols-outlined">dynamic_form</span>
         <div>
           <small>MAPPED META LEAD FORM</small>
           <strong>{{ metaFormPreview?.name || 'Loading form definition…' }}</strong>
-          <p *ngIf="metaFormPreview">Form {{ metaFormPreview.form_id }} · {{ metaFormPreview.status }}</p>
+          <p *ngIf="metaFormPreview">
+            Form {{ metaFormPreview.form_id }} · {{ metaFormPreview.status }}
+          </p>
         </div>
         <em class="test-badge" *ngIf="metaFormPreview">DEMO INTAKE</em>
       </header>
       <div class="meta-form-state" *ngIf="metaFormLoading">
-        <span class="material-symbols-outlined">sync</span> Loading the questions configured in Meta…
+        <span class="material-symbols-outlined">sync</span> Loading the questions configured in
+        Meta…
       </div>
       <div class="meta-form-state failed" *ngIf="metaFormError && !metaFormLoading">
         <span class="material-symbols-outlined">warning</span>
@@ -187,11 +252,13 @@
           </ng-template>
         </label>
         <p class="meta-no-questions" *ngIf="!metaFormPreview.questions.length">
-          This form has no additional questions. Contact identity is captured in the required fields above.
+          This form has no additional questions. Contact identity is captured in the required fields
+          above.
         </p>
       </div>
       <footer *ngIf="metaFormPreview">
-        This control reproduces the mapped form for an end-to-end demo. The lead is stored internally as a Meta test lead; real webhook leads remain distinguishable.
+        This control reproduces the mapped form for an end-to-end demo. The lead is stored
+        internally as a Meta test lead; real webhook leads remain distinguishable.
       </footer>
     </section>
     <div class="product-card" *ngIf="setupMode === 'simulation' && currentProduct">
@@ -240,31 +307,67 @@
     <label class="consent" [class.invalid-consent]="!form.consent"
       ><input type="checkbox" [(ngModel)]="form.consent" /><span
         ><b>Messaging consent *</b
-        ><small>{{ setupMode === 'live_meta' ? 'I confirm that this phone owner consented to receive real and follow-up messages through the Company channel.' : 'I agree to receive follow-up messages for this simulation.' }}</small></span
+        ><small>{{
+          setupMode === 'live_meta'
+            ? 'I confirm that this phone owner consented to receive real and follow-up messages through the Company channel.'
+            : 'I agree to receive follow-up messages for this simulation.'
+        }}</small></span
       ></label
     >
     <div class="setup-footer">
-      <span *ngIf="!formComplete"
-        >{{ setupMode === 'live_meta' ? 'Complete the required contact and consent fields to start.' : 'Complete all required contact, product, budget and consent fields to start.' }}</span
+      <span *ngIf="!formComplete">{{
+        setupMode === 'live_meta'
+          ? 'Complete the required contact and consent fields to start.'
+          : 'Complete all required contact, product, budget and consent fields to start.'
+      }}</span
       ><span class="agent-progress" *ngIf="creating && liveProgress">{{ liveProgress }}</span
       ><button class="primary" (click)="submitLead()" [disabled]="!formComplete || creating">
-        {{ creating ? (setupMode === 'live_meta' ? 'Adding lead…' : 'Creating lead…') : (setupMode === 'live_meta' ? 'Add lead and start messaging' : 'Submit form and start simulation') }}
+        {{
+          creating
+            ? setupMode === 'live_meta'
+              ? 'Adding lead…'
+              : 'Creating lead…'
+            : setupMode === 'live_meta'
+              ? 'Add lead and start messaging'
+              : 'Submit form and start simulation'
+        }}
       </button>
     </div>
   </section>
 
   <div class="workspace" *ngIf="!setupOpen">
-    <aside class="inbox">
+    <aside class="bp-brand-card inbox">
       <div class="inbox-top">
         <h2>
-          {{ role === 'sales' ? 'Assigned leads' : 'Conversations' }} <b>{{ conversations.length }}</b>
+          {{ role === 'sales' ? 'Assigned leads' : 'Conversations' }}
+          <b>{{ conversations.length }}</b>
         </h2>
-        <input [(ngModel)]="search" placeholder="Search lead or phone" />
+        <input
+          aria-label="Search conversations"
+          [(ngModel)]="search"
+          placeholder="Search lead or phone"
+        />
       </div>
       <div class="filters">
-        <button [class.active]="filter === 'all'" (click)="filter = 'all'">All</button
-        ><button [class.active]="filter === 'active'" (click)="filter = 'active'">Active</button
-        ><button [class.active]="filter === 'paused'" (click)="filter = 'paused'">Paused</button>
+        <button
+          [class.active]="filter === 'all'"
+          [attr.aria-pressed]="filter === 'all'"
+          (click)="filter = 'all'"
+        >
+          All</button
+        ><button
+          [class.active]="filter === 'active'"
+          [attr.aria-pressed]="filter === 'active'"
+          (click)="filter = 'active'"
+        >
+          Active</button
+        ><button
+          [class.active]="filter === 'paused'"
+          [attr.aria-pressed]="filter === 'paused'"
+          (click)="filter = 'paused'"
+        >
+          Paused
+        </button>
       </div>
       <div class="loading" *ngIf="loading">Loading conversations…</div>
       <button
@@ -275,51 +378,113 @@
       >
         <i>{{ initials(row.lead_name) }}</i
         ><span
-          ><strong>{{ row.lead_name }} <em *ngIf="!row.simulation_id && row.platform === 'manual'" class="test-badge">MANUAL</em><em *ngIf="!row.simulation_id && row.platform?.startsWith('meta')" class="test-badge">META</em><em *ngIf="row.simulation_id" class="test-badge">SIMULATION</em></strong
+          ><strong
+            >{{ row.lead_name }}
+            <em *ngIf="!row.simulation_id && row.platform === 'manual'" class="test-badge"
+              >MANUAL</em
+            ><em *ngIf="!row.simulation_id && row.platform?.startsWith('meta')" class="test-badge"
+              >META</em
+            ><em *ngIf="row.simulation_id" class="test-badge">SIMULATION</em></strong
           ><small>{{ row.last_message || 'No messages yet' }}</small></span
         ><time>{{ asUtcDate(row.last_message_at) | date: 'shortTime' }}</time>
       </button>
-      <div class="empty" *ngIf="!loading && !visible.length">
+      <div class="empty" *ngIf="!loading && !visible.length" role="status">
         <p>No lead conversations for this Project yet.</p>
-        <button class="primary" (click)="openSetup('live_meta')">Add lead</button>
+        <button *ngIf="role !== 'sales'" class="primary" (click)="openSetup('live_meta')">
+          Add lead
+        </button>
       </div>
     </aside>
-    <main class="chat" *ngIf="selected; else noSelection">
+    <main class="bp-brand-card chat" *ngIf="selected; else noSelection">
       <div class="chat-head">
         <div>
           <i>{{ initials(selected.lead_name) }}</i
           ><span
-            ><strong>{{ selected.lead_name }} <em class="test-badge">{{ selected.channel === 'whatsapp' ? 'WHATSAPP' : (selected.channel === 'sms' ? 'SMS' : 'SIMULATION') }}</em></strong
-            ><small>{{ selected.phone }} · {{ selected.campaign_name || leadSourceLabel }}</small></span
+            ><strong
+              >{{ selected.lead_name }}
+              <em class="test-badge">{{
+                selected.channel === 'whatsapp'
+                  ? 'WHATSAPP'
+                  : selected.channel === 'sms'
+                    ? 'SMS'
+                    : 'SIMULATION'
+              }}</em></strong
+            ><small
+              >{{ selected.phone }} · {{ selected.campaign_name || leadSourceLabel }}</small
+            ></span
           >
         </div>
-        <button class="pause" (click)="action(selected.is_paused ? 'resume' : 'pause')" [disabled]="reviewingConversation || (selected.is_paused && !canResume)">
+        <button
+          class="pause"
+          (click)="action(selected.is_paused ? 'resume' : 'pause')"
+          [disabled]="reviewingConversation || (selected.is_paused && !canResume)"
+        >
           <span class="material-symbols-outlined">{{
             selected.is_paused ? 'play_arrow' : 'pause'
           }}</span
           >{{ selected.is_paused ? 'Resume' : 'Pause' }}
         </button>
       </div>
-      <section class="conversation-review m-3 max-h-[38vh] shrink-0 overflow-auto rounded-xl border border-amber-700 bg-amber-950/30 p-3 text-xs text-amber-100" *ngIf="selected.is_paused" aria-label="Conversation pause review">
+      <section
+        class="conversation-review m-3 max-h-[38vh] shrink-0 overflow-auto rounded-xl border border-amber-700 bg-amber-950/30 p-3 text-xs text-amber-100"
+        *ngIf="selected.is_paused"
+        aria-label="Conversation pause review"
+      >
         <strong>AI paused · review required</strong>
         <p>{{ selected.pause_reason || 'Review the conversation before resuming.' }}</p>
         <ng-container *ngIf="openIncident as incident">
-          <small>Rule: {{ incident.reason_label || incident.reason }} · {{ asUtcDate(incident.created_at) | date:'short' }}</small>
-          <blockquote class="my-2 whitespace-pre-wrap break-words border-l-2 border-amber-600 pl-3">{{ incident.evidence || 'No message evidence was recorded for this incident.' }}</blockquote>
-          <p>The messages below provide the conversation context. You can reply manually while the AI is paused.</p>
+          <small
+            >Rule: {{ incident.reason_label || incident.reason }} ·
+            {{ asUtcDate(incident.created_at) | date: 'short' }}</small
+          >
+          <blockquote class="my-2 whitespace-pre-wrap break-words border-l-2 border-amber-600 pl-3">
+            {{ incident.evidence || 'No message evidence was recorded for this incident.' }}
+          </blockquote>
+          <p>
+            The messages below provide the conversation context. You can reply manually while the AI
+            is paused.
+          </p>
           <ng-container *ngIf="canResume && canManualControl">
-            <label>Review note<textarea class="my-2 block w-full rounded-lg border border-neutral-600 bg-neutral-950 p-2 text-white" [(ngModel)]="reviewNote" maxlength="2000" rows="2" placeholder="Explain the review or why this was a false positive"></textarea></label>
+            <label
+              >Review note<textarea
+                class="my-2 block w-full rounded-lg border border-neutral-600 bg-neutral-950 p-2 text-white"
+                [(ngModel)]="reviewNote"
+                maxlength="2000"
+                rows="2"
+                placeholder="Explain the review or why this was a false positive"
+              ></textarea>
+            </label>
             <div class="review-actions mt-2 flex flex-wrap gap-3">
-              <button class="rounded-lg border border-amber-700 px-3 py-2 disabled:opacity-50" (click)="action('resume')" [disabled]="reviewingConversation">Resume AI</button>
-              <button class="rounded-lg border border-amber-700 px-3 py-2 disabled:opacity-50" (click)="action('resume', true)" [disabled]="reviewingConversation || !reviewNote.trim()">False positive · resume AI</button>
+              <button
+                class="rounded-lg border border-amber-700 px-3 py-2 disabled:opacity-50"
+                (click)="action('resume')"
+                [disabled]="reviewingConversation"
+              >
+                Resume AI
+              </button>
+              <button
+                class="rounded-lg border border-amber-700 px-3 py-2 disabled:opacity-50"
+                (click)="action('resume', true)"
+                [disabled]="reviewingConversation || !reviewNote.trim()"
+              >
+                False positive · resume AI
+              </button>
             </div>
           </ng-container>
         </ng-container>
         <p *ngIf="!canResume">This conversation cannot be resumed from this control.</p>
       </section>
-      <section class="conversation-review advisory m-3 shrink-0 rounded-xl border border-emerald-800 bg-emerald-950/30 p-3 text-xs text-emerald-100" *ngIf="!selected.is_paused && (selected.processing_issue || selected.review_notice)">
+      <section
+        class="conversation-review advisory m-3 shrink-0 rounded-xl border border-emerald-800 bg-emerald-950/30 p-3 text-xs text-emerald-100"
+        *ngIf="!selected.is_paused && (selected.processing_issue || selected.review_notice)"
+      >
         <strong>AI active · attention requested</strong>
-        <p>{{ selected.processing_issue?.message || 'An action needs verification. The conversation remains active.' }}</p>
+        <p>
+          {{
+            selected.processing_issue?.message ||
+              'An action needs verification. The conversation remains active.'
+          }}
+        </p>
         <small>{{ selected.processing_issue?.reason || selected.review_notice?.reason }}</small>
       </section>
       <div class="thread" #thread>
@@ -334,110 +499,268 @@
         <div class="generation-state failed" *ngIf="initialGenerationError && !generatingInitial">
           <span class="material-symbols-outlined">error</span>
           <div>
-            <strong>First {{ channelLabel }} needs attention</strong><small>{{ initialGenerationError }}</small
+            <strong>First {{ channelLabel }} needs attention</strong
+            ><small>{{ initialGenerationError }}</small
             ><button (click)="generateInitial()">Retry first {{ channelLabel }}</button>
           </div>
         </div>
-        <div class="generation-state" *ngIf="isLive && ['pending', 'processing', 'retry'].includes(selected.agent_turn_status)">
-          <span class="material-symbols-outlined">{{ selected.agent_turn_status === 'retry' ? 'refresh' : 'smart_toy' }}</span>
-          <div><strong>{{ selected.agent_turn_status === 'retry' ? 'Agent retry scheduled' : 'AI sales agent is responding' }}</strong><small>The inbound message is safely stored and processed in conversation order.</small></div>
+        <div
+          class="generation-state"
+          *ngIf="isLive && ['pending', 'processing', 'retry'].includes(selected.agent_turn_status)"
+        >
+          <span class="material-symbols-outlined">{{
+            selected.agent_turn_status === 'retry' ? 'refresh' : 'smart_toy'
+          }}</span>
+          <div>
+            <strong>{{
+              selected.agent_turn_status === 'retry'
+                ? 'Agent retry scheduled'
+                : 'AI sales agent is responding'
+            }}</strong
+            ><small
+              >The inbound message is safely stored and processed in conversation order.</small
+            >
+          </div>
         </div>
         <ng-container *ngFor="let message of messages">
-          <div *ngIf="isReminder(message); else smsBubble" class="my-2 ml-auto flex max-w-[72%] items-start gap-2 rounded-lg border border-dashed border-[#6b5206] bg-[#151104] px-3 py-2 text-[#a98b31]">
+          <div
+            *ngIf="isReminder(message); else smsBubble"
+            class="my-2 ml-auto flex max-w-[72%] items-start gap-2 rounded-lg border border-dashed border-[#6b5206] bg-[#151104] px-3 py-2 text-[#a98b31]"
+          >
             <span class="material-symbols-outlined text-base">schedule</span>
-            <div class="min-w-0 flex-1"><strong class="block text-[9px]">{{ reminderLabel(message) }}</strong><p class="my-1 overflow-hidden text-ellipsis whitespace-nowrap text-[11px] text-[#9a9589]">{{ message.content }}</p></div>
-            <time class="whitespace-nowrap text-[9px]">{{ asUtcDate(message.created_at) | date: 'short' }}</time>
+            <div class="min-w-0 flex-1">
+              <strong class="block text-[9px]">{{ reminderLabel(message) }}</strong>
+              <p
+                class="my-1 overflow-hidden text-ellipsis whitespace-nowrap text-[11px] text-[#9a9589]"
+              >
+                {{ message.content }}
+              </p>
+            </div>
+            <time class="whitespace-nowrap text-[9px]">{{
+              asUtcDate(message.created_at) | date: 'short'
+            }}</time>
           </div>
           <ng-template #smsBubble>
-            <div class="bubble-row" [class.agent]="message.role === 'assistant' || message.role === 'human'" [class.human]="message.role === 'human'">
-              <div class="bubble" [class.unsupported]="message.metadata_json?.content_supported === false">
-                <small>{{ message.metadata_json?.resume_context ? 'Resume context · combined pending messages (internal)' : (message.role === 'assistant' ? 'AI sales agent' : (message.role === 'human' ? 'Company team · manual ' + channelLabel : selected.lead_name)) }}</small>
-                <span *ngIf="message.metadata_json?.delivery_kind === 'whatsapp_template'" class="message-kind">WHATSAPP TEMPLATE · {{message.metadata_json?.template_language}}</span>
-                <span *ngIf="message.metadata_json?.content_supported === false" class="message-kind warning">NOT SENT TO AI</span>
-                <p><ng-container *ngFor="let part of messageParts(message.content)"><a *ngIf="part.url; else plainMessagePart" class="break-all text-[#e9ad00] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e9ad00]" [href]="part.url" target="_blank" rel="noopener noreferrer">{{ part.text }}</a><ng-template #plainMessagePart>{{ part.text }}</ng-template></ng-container></p>
-                <time>{{ asUtcDate(message.created_at) | date: 'short' }} · {{ message.status }}</time>
+            <div
+              class="bubble-row"
+              [class.agent]="message.role === 'assistant' || message.role === 'human'"
+              [class.human]="message.role === 'human'"
+            >
+              <div
+                class="bubble"
+                [class.unsupported]="message.metadata_json?.content_supported === false"
+              >
+                <small>{{
+                  message.metadata_json?.resume_context
+                    ? 'Resume context · combined pending messages (internal)'
+                    : message.role === 'assistant'
+                      ? 'AI sales agent'
+                      : message.role === 'human'
+                        ? 'Company team · manual ' + channelLabel
+                        : selected.lead_name
+                }}</small>
+                <span
+                  *ngIf="message.metadata_json?.delivery_kind === 'whatsapp_template'"
+                  class="message-kind"
+                  >WHATSAPP TEMPLATE · {{ message.metadata_json?.template_language }}</span
+                >
+                <span
+                  *ngIf="message.metadata_json?.content_supported === false"
+                  class="message-kind warning"
+                  >NOT SENT TO AI</span
+                >
+                <p>
+                  <ng-container *ngFor="let part of messageParts(message.content)"
+                    ><a
+                      *ngIf="part.url; else plainMessagePart"
+                      class="break-all text-[#e9ad00] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e9ad00]"
+                      [href]="part.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >{{ part.text }}</a
+                    ><ng-template #plainMessagePart>{{ part.text }}</ng-template></ng-container
+                  >
+                </p>
+                <time
+                  >{{ asUtcDate(message.created_at) | date: 'short' }} · {{ message.status }}</time
+                >
               </div>
             </div>
           </ng-template>
         </ng-container>
         <div class="bubble-row agent agent-typing" *ngIf="sending && !isLive" aria-live="polite">
-          <div class="bubble"><small>AI sales agent</small><p><span></span><span></span><span></span></p><time>Preparing a grounded response…</time></div>
+          <div class="bubble">
+            <small>AI sales agent</small>
+            <p><span></span><span></span><span></span></p>
+            <time>Preparing a grounded response…</time>
+          </div>
         </div>
       </div>
-      <div class="composer" *ngIf="role !== 'sales' && (!isLive || canManualControl); else salesReadOnly">
+      <div
+        class="composer"
+        *ngIf="role !== 'sales' && (!isLive || canManualControl); else salesReadOnly"
+      >
         <textarea
+          aria-label="Conversation reply"
           [(ngModel)]="draft"
           (keydown)="onComposerKeydown($event)"
-          [disabled]="sending || generatingInitial || (!isLive && selected.is_paused) || (isLive && !selected.is_paused)"
+          [disabled]="
+            sending ||
+            generatingInitial ||
+            (!isLive && selected.is_paused) ||
+            (isLive && !selected.is_paused)
+          "
           rows="2"
           [placeholder]="
             isLive && selected.is_paused
               ? 'Send a manual ' + channelLabel + ' while AI is paused…'
               : isLive
                 ? 'Pause the AI to take manual control'
-            : selected.is_paused
-              ? 'Resume the simulation to continue'
-              : sending
-                ? 'Waiting for the AI sales agent…'
-                : 'Reply as the lead, exactly as an inbound message…'
+                : selected.is_paused
+                  ? 'Resume the simulation to continue'
+                  : sending
+                    ? 'Waiting for the AI sales agent…'
+                    : 'Reply as the lead, exactly as an inbound message…'
           "
         ></textarea
         ><button
           class="grid place-items-center transition-transform enabled:hover:-translate-y-px"
           (click)="send()"
-          [disabled]="!draft.trim() || sending || generatingInitial || (!isLive && selected.is_paused) || (isLive && !selected.is_paused)"
+          [disabled]="
+            !draft.trim() ||
+            sending ||
+            generatingInitial ||
+            (!isLive && selected.is_paused) ||
+            (isLive && !selected.is_paused)
+          "
         >
           <span class="material-symbols-outlined">{{
             sending ? 'hourglass_top' : 'arrow_upward'
           }}</span></button
-        ><small
-          >{{ isLive ? 'Enter to send · Shift + Enter for a new line. The manual ' + channelLabel + ' is stored in the same trace and delivered through the conversation provider.' : 'Enter to send · Shift + Enter for a new line. Write as the lead; the agent uses the published prompt pack.' }}</small
-        >
+        ><small>{{
+          isLive
+            ? 'Enter to send · Shift + Enter for a new line. The manual ' +
+              channelLabel +
+              ' is stored in the same trace and delivered through the conversation provider.'
+            : 'Enter to send · Shift + Enter for a new line. Write as the lead; the agent uses the published prompt pack.'
+        }}</small>
       </div>
-      <ng-template #salesReadOnly><div class="composer"><small>Read-only Sales view. The AI Agent manages the {{ channelLabel }} conversation; use this history to prepare for the appointment.</small></div></ng-template>
+      <ng-template #salesReadOnly
+        ><div class="composer">
+          <small
+            >Read-only Sales view. The AI Agent manages the {{ channelLabel }} conversation; use
+            this history to prepare for the appointment.</small
+          >
+        </div></ng-template
+      >
     </main>
-    <aside class="context" *ngIf="selected">
+    <aside class="bp-brand-card context" *ngIf="selected">
       <p>{{ isLive ? liveControlLabel : 'SIMULATION CONTROL' }}</p>
       <div class="stage">
         <span>{{ operationalStatusLabel }}</span
         ><b>{{ selected.pipeline_stage || selected.funnel_stage }}</b>
       </div>
-      <div class="generation-state failed" *ngIf="isLive && selected.agent_turn_status === 'failed'">
+      <div
+        class="generation-state failed"
+        *ngIf="isLive && selected.agent_turn_status === 'failed'"
+      >
         <span class="material-symbols-outlined">error</span>
-        <div><strong>Agent turn needs attention</strong><small>{{ selected.agent_turn_error || 'The inbound message is stored, but the response could not be completed.' }}</small><button *ngIf="canManualControl" (click)="retryFailedTurn()" [disabled]="retryingTurn">{{ retryingTurn ? 'Queuing…' : 'Retry agent turn' }}</button></div>
+        <div>
+          <strong>Agent turn needs attention</strong
+          ><small>{{
+            selected.agent_turn_error ||
+              'The inbound message is stored, but the response could not be completed.'
+          }}</small
+          ><button *ngIf="canManualControl" (click)="retryFailedTurn()" [disabled]="retryingTurn">
+            {{ retryingTurn ? 'Queuing…' : 'Retry agent turn' }}
+          </button>
+        </div>
       </div>
       <div class="generation-state failed" *ngIf="isLive && selected.project_timezone === 'UTC'">
         <span class="material-symbols-outlined">schedule</span>
-        <div><strong>Project timezone requires review</strong><small>UTC is configured. Set the Project's real IANA timezone before confirming local appointment times.</small></div>
+        <div>
+          <strong>Project timezone requires review</strong
+          ><small
+            >UTC is configured. Set the Project's real IANA timezone before confirming local
+            appointment times.</small
+          >
+        </div>
       </div>
       <dl>
-        <dt>Intent</dt><dd>{{ selected.intent_tier || 'unscored' }} · {{ (selected.intent_score || 0) * 100 | number:'1.0-0' }}/100</dd>
-        <dt>Segment</dt><dd>{{ selected.assigned_segment || 'Unsegmented' }}</dd>
-        <ng-container *ngIf="selected.qualification_summary"><dt>Known lead facts</dt><dd>{{ selected.qualification_summary }}</dd></ng-container>
+        <dt>Intent</dt>
+        <dd>
+          {{ selected.intent_tier || 'unscored' }} ·
+          {{ (selected.intent_score || 0) * 100 | number: '1.0-0' }}/100
+        </dd>
+        <dt>Segment</dt>
+        <dd>{{ selected.assigned_segment || 'Unsegmented' }}</dd>
+        <ng-container *ngIf="selected.qualification_summary"
+          ><dt>Known lead facts</dt>
+          <dd>{{ selected.qualification_summary }}</dd></ng-container
+        >
         <dt>Project</dt>
         <dd>{{ selected.project_name }}</dd>
-        <dt>Appointment timezone</dt><dd>{{ selected.project_timezone || 'UTC' }}</dd>
-        <dt>Source</dt><dd>{{ leadSourceLabel }}</dd>
-        <dt>Channel</dt><dd>{{ selected.channel === 'whatsapp' ? 'WhatsApp via Telnyx' : (selected.channel === 'sms' ? 'SMS' : 'Simulation') }}</dd>
-        <ng-container *ngIf="selected.campaign_name"><dt>Campaign</dt><dd>{{ selected.campaign_name }}</dd></ng-container>
-        <ng-container *ngIf="!isLive"><dt>Virtual time</dt><dd>{{ asUtcDate(selected.virtual_now) | date: 'medium' }}</dd></ng-container>
+        <dt>Appointment timezone</dt>
+        <dd>{{ selected.project_timezone || 'UTC' }}</dd>
+        <dt>Source</dt>
+        <dd>{{ leadSourceLabel }}</dd>
+        <dt>Channel</dt>
+        <dd>
+          {{
+            selected.channel === 'whatsapp'
+              ? 'WhatsApp via Telnyx'
+              : selected.channel === 'sms'
+                ? 'SMS'
+                : 'Simulation'
+          }}
+        </dd>
+        <ng-container *ngIf="selected.campaign_name"
+          ><dt>Campaign</dt>
+          <dd>{{ selected.campaign_name }}</dd></ng-container
+        >
+        <ng-container *ngIf="!isLive"
+          ><dt>Virtual time</dt>
+          <dd>{{ asUtcDate(selected.virtual_now) | date: 'medium' }}</dd></ng-container
+        >
         <dt>Next follow-up</dt>
         <dd>
           {{
-            selected.next_action_at ? (asUtcDate(selected.next_action_at) | date: 'medium') : 'Not scheduled'
+            selected.next_action_at
+              ? (asUtcDate(selected.next_action_at) | date: 'medium')
+              : 'Not scheduled'
           }}
         </dd>
-        <ng-container *ngIf="!isLive"><dt>Protocol review</dt><dd>{{ selected.approval_status || 'pending' }}</dd></ng-container>
-        <ng-container *ngIf="selected.pause_reason"><dt>Pause reason</dt><dd>{{ selected.pause_reason }}</dd></ng-container>
+        <ng-container *ngIf="!isLive"
+          ><dt>Protocol review</dt>
+          <dd>{{ selected.approval_status || 'pending' }}</dd></ng-container
+        >
+        <ng-container *ngIf="selected.pause_reason"
+          ><dt>Pause reason</dt>
+          <dd>{{ selected.pause_reason }}</dd></ng-container
+        >
       </dl>
-      <app-agent-context *ngIf="isLive && selected" [conversationId]="selected.id" [canManage]="role==='admin'||role==='assistant'"></app-agent-context>
-      <details *ngIf="selected.intervention_cases?.length" class="conversation-review m-3 max-h-[38vh] shrink-0 overflow-auto rounded-xl border border-amber-700 bg-amber-950/30 p-3 text-xs text-amber-100">
+      <app-agent-context
+        *ngIf="isLive && selected"
+        [conversationId]="selected.id"
+        [canManage]="role === 'admin' || role === 'assistant'"
+      ></app-agent-context>
+      <details
+        *ngIf="selected.intervention_cases?.length"
+        class="conversation-review m-3 max-h-[38vh] shrink-0 overflow-auto rounded-xl border border-amber-700 bg-amber-950/30 p-3 text-xs text-amber-100"
+      >
         <summary>Intervention history</summary>
-        <article class="mt-3 break-words border-t border-amber-900 pt-2" *ngFor="let incident of selected.intervention_cases">
+        <article
+          class="mt-3 break-words border-t border-amber-900 pt-2"
+          *ngFor="let incident of selected.intervention_cases"
+        >
           <strong>{{ incident.reason_label || incident.reason }} · {{ incident.status }}</strong>
-          <small>{{ asUtcDate(incident.created_at) | date:'short' }}</small>
+          <small>{{ asUtcDate(incident.created_at) | date: 'short' }}</small>
           <p>{{ incident.evidence }}</p>
-          <p *ngIf="incident.resolution">Review: {{ incident.resolution.note }}<br>By {{ incident.resolution.reviewer_name || 'Administrator' }} · {{ asUtcDate(incident.resolution.at) | date:'short' }}</p>
+          <p *ngIf="incident.resolution">
+            Review: {{ incident.resolution.note }}<br />By
+            {{ incident.resolution.reviewer_name || 'Administrator' }} ·
+            {{ asUtcDate(incident.resolution.at) | date: 'short' }}
+          </p>
         </article>
       </details>
       <div class="clock" *ngIf="selected.simulation_id && !selected.appointment_id">
@@ -451,27 +774,58 @@
         <strong>Appointment confirmation</strong
         ><select [(ngModel)]="selectedVisitLocation" *ngIf="appointmentLocations.length > 1">
           <option value="">Choose the property location</option>
-          <option *ngFor="let location of appointmentLocations" [value]="location.address">{{location.label}} · {{location.address}}</option>
-        </select
+          <option *ngFor="let location of appointmentLocations" [value]="location.address">
+            {{ location.label }} · {{ location.address }}
+          </option></select
         ><small *ngIf="!slots.length"
           >No slots are available. A Sales user must configure availability and be assigned to this
           Project.</small
         ><select [(ngModel)]="selectedSlot" *ngIf="slots.length">
           <option value="">Choose a verified slot</option>
           <option *ngFor="let slot of slots" [value]="slot.start_at">
-            {{ asUtcDate(slot.start_at) | date: 'medium' }} · {{ slot.eligible_sales_users }} eligible
+            {{ asUtcDate(slot.start_at) | date: 'medium' }} ·
+            {{ slot.eligible_sales_users }} eligible
           </option></select
-        ><button class="primary" (click)="confirmSlot()" [disabled]="!selectedSlot || (appointmentLocations.length > 1 && !selectedVisitLocation) || confirming">
+        ><button
+          class="primary"
+          (click)="confirmSlot()"
+          [disabled]="
+            !selectedSlot ||
+            (appointmentLocations.length > 1 && !selectedVisitLocation) ||
+            confirming
+          "
+        >
           {{ confirming ? 'Confirming…' : 'Confirm as lead' }}
         </button>
       </div>
       <div class="confirmed" *ngIf="selected.appointment_id">
         <span class="material-symbols-outlined">event_available</span
         ><strong>Appointment confirmed</strong
-        ><small>Assigned to {{selected.assigned_sales_name || 'the selected Sales user'}}{{selected.appointment_time ? ' · '+(asUtcDate(selected.appointment_time)|date:'medium') : ''}}. It is visible in Schedule.</small>
-        <a *ngIf="selected.meeting_url" [href]="selected.meeting_url" target="_blank" rel="noopener">Open test event</a>
-        <button *ngIf="selected.calendar_sync_status!=='test_synced'" (click)="testCalendar()" [disabled]="calendarTesting">{{calendarTesting?'Testing…':'Create real Google Calendar test event'}}</button>
-        <button *ngIf="selected.calendar_sync_status==='test_synced'" (click)="removeCalendarTest()" [disabled]="calendarTesting">Remove Calendar test event</button>
+        ><small
+          >Assigned to {{ selected.assigned_sales_name || 'the selected Sales user'
+          }}{{
+            selected.appointment_time
+              ? ' · ' + (asUtcDate(selected.appointment_time) | date: 'medium')
+              : ''
+          }}. It is visible in Schedule.</small
+        >
+        <a *ngIf="selected.meeting_url" [href]="selected.meeting_url" target="_blank" rel="noopener"
+          >Open test event</a
+        >
+        <button
+          *ngIf="selected.calendar_sync_status !== 'test_synced'"
+          (click)="testCalendar()"
+          [disabled]="calendarTesting"
+        >
+          {{ calendarTesting ? 'Testing…' : 'Create real Google Calendar test event' }}
+        </button>
+        <button
+          *ngIf="selected.calendar_sync_status === 'test_synced'"
+          (click)="removeCalendarTest()"
+          [disabled]="calendarTesting"
+        >
+          Remove Calendar test event
+        </button>
       </div>
       <div class="review" *ngIf="selected.simulation_id">
         <strong>Client protocol approval</strong>
@@ -480,15 +834,26 @@
           ><button (click)="approve('changes_requested')">Request changes</button>
         </div>
       </div>
-      <button class="handoff" *ngIf="isLive && !selected.is_paused" (click)="action('human_handoff')">Take manual control</button>
-      <button class="handoff error" *ngIf="canDeleteSimulation" (click)="deleteSelectedSimulation()" [disabled]="deletingSimulation">
+      <button
+        class="handoff"
+        *ngIf="isLive && !selected.is_paused"
+        (click)="action('human_handoff')"
+      >
+        Take manual control
+      </button>
+      <button
+        class="handoff error"
+        *ngIf="canDeleteSimulation"
+        (click)="deleteSelectedSimulation()"
+        [disabled]="deletingSimulation"
+      >
         <span class="material-symbols-outlined">delete</span>
         {{ deletingSimulation ? 'Deleting simulation…' : 'Delete synthetic lead' }}
       </button>
     </aside>
   </div>
   <ng-template #noSelection
-    ><main class="chat no-selection">
+    ><main class="bp-brand-card chat no-selection">
       <span class="material-symbols-outlined">forum</span>
       <h2>Select a lead</h2>
       <p>Choose a conversation or add a new lead to start live messaging.</p>

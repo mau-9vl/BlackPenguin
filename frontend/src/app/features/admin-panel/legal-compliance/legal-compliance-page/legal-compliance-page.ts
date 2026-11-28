@@ -15,7 +15,7 @@ import { ButtonComponent } from '../../../../shared/ui/button/button';
   templateUrl: './legal-compliance-page.html'
 })
 export class LegalCompliancePageComponent implements OnInit {
-  
+
   currentDocType: 'privacy' | 'terms' | 'data_deletion' = 'privacy';
   currentLang: 'en' | 'es' = 'en';
 
@@ -38,7 +38,7 @@ export class LegalCompliancePageComponent implements OnInit {
   }
 
   private get baseUrl() {
-    return isDevMode() ? 'http://localhost:8000' : 'https://blackpenguin.ai';
+    return isDevMode() ? 'http://127.0.0.1:8001' : 'https://blackpenguin.ai';
   }
 
   private get headers() {

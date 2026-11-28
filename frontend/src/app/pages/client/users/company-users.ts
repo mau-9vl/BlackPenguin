@@ -1,3 +1,4 @@
+import { ClientPageActionsDirective } from '../../../shared/ui/client-page-actions';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -16,7 +17,7 @@ import { TimezoneSelectComponent } from '../../../shared/ui/timezone-select/time
 
 @Component({
   selector: 'app-company-users', standalone: true,
-  imports: [CommonModule, FormsModule, ButtonComponent, InputComponent, ModalComponent, TimezoneSelectComponent],
+  imports: [ClientPageActionsDirective, CommonModule, FormsModule, ButtonComponent, InputComponent, ModalComponent, TimezoneSelectComponent],
   templateUrl: './company-users.html',
 })
 export class CompanyUsersComponent implements OnInit {

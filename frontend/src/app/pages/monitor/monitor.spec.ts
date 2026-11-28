@@ -10,7 +10,7 @@ describe('Staff monitor', () => {
   let http: HttpTestingController;
   let component: StaffMonitorComponent;
   let fixture: ComponentFixture<StaffMonitorComponent>;
-  const root='http://localhost:8000/api/v1/monitor';
+  const root='http://127.0.0.1:8001/api/v1/monitor';
   beforeEach(() => {
     TestBed.configureTestingModule({imports:[StaffMonitorComponent],providers:[provideHttpClient(),provideHttpClientTesting(),provideRouter([])]});
     http=TestBed.inject(HttpTestingController);

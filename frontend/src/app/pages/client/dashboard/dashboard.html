@@ -1,146 +1,208 @@
-<div class="bp-page">
-  
-  <div class="absolute top-0 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
-
+<div class="bp-page dashboard-page">
   <div class="bp-page__container bp-page__container--data">
-    
-    <div class="bp-page-header">
-      <div>
-        <h1 class="text-3xl font-light tracking-tight">Welcome to <span class="text-secondary font-medium">Black Penguin</span></h1>
-        <p class="text-sm text-gray-400 mt-1">{{ role === 'sales' ? 'Your assigned leads, conversations and upcoming appointments.' : 'Your AI-powered real estate workspace.' }}</p>
-      </div>
-      
-      <div class="flex flex-col md:items-end">
-        <span class="text-sm font-mono text-gray-300">Workspace status</span>
-        <div class="flex items-center gap-2 mt-2 bg-white/5 border border-white/10 px-3 py-1 rounded-full w-max">
-          <span class="h-2 w-2 rounded-full" [ngClass]="loadError ? 'bg-red-400' : isLoading ? 'bg-yellow-400 animate-pulse' : 'bg-green-500'"></span>
-          <span class="text-xs text-gray-300 font-medium">{{ loadError ? 'Metrics unavailable' : isLoading ? 'Checking metrics' : 'Metrics connected' }}</span>
-        </div>
-      </div>
+    <div class="app-error" *ngIf="loadError" role="alert">
+      <span>Dashboard metrics could not be loaded.</span
+      ><button class="app-button" (click)="loadStats()">Retry metrics</button>
     </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-      
-      <div class="lg:col-span-2 flex flex-col gap-8">
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative min-h-[140px]">
-          <div *ngIf="loadError" class="absolute inset-x-0 -top-2 z-30 flex items-center justify-between rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs text-red-200">
-            <span>Unable to load dashboard metrics.</span>
-            <button type="button" (click)="loadStats()" class="rounded-lg border border-red-300/30 px-3 py-1 hover:bg-red-300/10">Retry</button>
+    <section class="metric-grid" aria-label="Workspace metrics">
+      <app-metric
+        [label]="role === 'sales' ? 'Assigned leads' : 'Active projects'"
+        [icon]="role === 'sales' ? 'group' : 'apartment'"
+        [link]="role === 'sales' ? '/app/schedule' : '/app/projects'"
+        [value]="role === 'sales' ? stats.sales?.assigned_leads || 0 : stats.projects_count"
+        [detail]="role === 'sales' ? 'Assigned to you' : 'Current portfolio'"
+        [loading]="isLoading"
+        [unavailable]="loadError"
+      ></app-metric>
+      <app-metric
+        [label]="role === 'sales' ? 'Appointments today' : 'Leads this month'"
+        [icon]="role === 'sales' ? 'today' : 'person_add'"
+        [link]="role === 'sales' ? '/app/schedule' : role === 'mkt' ? '/app/agent' : '/app/leads'"
+        [value]="role === 'sales' ? stats.sales?.appointments_today || 0 : stats.leads_count"
+        [detail]="role === 'sales' ? 'Your scheduled visits' : 'Captured in the current month'"
+        [loading]="isLoading"
+        [unavailable]="loadError"
+      ></app-metric>
+      <app-metric
+        [label]="role === 'sales' ? 'Upcoming appointments' : 'AI interactions'"
+        [icon]="role === 'sales' ? 'calendar_month' : 'auto_awesome'"
+        [link]="role === 'sales' ? '/app/schedule' : '/app/agent'"
+        [value]="
+          role === 'sales' ? stats.sales?.upcoming_appointments || 0 : stats.ai_interactions_count
+        "
+        [detail]="role === 'sales' ? 'Your upcoming visits' : 'Current month'"
+        [loading]="isLoading"
+        [unavailable]="loadError"
+      ></app-metric>
+      <app-metric
+        *ngIf="isManager"
+        label="Qualified leads"
+        icon="verified"
+        link="/app/leads"
+        [value]="qualifiedCount"
+        detail="Currently in the qualified stage"
+        [loading]="insightsLoading"
+        [unavailable]="insightsError"
+      ></app-metric>
+    </section>
+    <p *ngIf="generatedAt && !isLoading && !loadError" class="metrics-timestamp">
+      Metrics updated {{ generatedAt | date: 'medium' }}
+    </p>
+    <div class="dashboard-grid">
+      <div class="dashboard-primary">
+        <section class="app-panel" *ngIf="isManager">
+          <header class="app-panel-heading">
+            <h2>Lead stages</h2>
+            <a routerLink="/app/leads">View leads <span aria-hidden="true">↗</span></a>
+          </header>
+          <div
+            class="dashboard-skeletons"
+            *ngIf="insightsLoading"
+            role="status"
+            aria-label="Loading lead insights"
+          >
+            <span class="app-skeleton"></span><span class="app-skeleton"></span
+            ><span class="app-skeleton"></span>
           </div>
-          
-          <div *ngIf="isLoading" class="absolute inset-0 z-20 flex items-center justify-center bg-black/60 backdrop-blur-sm rounded-2xl border border-white/5">
-             <div class="animate-spin h-7 w-7 border-2 border-secondary border-t-transparent rounded-full"></div>
+          <div class="insight-error" *ngIf="insightsError" role="alert">
+            <p>Lead insights are unavailable.</p>
+            <button class="app-button" (click)="loadInsights()">Retry insights</button>
           </div>
-
-          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg hover:bg-white/10 transition-all">
-            <div class="flex items-center gap-3 text-gray-400 mb-3">
-              <span class="material-symbols-outlined text-[20px]">apartment</span>
-              <span class="text-xs uppercase tracking-widest font-bold">{{ role === 'sales' ? 'Assigned leads' : 'Projects' }}</span>
-            </div>
-            <div class="text-4xl font-light text-white">{{ role === 'sales' ? (stats.sales?.assigned_leads || 0) : stats.projects_count }}</div>
-            <div class="text-[11px] text-gray-500 mt-2">{{ role === 'sales' ? 'Leads assigned to you' : 'Active real estate projects' }}</div>
-          </div>
-
-          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg hover:bg-white/10 transition-all">
-            <div class="flex items-center gap-3 text-gray-400 mb-3">
-              <span class="material-symbols-outlined text-[20px]">groups</span>
-              <span class="text-xs uppercase tracking-widest font-bold">{{ role === 'sales' ? 'Today' : 'Leads' }}</span>
-            </div>
-            <div class="text-4xl font-light text-white">{{ role === 'sales' ? (stats.sales?.appointments_today || 0) : stats.leads_count }}</div>
-            <div class="text-[11px] text-gray-500 mt-2">{{ role === 'sales' ? 'Appointments today' : 'Captured this month' }}</div>
-          </div>
-
-          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg hover:bg-white/10 transition-all relative overflow-hidden group">
-            <div class="flex items-center gap-3 text-secondary mb-3">
-              <span class="material-symbols-outlined text-[20px]">forum</span>
-              <span class="text-xs uppercase tracking-widest font-bold">{{ role === 'sales' ? 'Upcoming' : 'AI Interactions' }}</span>
-            </div>
-            <div class="text-4xl font-light text-white">{{ role === 'sales' ? (stats.sales?.upcoming_appointments || 0) : stats.ai_interactions_count }}</div>
-            <div class="text-[11px] text-gray-500 mt-2">{{ role === 'sales' ? 'Scheduled appointments' : 'Conversations handled by AI' }}</div>
-          </div>
-        </div>
-
-        <div>
-          <h2 class="text-sm font-bold uppercase tracking-widest text-gray-400 mb-4 px-1">Quick Actions</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            
-            <a *ngIf="role !== 'sales'" routerLink="/app/company" class="bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/20 rounded-xl p-5 flex items-center justify-between transition-all group cursor-pointer">
-              <div class="flex items-center gap-4">
-                <div class="p-2.5 bg-secondary/10 rounded-lg text-secondary group-hover:scale-110 transition-transform">
-                  <span class="material-symbols-outlined block">support_agent</span>
+          <ng-container *ngIf="!insightsLoading && !insightsError">
+            <app-empty-state
+              *ngIf="!leads.length"
+              icon="group_add"
+              title="Your pipeline starts with a lead"
+              detail="Captured leads will appear here with their current sales stage. No lead activity has been recorded in this view."
+              ><a class="app-button" routerLink="/app/leads">Open leads</a></app-empty-state
+            >
+            <div
+              *ngIf="leads.length"
+              class="stage-chart"
+              role="img"
+              [attr.aria-label]="stageChartDescription"
+            >
+              <div *ngFor="let stage of stageDistribution" class="stage-row">
+                <span>{{ stage.label }}</span>
+                <div class="stage-track">
+                  <span [style.width.%]="(stage.count / leads.length) * 100"></span>
                 </div>
-                <div class="flex flex-col">
-                  <span class="text-sm font-medium text-white">Corporate Onboarding</span>
-                  <span class="text-[10px] text-gray-500 mt-0.5">Train your AI Assistant</span>
-                </div>
+                <strong>{{ stage.count }}</strong>
               </div>
-              <span class="material-symbols-outlined text-gray-500 group-hover:text-white transition-colors">arrow_forward</span>
-            </a>
-
-            <a *ngIf="role === 'sales'" routerLink="/app/schedule" class="bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/20 rounded-xl p-5 flex items-center justify-between transition-all group cursor-pointer">
-              <div class="flex items-center gap-4"><div class="p-2.5 bg-secondary/10 rounded-lg text-secondary"><span class="material-symbols-outlined block">calendar_month</span></div><div class="flex flex-col"><span class="text-sm font-medium text-white">Open Schedule</span><span class="text-[10px] text-gray-500 mt-0.5">Availability and assigned visits</span></div></div><span class="material-symbols-outlined text-gray-500">arrow_forward</span>
-            </a>
-
-            <a routerLink="/app/profile" class="bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/20 rounded-xl p-5 flex items-center justify-between transition-all group cursor-pointer">
-              <div class="flex items-center gap-4">
-                <div class="p-2.5 bg-white/10 rounded-lg text-white group-hover:scale-110 transition-transform">
-                  <span class="material-symbols-outlined block">person</span>
-                </div>
-                <div class="flex flex-col">
-                  <span class="text-sm font-medium text-white">My Profile</span>
-                  <span class="text-[10px] text-gray-500 mt-0.5">Account & Security</span>
-                </div>
-              </div>
-              <span class="material-symbols-outlined text-gray-500 group-hover:text-white transition-colors">arrow_forward</span>
-            </a>
-
-          </div>
-        </div>
+              <p>
+                Current stage of {{ leads.length }} visible leads. This is a snapshot, not a
+                historical conversion funnel.
+              </p>
+            </div>
+          </ng-container>
+        </section>
+        <section class="app-panel">
+          <header class="app-panel-heading"><h2>Your workspace</h2></header>
+          <nav class="workspace-actions" aria-label="Workspace quick actions">
+            <a *ngIf="isManager" routerLink="/app/company"
+              ><span class="material-symbols-outlined" aria-hidden="true">business</span
+              ><span
+                ><strong>Company profile</strong
+                ><small>Review company knowledge and readiness</small></span
+              ><span aria-hidden="true">↗</span></a
+            >
+            <a routerLink="/app/projects"
+              ><span class="material-symbols-outlined" aria-hidden="true">apartment</span
+              ><span><strong>Projects</strong><small>Open your real estate portfolio</small></span
+              ><span aria-hidden="true">↗</span></a
+            >
+            <a *ngIf="role !== 'sales'" routerLink="/app/agent"
+              ><span class="material-symbols-outlined" aria-hidden="true">forum</span
+              ><span
+                ><strong>Conversations</strong
+                ><small>Review AI activity and lead context</small></span
+              ><span aria-hidden="true">↗</span></a
+            >
+            <a *ngIf="role !== 'mkt'" routerLink="/app/schedule"
+              ><span class="material-symbols-outlined" aria-hidden="true">calendar_today</span
+              ><span
+                ><strong>Schedule</strong><small>Manage availability and appointments</small></span
+              ><span aria-hidden="true">↗</span></a
+            >
+            <a routerLink="/app/notifications"
+              ><span class="material-symbols-outlined" aria-hidden="true">notifications</span
+              ><span
+                ><strong>Notifications</strong
+                ><small>Review signals requiring human attention</small></span
+              ><span aria-hidden="true">↗</span></a
+            >
+          </nav>
+        </section>
       </div>
-
-      <div *ngIf="role !== 'sales'">
-        <div class="liquid-glass border border-white/5 rounded-2xl p-6 relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-full blur-[50px]"></div>
-          
-          <h2 class="text-sm font-bold uppercase tracking-widest text-white mb-6 flex items-center gap-2 relative z-10">
-            <span class="material-symbols-outlined text-secondary">rocket_launch</span>
-            Setup Guide
-          </h2>
-          
-          <div class="space-y-6 relative z-10">
-            
-            <div class="flex gap-4">
-              <div class="flex flex-col items-center">
-                <div class="w-6 h-6 rounded-full border-2 border-secondary flex items-center justify-center bg-black shrink-0">
-                  <span class="text-[10px] font-bold text-secondary">1</span>
-                </div>
-                <div class="w-0.5 h-full bg-white/10 mt-2"></div>
-              </div>
-              <div class="pb-6">
-                <h3 class="text-sm font-medium text-white">Company Footprint</h3>
-                <p class="text-[11px] text-gray-400 mt-1 leading-relaxed">Let the AI read your website and brochures to understand your brand identity.</p>
-                <a routerLink="/app/company/onboarding" class="inline-block mt-3 px-4 py-1.5 bg-secondary/10 text-secondary border border-secondary/20 hover:bg-secondary/20 rounded-lg text-[11px] font-medium transition-colors">Start Onboarding</a>
-              </div>
-            </div>
-
-            <div class="flex gap-4">
-              <div class="flex flex-col items-center">
-                <div class="w-6 h-6 rounded-full border-2 border-white/20 flex items-center justify-center bg-black shrink-0">
-                  <span class="text-[10px] font-bold text-gray-400">2</span>
-                </div>
-              </div>
+      <aside class="dashboard-secondary">
+        <section *ngIf="isManager" class="app-panel">
+          <header class="app-panel-heading">
+            <h2>Go-live checklist</h2>
+            <span *ngIf="setup?.is_complete" class="app-status">Complete</span>
+          </header>
+          <div
+            class="dashboard-skeletons"
+            *ngIf="setupLoading"
+            role="status"
+            aria-label="Loading setup progress"
+          >
+            <span class="app-skeleton"></span><span class="app-skeleton"></span>
+          </div>
+          <div class="insight-error" *ngIf="setupError" role="alert">
+            <p>Setup progress could not be loaded.</p>
+            <button class="app-button" (click)="loadSetup()">Retry setup</button>
+          </div>
+          <ol *ngIf="setup && !setupLoading && !setupError" class="setup-list">
+            <li *ngFor="let step of setup.steps">
+              <span class="setup-indicator material-symbols-outlined" aria-hidden="true">{{
+                step.status === 'complete'
+                  ? 'check_circle'
+                  : step.status === 'locked'
+                    ? 'lock'
+                    : 'radio_button_unchecked'
+              }}</span>
               <div>
-                <h3 class="text-sm font-medium text-gray-300">Add First Project</h3>
-                <p class="text-[11px] text-gray-500 mt-1 leading-relaxed">Upload inventory and floor plans for your AI to sell.</p>
-                <a routerLink="/app/projects" class="inline-block mt-3 px-4 py-1.5 bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 hover:text-white rounded-lg text-[11px] font-medium transition-colors">Go to Projects</a>
+                <a
+                  *ngIf="step.status !== 'locked'; else lockedStep"
+                  [routerLink]="routeLink(step.url)"
+                  >{{ step.label }}</a
+                ><ng-template #lockedStep
+                  ><strong>{{ step.label }}</strong></ng-template
+                ><small>{{
+                  step.status === 'complete'
+                    ? 'Complete'
+                    : step.status === 'locked'
+                      ? 'Complete the preceding steps first'
+                      : 'Next step'
+                }}</small>
+                <p>{{ step.detail }}</p>
               </div>
-            </div>
-
+            </li>
+          </ol>
+          <p class="setup-note">
+            Readiness reflects your saved company setup. Demo projects do not count toward go-live.
+          </p>
+        </section>
+        <section
+          *ngIf="isManager && !insightsLoading && !insightsError && leads.length"
+          class="app-panel"
+        >
+          <header class="app-panel-heading"><h2>Lead sources</h2></header>
+          <ul class="source-list">
+            <li *ngFor="let source of leadSources">
+              <span>{{ source.label }}</span
+              ><strong>{{ source.count }}</strong>
+            </li>
+          </ul>
+        </section>
+        <section class="app-panel">
+          <header class="app-panel-heading"><h2>Your account</h2></header>
+          <div class="account-help">
+            <p>Keep your profile and contact details up to date.</p>
+            <a routerLink="/app/profile" class="app-button">Manage profile</a>
           </div>
-        </div>
-      </div>
-
+        </section>
+      </aside>
     </div>
   </div>
 </div>

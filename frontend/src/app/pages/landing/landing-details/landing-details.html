@@ -1,0 +1,170 @@
+<section *ngIf="section === 'proof'" id="proof" class="chapter" aria-labelledby="proof-title">
+  <div class="container">
+    <p class="eyebrow">The response gap</p>
+    <h2 id="proof-title">The opportunity is real.<br /><span>So is the evidence.</span></h2>
+    <p class="intro">
+      Industry research shows why the
+      <span #researchMark class="research-marker" [class.is-drawn]="markerDrawn"
+        >first conversation matters.</span
+      >
+    </p>
+    <div class="evidence">
+      <article>
+        <strong
+          ><span class="sr-only">917 minutes</span
+          ><span aria-hidden="true"><span [appCountUp]="917">917</span> min</span></strong
+        >
+        <h3>Average response time</h3>
+        <p>
+          Reported in WAV Group’s 2013 agent responsiveness study, published in 2014. A historical
+          benchmark, not a current market average.
+        </p>
+        <a
+          href="https://www.wavgroup.com/2014/01/13/agent-responsiveness-study-reveals-critical-flaws-in-real-estate-lead-response/"
+          >Read the WAV Group study ↗</a
+        >
+      </article>
+      <article>
+        <strong
+          ><span class="sr-only">41 percent</span
+          ><span aria-hidden="true"><span [appCountUp]="41">41</span>%</span></strong
+        >
+        <h3>Did not respond</h3>
+        <p>Of 74 leading brokerages tested by Roof AI, 41% did not respond to the test enquiry.</p>
+        <a href="https://www.roofai.com/blog/lead-response-time">Read Roof AI’s vendor study ↗</a>
+      </article>
+      <article>
+        <strong
+          ><span class="sr-only">9 percent</span
+          ><span aria-hidden="true"><span [appCountUp]="9">9</span>%</span></strong
+        >
+        <h3>Replied within five minutes</h3>
+        <p>
+          Only 9% of brokerages in the same Roof AI test replied within five minutes. Results
+          describe that sample.
+        </p>
+        <a href="https://www.roofai.com/blog/lead-response-time">See the test and methodology ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+<section
+  *ngIf="section === 'comparison'"
+  id="why-blackpenguin"
+  class="chapter light"
+  aria-labelledby="why-title"
+>
+  <div class="container">
+    <p class="eyebrow">Why Black Penguin</p>
+    <h2 id="why-title">Built around the journey.<br /><span>Not just one part.</span></h2>
+    <p class="intro">
+      Choose the role you need technology to play. This is a comparison of approaches; individual
+      CRM and AI products vary.
+    </p>
+    <div
+      class="comparison"
+      role="region"
+      aria-label="Comparison of platform approaches"
+      tabindex="0"
+    >
+      <table>
+        <caption>
+          Builder CRM · generic AI agent · Black Penguin
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Approach</th>
+            <th scope="col">Primary role</th>
+            <th scope="col">What to evaluate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Builder CRM</th>
+            <td>A system of record for the sales team.</td>
+            <td>How lead records connect to timely conversations and follow-up.</td>
+          </tr>
+          <tr>
+            <th scope="row">Generic AI agent</th>
+            <td>A configurable conversational assistant.</td>
+            <td>
+              How much real estate context, qualification logic and appointment routing you must
+              configure.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Black Penguin</th>
+            <td>
+              A real estate workflow connecting project knowledge, qualification and appointment
+              coordination.
+            </td>
+            <td>Fit with your projects, messaging providers, calendars and human handoffs.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      Provider setup is required. We’ll review integration fit during your demonstration.
+    </p>
+  </div>
+</section>
+<section
+  *ngIf="section === 'partners'"
+  id="founding-partners"
+  class="chapter"
+  aria-labelledby="partners-title"
+>
+  <div class="container partner-layout">
+    <div>
+      <p class="eyebrow">Founding partners</p>
+      <h2 id="partners-title">Help shape<br /><span>what comes next.</span></h2>
+      <p class="intro">For developers interested in helping shape early product priorities.</p>
+    </div>
+    <div class="pending">
+      <p class="eyebrow">Offer details · coming soon</p>
+      <p>
+        Cohort size, eligibility, benefits, pricing and terms will be announced here once confirmed.
+      </p>
+    </div>
+  </div>
+</section>
+<section *ngIf="section === 'faq'" id="faq" class="chapter light" aria-labelledby="faq-title">
+  <div class="container">
+    <p class="eyebrow">A few answers</p>
+    <h2 id="faq-title">Before the<br /><span>first conversation.</span></h2>
+    <div class="questions" id="text-demo-status">
+      <details>
+        <summary>Does this replace our sales team or CRM?</summary>
+        <p>
+          Your sales team remains part of the workflow. Black Penguin supports conversations and
+          handoffs; we’ll review how it fits your existing tools during a demo rather than assume
+          every CRM integration is available.
+        </p>
+      </details>
+      <details>
+        <summary>What needs to be connected before we can use it?</summary>
+        <p>
+          You’ll need your company and project information, plus the required lead-source, messaging
+          and calendar configuration for the workflow you want to run. Availability depends on those
+          providers being configured.
+        </p>
+      </details>
+
+      <details>
+        <summary>How fast will the agent reply or book a tour?</summary>
+        <p>
+          We haven’t published measured production response or booking times. Timing depends on the
+          configured workflow, provider delivery and buyer responses. Industry statistics above are
+          not product guarantees.
+        </p>
+      </details>
+      <details>
+        <summary>How do I join the founding partner cohort?</summary>
+        <p>
+          Mention your interest when requesting a demo. We’ll share the offer once it’s confirmed; a
+          demo request does not reserve a place or commit you to a purchase.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>

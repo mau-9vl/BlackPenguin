@@ -1,0 +1,143 @@
+/* Generate the scoped color bridge for existing screens without changing their contracts
+ * or duplicating layout rules. Re-run when a legacy component adds a color declaration.
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+const postcss = require('postcss');
+const sass = require('sass');
+const root = path.join(__dirname, '../src/app');
+const sources = [];
+function collect(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) collect(file);
+    else if (entry.name.endsWith('.scss') && fs.statSync(file).size) {
+      const ts = file.replace(/\.scss$/, '.ts');
+      const ownTs = fs.existsSync(ts)
+        ? ts
+        : path.join(path.dirname(file), path.basename(path.dirname(file)) + '.ts');
+      if (!fs.existsSync(ownTs)) continue;
+      const selector = fs.readFileSync(ownTs, 'utf8').match(/selector:\s*['"]([^'"]+)/)?.[1];
+      if (selector) sources.push([file, selector]);
+    }
+  }
+}
+collect(path.join(root, 'pages/client'));
+sources.push([path.join(root, 'pages/chat/chat.scss'), 'app-chat']);
+for (const name of [
+  'agent-context',
+  'configure-later',
+  'onboarding-feedback',
+  'onboarding-welcome',
+  'review-card',
+  'timezone-select',
+]) {
+  const file = path.join(root, 'shared/ui', name, name + '.scss');
+  if (fs.existsSync(file)) sources.push([file, 'app-' + name]);
+}
+const token = (name) => `var(--app-${name})`;
+function color(hex, property) {
+  let h = hex.toLowerCase();
+  if (h.length === 4)
+    h =
+      '#' +
+      h
+        .slice(1)
+        .split('')
+        .map((c) => c + c)
+        .join('');
+  const r = parseInt(h.slice(1, 3), 16),
+    g = parseInt(h.slice(3, 5), 16),
+    b = parseInt(h.slice(5, 7), 16);
+  if (Number.isNaN(r)) return hex;
+  const isText = /^(color|fill|stroke)$/.test(property);
+  const isBorder = property.startsWith('border') || property === 'outline';
+  if (g < r * 0.6 && b < r * 0.8 && r > 100)
+    return token(isText ? 'danger' : isBorder ? 'danger' : 'danger-soft');
+  if (g > r * 1.25 && g > b * 1.12 && g > 65)
+    return token(isText ? 'success' : isBorder ? 'success' : 'success-soft');
+  if (b > r * 1.25 && b > g * 1.08 && b > 100)
+    return token(isText ? 'info' : isBorder ? 'info' : 'info-soft');
+  if (r > b * 1.3 && g > b * 1.2) {
+    if (isText) return token('accent');
+    if (isBorder) return token('control-border');
+    return token(Math.max(r, g, b) > 140 ? 'action' : 'accent-soft');
+  }
+  if (isText) return token((r + g + b) / 3 > 180 ? 'ink' : 'muted');
+  if (isBorder) return token('border');
+  if (property.includes('shadow')) return 'rgba(0,0,0,.06)';
+  return token(
+    Math.max(r, g, b) < 12 ? 'canvas' : Math.max(r, g, b) < 26 ? 'surface' : 'surface-subtle',
+  );
+}
+const output = [];
+for (const [file, selector] of sources) {
+  const sheet = postcss.parse(
+    sass.compile(file, { style: 'expanded', logger: sass.Logger.silent }).css,
+  );
+  sheet.walkDecls((decl) => {
+    if (
+      !/^(color|background(?:-color)?|border(?:-(?:top|right|bottom|left))?(?:-color)?|outline|fill|stroke|box-shadow)$/.test(
+        decl.prop,
+      )
+    ) {
+      decl.remove();
+      return;
+    }
+    if (!/#[a-f\d]{3,8}\b|\b(?:white|black)\b|rgba?\(/i.test(decl.value)) {
+      decl.remove();
+      return;
+    }
+    decl.value = decl.value
+      .replace(/#[a-f\d]{3,8}\b/gi, (h) => color(h, decl.prop))
+      .replace(/\bwhite\b/g, color('#ffffff', decl.prop))
+      .replace(/\bblack\b/g, color('#000000', decl.prop));
+    if (/rgba?\(/.test(decl.value)) {
+      decl.value = decl.value.replace(/rgba?\([^)]*\)/g, () =>
+        token(
+          decl.prop === 'color'
+            ? 'muted'
+            : decl.prop.startsWith('border')
+              ? 'border'
+              : 'surface-subtle',
+        ),
+      );
+    }
+    if (
+      decl.prop === 'color' &&
+      decl.parent.nodes.some(
+        (n) =>
+          /background/.test(n.prop || '') && /--app-action|#e9ad00|#e99e10/.test(n.value || ''),
+      )
+    )
+      decl.value = token('on-action');
+    decl.important = true;
+  });
+  sheet.walkAtRules((at) => {
+    if (/keyframes/.test(at.name)) at.remove();
+  });
+  sheet.walkRules((rule) => {
+    if (!rule.nodes?.some((n) => n.type === 'decl' || n.type === 'rule')) {
+      rule.remove();
+      return;
+    }
+    rule.selector = rule.selectors
+      .map((s) =>
+        s.includes(':host')
+          ? s.replace(/:host/g, '.bp-client-app ' + selector).replace(/::ng-deep/g, '')
+          : '.bp-client-app ' + selector + ' ' + s,
+      )
+      .join(',\n');
+  });
+  for (let i = 0; i < 3; i++)
+    sheet.walkAtRules((at) => {
+      if (!at.nodes?.length) at.remove();
+    });
+  const value = sheet.toString();
+  if (value.trim()) output.push(`/* ${path.relative(root, file)} */\n${value}`);
+}
+fs.writeFileSync(
+  path.join(root, 'shared/theme/_client-skins.scss'),
+  '/* Generated by tools/build-client-skins.cjs. Scope is client-only. */\n' + output.join('\n'),
+);
+console.log(`Generated color bridges for ${sources.length} client components.`);

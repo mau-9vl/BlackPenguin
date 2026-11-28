@@ -16,11 +16,11 @@ import { ToastService } from '../../../core/services/toast';
 export class StaffDevelopersComponent implements OnInit {
   developers: any[] = [];
   plans: any[] = [];
-  
+
   isLoading: boolean = true;
   isSaving: boolean = false;
   resendingId: string | null = null;
-  
+
   showModal: boolean = false;
   isEditing: boolean = false;
   currentDevId: string | null = null;
@@ -28,21 +28,21 @@ export class StaffDevelopersComponent implements OnInit {
   showDeleteModal: boolean = false;
   developerToDelete: string | null = null;
   isDeleting: boolean = false;
-  
+
   form: any = {
     company_name: '',
     plan_id: '',
     duration_months: 12,
     admin_email: '',
-    admin_first_name: '',        
-    admin_paternal_last_name: '',  
-    admin_maternal_last_name: '',  
+    admin_first_name: '',
+    admin_paternal_last_name: '',
+    admin_maternal_last_name: '',
     payment_receipt_url: '',
     is_active: true
   };
 
   constructor(
-    private http: HttpClient, 
+    private http: HttpClient,
     private translate: TranslateService,
     private datePipe: DatePipe,
     private toast: ToastService,
@@ -50,11 +50,11 @@ export class StaffDevelopersComponent implements OnInit {
   ) {}
 
   private get apiUrl() {
-    return isDevMode() ? 'http://localhost:8000/api/v1/tenants/developers' : 'https://blackpenguin.ai/api/v1/tenants/developers';
+    return isDevMode() ? 'http://127.0.0.1:8001/api/v1/tenants/developers' : 'https://blackpenguin.ai/api/v1/tenants/developers';
   }
 
   private get plansUrl() {
-    return isDevMode() ? 'http://localhost:8000/api/v1/tenants/plans' : 'https://blackpenguin.ai/api/v1/tenants/plans';
+    return isDevMode() ? 'http://127.0.0.1:8001/api/v1/tenants/plans' : 'https://blackpenguin.ai/api/v1/tenants/plans';
   }
 
   private get headers() {
@@ -73,7 +73,7 @@ export class StaffDevelopersComponent implements OnInit {
     this.http.get<any[]>(this.plansUrl, { headers: this.headers }).subscribe({
       next: (plansData) => {
         this.plans = plansData;
-        
+
         // Llamada anidada para asegurar que tenemos los planes antes que los developers
         this.http.get<any[]>(this.apiUrl, { headers: this.headers }).subscribe({
           next: (devData) => {
@@ -108,7 +108,7 @@ export class StaffDevelopersComponent implements OnInit {
         company_name: dev.name,
         plan_id: dev.plan_id || '',
         duration_months: dev.plan_duration_months,
-        admin_email: dev.admin_email || '', 
+        admin_email: dev.admin_email || '',
         admin_first_name: dev.admin_first_name || '',
         admin_paternal_last_name: dev.admin_paternal_last_name || '',
         admin_maternal_last_name: dev.admin_maternal_last_name || '',
@@ -192,7 +192,7 @@ export class StaffDevelopersComponent implements OnInit {
     this.cdr.detectChanges(); // 🚀 Mostramos el spinner en el botón de reenviar
 
     const url = `${this.apiUrl}/${companyId}/resend-activation?lang=${this.translate.currentLang}`;
-    
+
     this.http.post(url, {}, { headers: this.headers }).subscribe({
       next: () => {
         this.resendingId = null;

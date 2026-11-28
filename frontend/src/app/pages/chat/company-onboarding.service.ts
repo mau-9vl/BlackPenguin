@@ -20,7 +20,7 @@ import {
 @Injectable({ providedIn: 'root' })
 export class CompanyOnboardingService {
   private readonly baseUrl = isDevMode()
-    ? 'http://localhost:8000/api/v1/company-onboarding'
+    ? 'http://127.0.0.1:8001/api/v1/company-onboarding'
     : '/api/v1/company-onboarding';
 
   constructor(private readonly http: HttpClient) {}

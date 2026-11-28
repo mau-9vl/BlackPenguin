@@ -54,7 +54,7 @@ describe('ChatComponent', () => {
       },
     };
     fixture.detectChanges();
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/chat/state').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/chat/state').flush({
       messages: [], profile: completedProfile, sources: [], stage: 'complete', version: 1,
       team: { administrator: null, members: [], roles: [] },
       next_question: {
@@ -173,7 +173,7 @@ describe('ChatComponent', () => {
     component.selectCompanyLogo(asset);
 
     expect(component.selectedLogoId).toBe('logo-1');
-    http.expectNone('http://localhost:8000/api/v1/company-onboarding/media/logo-1/logo');
+    http.expectNone('http://127.0.0.1:8001/api/v1/company-onboarding/media/logo-1/logo');
   });
 
   it('keeps the next question as the final visible chat item after logo confirmation', () => {
@@ -238,14 +238,14 @@ describe('ChatComponent', () => {
 
     component.savePublicPresence();
 
-    const request = http.expectOne('http://localhost:8000/api/v1/company-onboarding/profile');
+    const request = http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/profile');
     expect(request.request.method).toBe('PATCH');
     expect(request.request.body.updates.map((item: { field: string }) => item.field)).toEqual([
       'public_contact_emails', 'public_contact_phones', 'corporate_social_profiles',
     ]);
     expect(request.request.body.updates[0].value).toEqual(['info@example.com', 'sales@example.com']);
     request.flush(EMPTY_COMPANY_PROFILE);
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/chat/state').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/chat/state').flush({
       messages: [], profile: EMPTY_COMPANY_PROFILE, sources: [], stage: 'approval', version: 1,
       team: { administrator: null, members: [], roles: [] },
       next_question: { field: null, label: 'Final approval', prompt: 'Approve', input_type: 'boolean', options: [], examples: [], allow_custom: true, minimum_words: null },
@@ -261,19 +261,19 @@ describe('ChatComponent', () => {
 
     component.inviteTeamMember();
 
-    const create = http.expectOne('http://localhost:8000/api/v1/company-onboarding/team/members');
+    const create = http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/team/members');
     expect(create.request.body).toEqual(component.teamInvite);
     expect(create.request.headers.get('Idempotency-Key')).toMatch(/^company-onboarding-user-/);
     create.flush({
       id: 'user-1', first_name: 'Ana', last_name: 'Sales', email: 'ana@example.com',
       role: 'sales', is_active: true, auth_status: 'invited', invitation_delivery: 'sent',
     });
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/team').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/team').flush({
       administrator: null,
       members: [{ id: 'user-1', first_name: 'Ana', last_name: 'Sales', email: 'ana@example.com', role: 'sales', is_active: true }],
       roles: [{ role: 'sales', label: 'Sales users', status: 'confirmed', active_users: 1 }],
     });
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/chat/state').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/chat/state').flush({
       messages: [], profile: EMPTY_COMPANY_PROFILE, sources: [], stage: 'team', version: 1,
       team: { administrator: null, members: [{ id: 'user-1', first_name: 'Ana', last_name: 'Sales', email: 'ana@example.com', role: 'sales', is_active: true }], roles: [] },
       next_question: null,
@@ -292,22 +292,22 @@ describe('ChatComponent', () => {
     };
 
     component.inviteTeamMember();
-    const first = http.expectOne('http://localhost:8000/api/v1/company-onboarding/team/members');
+    const first = http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/team/members');
     const firstKey = first.request.headers.get('Idempotency-Key');
     first.flush({ detail: 'Gateway timeout' }, { status: 504, statusText: 'Gateway Timeout' });
 
     component.inviteTeamMember();
-    const retry = http.expectOne('http://localhost:8000/api/v1/company-onboarding/team/members');
+    const retry = http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/team/members');
     expect(retry.request.headers.get('Idempotency-Key')).toBe(firstKey);
     retry.flush({
       id: 'user-1', first_name: 'Ana', last_name: 'Sales', email: 'ana@example.com',
       role: 'sales', is_active: true, auth_status: 'invited', invitation_delivery: 'sent',
       request_replayed: true,
     });
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/team').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/team').flush({
       administrator: null, members: [], roles: [], projects: [],
     });
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/chat/state').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/chat/state').flush({
       messages: [], profile: EMPTY_COMPANY_PROFILE, sources: [], stage: 'team', version: 1,
       team: { administrator: null, members: [], roles: [] }, next_question: null,
     });
@@ -321,26 +321,26 @@ describe('ChatComponent', () => {
     };
 
     component.inviteTeamMember();
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/team/members').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/team/members').flush({
       id: 'user-1', first_name: 'Ana', last_name: 'Sales', email: 'ana@example.com',
       role: 'sales', is_active: true, auth_status: 'provisioning_failed',
       invitation_delivery: 'failed', invitation_error_code: 'TOO_MANY_ATTEMPTS_TRY_LATER',
     });
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/team').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/team').flush({
       administrator: null, members: [], roles: [], projects: [],
     });
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/chat/state').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/chat/state').flush({
       messages: [], profile: EMPTY_COMPANY_PROFILE, sources: [], stage: 'team', version: 1,
       team: { administrator: null, members: [], roles: [] }, next_question: null,
     });
     expect(component.teamError).toContain('TOO_MANY_ATTEMPTS_TRY_LATER');
 
     component.revokeTeamMember('user-1');
-    http.expectOne('http://localhost:8000/api/v1/users/company/user-1/invitation').flush({ detail: 'removed' });
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/team').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/users/company/user-1/invitation').flush({ detail: 'removed' });
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/team').flush({
       administrator: null, members: [], roles: [], projects: [],
     });
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/chat/state').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/chat/state').flush({
       messages: [], profile: EMPTY_COMPANY_PROFILE, sources: [], stage: 'team', version: 2,
       team: { administrator: null, members: [], roles: [] }, next_question: null,
     });
@@ -355,16 +355,16 @@ describe('ChatComponent', () => {
     const quotaMessage = 'Firebase has exhausted the daily email-link quota. The user was saved, but no invitation was sent.';
 
     component.inviteTeamMember();
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/team/members').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/team/members').flush({
       id: 'user-quota', first_name: 'Ana', last_name: 'Sales', email: 'quota@example.com',
       role: 'sales', is_active: true, auth_status: 'provisioning_failed',
       invitation_delivery: 'failed', invitation_error_code: 'QUOTA_EXCEEDED',
       invitation_error_message: quotaMessage,
     });
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/team').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/team').flush({
       administrator: null, members: [], roles: [], projects: [],
     });
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/chat/state').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/chat/state').flush({
       messages: [], profile: EMPTY_COMPANY_PROFILE, sources: [], stage: 'team', version: 1,
       team: { administrator: null, members: [], roles: [] }, next_question: null,
     });
@@ -376,7 +376,7 @@ describe('ChatComponent', () => {
 
   it('shows the structured Firebase quota message returned by Resend', () => {
     component.resendTeamMember('user-quota');
-    http.expectOne('http://localhost:8000/api/v1/users/company/user-quota/resend-activation').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/users/company/user-quota/resend-activation').flush({
       detail: {
         code: 'FIREBASE_EMAIL_QUOTA_EXCEEDED',
         message: 'Firebase daily email-link quota is exhausted.',
@@ -397,7 +397,7 @@ describe('ChatComponent', () => {
     component.currentStage = 'team';
     component.continueTeamSetup();
 
-    const request = http.expectOne('http://localhost:8000/api/v1/company-onboarding/team/continue');
+    const request = http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/team/continue');
     expect(request.request.method).toBe('POST');
     request.flush({
       messages: [], profile: EMPTY_COMPANY_PROFILE, sources: [], stage: 'conditional', version: 1,
@@ -419,7 +419,7 @@ describe('ChatComponent', () => {
 
   it('keeps the active Company question last after Team setup advances', () => {
     fixture.detectChanges();
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/chat/state').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/chat/state').flush({
       messages: [{
         id: 'legal-name-question', sender: 'ai',
         content: 'Choose the best option for Legal company name, or suggest a different answer.',
@@ -475,7 +475,7 @@ describe('ChatComponent', () => {
 
     component.sendMessage();
 
-    const request = http.expectOne('http://localhost:8000/api/v1/company-onboarding/chat');
+    const request = http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/chat');
     expect(request.request.body).toEqual({
       message: 'CBH Homes', in_reply_to_message_id: 'question-dba',
     });
@@ -498,7 +498,7 @@ describe('ChatComponent', () => {
 
     component.decideProposal(source, proposal, 'correct');
 
-    const request = http.expectOne('http://localhost:8000/api/v1/company-onboarding/proposals/proposal-website/decision');
+    const request = http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/proposals/proposal-website/decision');
     expect(request.request.body).toEqual({
       action: 'correct', value: { exists: true, url: 'https://cbhhomes.com/' },
     });
@@ -506,7 +506,7 @@ describe('ChatComponent', () => {
       proposal: { ...proposal, value: request.request.body.value, status: 'corrected' },
       profile: EMPTY_COMPANY_PROFILE,
     });
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/chat/state').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/chat/state').flush({
       messages: [], profile: EMPTY_COMPANY_PROFILE, sources: [], stage: 'required', version: 1,
       next_question: {
         field: null, label: 'Final approval', prompt: 'Approve', input_type: 'boolean',
@@ -532,10 +532,10 @@ describe('ChatComponent', () => {
     const scrollToBottom = vi.spyOn(component as unknown as { scrollToBottom(): void }, 'scrollToBottom');
 
     component.decideProposal(source, proposal, 'confirm');
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/proposals/proposal-last/decision').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/proposals/proposal-last/decision').flush({
       proposal: { ...proposal, status: 'confirmed' }, profile: EMPTY_COMPANY_PROFILE,
     });
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/chat/state').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/chat/state').flush({
       messages: [], profile: EMPTY_COMPANY_PROFILE,
       sources: [{ ...source, proposals: [{ ...proposal, status: 'confirmed' }] }],
       stage: 'required', version: 1, team: { administrator: null, members: [], roles: [] },
@@ -584,7 +584,7 @@ describe('ChatComponent', () => {
     component.sources = [source];
 
     component.decideProposal(source, proposal, 'confirm');
-    const request = http.expectOne('http://localhost:8000/api/v1/company-onboarding/proposals/proposal-description/decision');
+    const request = http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/proposals/proposal-description/decision');
     request.flush({
       detail: { code: 'minimum_characters', message: 'Enter at least 25 characters.' },
     }, { status: 422, statusText: 'Unprocessable Content' });
@@ -608,11 +608,11 @@ describe('ChatComponent', () => {
     component.sources = [source];
 
     component.confirmAllUnchanged(source);
-    const first = http.expectOne('http://localhost:8000/api/v1/company-onboarding/proposals/proposal-1/decision');
+    const first = http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/proposals/proposal-1/decision');
     first.flush({ proposal: { ...proposals[0], status: 'confirmed' }, profile: EMPTY_COMPANY_PROFILE });
-    const second = http.expectOne('http://localhost:8000/api/v1/company-onboarding/proposals/proposal-2/decision');
+    const second = http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/proposals/proposal-2/decision');
     second.flush({ proposal: { ...proposals[1], status: 'confirmed' }, profile: EMPTY_COMPANY_PROFILE });
-    http.expectOne('http://localhost:8000/api/v1/company-onboarding/chat/state').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/company-onboarding/chat/state').flush({
       messages: [], profile: EMPTY_COMPANY_PROFILE, sources: [], stage: 'required', version: 1,
       team: { administrator: null, members: [], roles: [] },
       next_question: { field: 'preferred_display_name', label: 'Display name', prompt: 'Display name?', input_type: 'text', options: [], examples: [], allow_custom: true, minimum_words: null },

@@ -1,4 +1,4 @@
-import { Injectable, isDevMode } from '@angular/core'; 
+import { Injectable, isDevMode } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
@@ -7,8 +7,8 @@ import { Observable } from 'rxjs';
 })
 export class ChatService {
   // 🚀 URL DINÁMICA: Local vs Producción (Usando el dominio seguro)
-  private apiUrl = isDevMode() 
-    ? 'http://localhost:8000/api/v1/conversations' 
+  private apiUrl = isDevMode()
+    ? 'http://127.0.0.1:8001/api/v1/conversations'
     : 'https://blackpenguin.ai/api/v1/conversations';
 
   constructor(private http: HttpClient) {}
@@ -22,14 +22,14 @@ export class ChatService {
     formData.append('session_id', sessionId);
     formData.append('file', file);
     formData.append('prompt', prompt || 'Extrae los puntos clave.');
-    
+
     return this.http.post(`${this.apiUrl}/analyze-pdf`, formData);
   }
 
   sendMessage(sessionId: string, messages: any[]): Observable<any> {
-    return this.http.post(`${this.apiUrl}/chat-message`, { 
-      session_id: sessionId, 
-      messages: messages 
+    return this.http.post(`${this.apiUrl}/chat-message`, {
+      session_id: sessionId,
+      messages: messages
     });
   }
 }

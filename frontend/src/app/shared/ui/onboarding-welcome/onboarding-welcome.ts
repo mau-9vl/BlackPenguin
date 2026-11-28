@@ -1,3 +1,4 @@
+import { OnboardingFeedbackComponent } from '../onboarding-feedback/onboarding-feedback';
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -14,10 +15,11 @@ export function normalizeOnboardingUrl(raw: string): string {
 
 @Component({
   selector: 'app-onboarding-welcome', standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, OnboardingFeedbackComponent],
   templateUrl: './onboarding-welcome.html', styleUrl: './onboarding-welcome.scss',
 })
 export class OnboardingWelcomeComponent {
+  readonly onboardingLetters = Array.from('BP Onboarding');
   @Input() kind: 'company' | 'project' = 'company';
   @Input() firstName = '';
   @Input() busy = false;

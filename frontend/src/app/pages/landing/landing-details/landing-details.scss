@@ -1,0 +1,311 @@
+@use '../../../shared/theme/brand';
+
+:host {
+  display: block;
+  color: inherit;
+  font: inherit;
+}
+* {
+  box-sizing: border-box;
+}
+.chapter {
+  padding: 112px 0;
+  scroll-margin-top: 84px;
+}
+.container {
+  width: min(1080px, calc(100% - 96px));
+  margin: auto;
+}
+.light {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2 {
+  font-size: 56px;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  margin-top: 24px;
+  text-wrap: balance;
+}
+h2 span {
+  color: #a1a1a6;
+}
+.light h2 span {
+  color: #6e6e73;
+}
+.eyebrow {
+  font-size: 17px;
+  font-weight: 500;
+}
+.intro {
+  max-width: 690px;
+  font-size: 19px;
+  color: #b0b0b5;
+  margin-top: 28px;
+  line-height: 1.6;
+}
+.light .intro {
+  color: #5a5a60;
+}
+.evidence {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 64px;
+}
+.evidence article {
+  border-top: 1px solid #343437;
+  padding-top: 32px;
+}
+.evidence strong {
+  font-size: 56px;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.evidence h3 {
+  font-size: 19px;
+  margin-top: 12px;
+  font-weight: 500;
+}
+.evidence p,
+.note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #a1a1a6;
+  margin-top: 20px;
+}
+.evidence a {
+  color: inherit;
+  text-underline-offset: 4px;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+}
+.comparison {
+  margin-top: 48px;
+  overflow: auto;
+}
+.comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  line-height: 1.6;
+  font-size: 16px;
+}
+.comparison caption {
+  text-align: left;
+  font-size: 14px;
+  padding-bottom: 20px;
+  color: #5a5a60;
+}
+.comparison th,
+.comparison td {
+  padding: 24px 20px 24px 0;
+  vertical-align: top;
+  border-top: 1px solid #c9c9cd;
+  min-width: 150px;
+}
+.comparison th {
+  font-weight: 600;
+}
+.comparison thead th {
+  font-size: 14px;
+}
+.comparison td {
+  color: #5a5a60;
+}
+.light .note {
+  color: #5a5a60;
+}
+.partner-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+.pending {
+  border-top: 1px solid #343437;
+  padding-top: 28px;
+  align-self: end;
+}
+.pending dl {
+  margin: 24px 0 0;
+}
+.pending dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0;
+  border-top: 1px solid #343437;
+  font-size: 14px;
+}
+.pending dd {
+  margin: 0;
+  color: #a1a1a6;
+  text-align: right;
+}
+.questions {
+  margin-top: 48px;
+}
+.questions details {
+  border-top: 1px solid #c9c9cd;
+  padding: 0;
+}
+.questions details:last-child {
+  border-bottom: 1px solid #c9c9cd;
+}
+.questions summary {
+  cursor: pointer;
+  padding: 24px 32px 24px 0;
+  font-size: 19px;
+  font-weight: 500;
+  min-height: 48px;
+}
+.questions p {
+  max-width: 760px;
+  line-height: 1.6;
+  color: #5a5a60;
+  padding: 0 0 28px;
+}
+.questions summary:focus-visible,
+a:focus-visible,
+.comparison:focus-visible {
+  outline: 3px solid #a16a00;
+  outline-offset: 5px;
+}
+@media (max-width: 1068px) {
+  .container {
+    width: calc(100% - 64px);
+  }
+  h2 {
+    font-size: 48px;
+  }
+  .evidence {
+    gap: 24px;
+  }
+  .partner-layout {
+    gap: 40px;
+  }
+}
+@media (max-width: 734px) {
+  .container {
+    width: calc(100% - 40px);
+  }
+  .chapter {
+    padding: 80px 0;
+  }
+  h2 {
+    font-size: 36px;
+  }
+  .evidence,
+  .partner-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .evidence {
+    margin-top: 40px;
+  }
+  .evidence strong {
+    font-size: 48px;
+  }
+  .eyebrow {
+    font-size: 14px;
+  }
+  .comparison th,
+  .comparison td {
+    min-width: 135px;
+    font-size: 14px;
+  }
+  .pending dl div {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pending dd {
+    text-align: left;
+  }
+  .questions summary {
+    font-size: 17px;
+  }
+  .intro {
+    font-size: 17px;
+  }
+}
+
+#proof .intro {
+  color: brand.$amber;
+}
+
+/* Marker Text visual adaptation: Dorian Baffier / Kokonut UI (MIT). */
+.research-marker {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  white-space: nowrap;
+  padding-inline: 3px;
+  margin-inline: -3px;
+}
+.research-marker::before {
+  content: '';
+  position: absolute;
+  inset: 4px -3px 2px;
+  z-index: -1;
+  background: brand.$amber;
+  opacity: 0.24;
+  pointer-events: none;
+  clip-path: polygon(
+    2% 5%,
+    25% 2%,
+    48% 6%,
+    72% 0,
+    100% 5%,
+    98% 95%,
+    75% 100%,
+    50% 94%,
+    23% 100%,
+    0 93%
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 680ms cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+.research-marker::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: brand.$amber;
+  pointer-events: none;
+  clip-path: polygon(0 40%, 20% 0, 50% 30%, 80% 10%, 100% 45%, 98% 90%, 70% 70%, 40% 100%, 5% 80%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 480ms cubic-bezier(0.45, 0.05, 0.25, 1) 720ms;
+}
+.research-marker.is-drawn::before,
+.research-marker.is-drawn::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .research-marker::before,
+  .research-marker::after {
+    transition: none;
+    transform: none;
+  }
+}
+@media (max-width: 360px) {
+  .research-marker {
+    white-space: normal;
+  }
+}
+
+.evidence strong {
+  font-variant-numeric: tabular-nums;
+}

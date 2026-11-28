@@ -1,3 +1,4 @@
+import { ClientPageActionsDirective } from '../../../shared/ui/client-page-actions';
 import { AgentContextComponent } from '../../../shared/ui/agent-context/agent-context';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
@@ -30,7 +31,7 @@ interface MetaLeadFormPreview {
 @Component({
   selector: 'app-agent',
   standalone: true,
-  imports: [AgentContextComponent, CommonModule, FormsModule],
+  imports: [ClientPageActionsDirective, AgentContextComponent, CommonModule, FormsModule],
   templateUrl: './agent.html',
   styleUrls: ['./agent.scss'],
 })

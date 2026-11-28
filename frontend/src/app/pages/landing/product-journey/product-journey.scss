@@ -1,0 +1,184 @@
+@use '../../../shared/theme/brand';
+:host {
+  display: block;
+  background: #000;
+  color: #f5f5f7;
+}
+.container {
+  width: min(1600px, calc(100% - 80px));
+  margin-inline: auto;
+}
+.workflow-section {
+  padding-block: 88px 96px;
+  scroll-margin-top: 32px;
+}
+h2,
+h3,
+p {
+  margin: 0;
+}
+.section-heading {
+  text-align: center;
+}
+.eyebrow {
+  color: brand.$amber;
+  font-size: 14px;
+  font-weight: 500;
+}
+h2 {
+  margin-top: 20px;
+  font-size: 56px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.muted {
+  color: #8e8e93;
+}
+.workflow-layout {
+  margin-top: 64px;
+}
+.workflow-timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.timeline-step {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-content: start;
+  gap: 20px;
+  padding: 28px 24px 36px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.timeline-step::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: brand.$amber;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1000ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.timeline-node {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #f2a51788;
+  border-radius: 50%;
+  background: #19150d;
+  color: brand.$amber;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.chapter-label {
+  color: brand.$amber;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.timeline-step h3 {
+  margin-top: 12px;
+  color: #f5f5f7;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.step-description {
+  margin-top: 20px;
+  color: #b0b0b5;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.timeline-step :is(.chapter-label, h3, .step-description) {
+  transition: color 600ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.timeline-step:focus-visible {
+  outline: 2px solid #fff9df;
+  outline-offset: 4px;
+}
+.timeline-step:focus-visible::before {
+  transform: scaleX(1);
+  transition: none;
+}
+.timeline-step:focus-visible :is(.chapter-label, h3, .step-description) {
+  color: #161617;
+  transition: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .timeline-step:hover::before {
+    transform: scaleX(1);
+  }
+  .timeline-step:hover :is(.chapter-label, h3, .step-description) {
+    color: #161617;
+  }
+}
+@media (max-width: 1100px) {
+  .workflow-timeline {
+    gap: 12px;
+  }
+  .timeline-step {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 20px;
+  }
+  .timeline-step h3 {
+    font-size: 25px;
+  }
+  .step-description {
+    font-size: 16px;
+  }
+}
+@media (max-width: 734px) {
+  .container {
+    width: calc(100% - 40px);
+  }
+  .workflow-section {
+    padding-block: 64px 56px;
+  }
+  h2 {
+    font-size: 38px;
+  }
+  .workflow-layout {
+    margin-top: 32px;
+  }
+  .workflow-timeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .timeline-step {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 16px;
+    padding: 24px 16px;
+  }
+  .timeline-step h3 {
+    font-size: 24px;
+  }
+  .step-description {
+    margin-top: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-step::before,
+  .timeline-step :is(.chapter-label, h3, .step-description) {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .timeline-node {
+    border-color: CanvasText;
+  }
+  .timeline-step:focus-visible {
+    outline-color: Highlight;
+  }
+}

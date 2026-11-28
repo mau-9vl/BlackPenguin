@@ -25,7 +25,7 @@ describe('Uniform Configure later',()=>{
   it('persists the draft without authorizing sales, approving files or applying facts',()=>{
     component.draft={manual:{page_id:'12345'},oauth:{campaign_name:'Draft launch'}};
     component.save();
-    const request=http.expectOne('http://localhost:8000/api/v1/onboarding-deferrals/project/project-1');
+    const request=http.expectOne('http://127.0.0.1:8001/api/v1/onboarding-deferrals/project/project-1');
     expect(request.request.body).toEqual({card:'field:campaigns_defined',resume:false,draft:component.draft});
     expect(request.request.body.final_approved).toBeUndefined();
     request.flush({deferrals:{'field:campaigns_defined':{deferred:true,draft:component.draft}}});

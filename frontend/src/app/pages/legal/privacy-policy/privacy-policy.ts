@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
-import { marked } from 'marked'; 
+import { marked } from 'marked';
 
 @Component({
   selector: 'app-privacy-policy',
@@ -13,11 +13,11 @@ import { marked } from 'marked';
 })
 export class PrivacyPolicyComponent implements OnInit {
   currentLang: string = 'en';
-  legalHTMLContent: string = ''; 
+  legalHTMLContent: string = '';
   lastUpdated: string = '';
 
   constructor(
-    private translate: TranslateService, 
+    private translate: TranslateService,
     private http: HttpClient,
     private cdr: ChangeDetectorRef // 🚀 Inyectamos la herramienta
   ) {
@@ -30,7 +30,7 @@ export class PrivacyPolicyComponent implements OnInit {
   }
 
   private getUrl() {
-    const baseUrl = isDevMode() ? 'http://localhost:8000' : 'https://blackpenguin.ai';
+    const baseUrl = isDevMode() ? 'http://127.0.0.1:8001' : 'https://blackpenguin.ai';
     return `${baseUrl}/api/v1/system/legal/privacy?lang=${this.currentLang}`;
   }
 
@@ -40,16 +40,16 @@ export class PrivacyPolicyComponent implements OnInit {
     this.http.get<any>(this.getUrl()).subscribe({
       next: async (data) => {
         try {
-          this.lastUpdated = data?.last_updated_label || ''; 
+          this.lastUpdated = data?.last_updated_label || '';
           const rawMarkdown = data?.content_markdown || '*No content available.*';
-          
+
           // 3. Convertimos el Markdown
           const parsed = await marked.parse(rawMarkdown);
           this.legalHTMLContent = parsed;
-          
+
           // 🚀 LA MAGIA: Forzamos a Angular a mostrar el texto en pantalla de inmediato
-          this.cdr.detectChanges(); 
-          
+          this.cdr.detectChanges();
+
         } catch (parseError) {
           this.legalHTMLContent = '<p class="text-red-400">Error rendering document layout.</p>';
           this.cdr.detectChanges(); // Forzar render de error
@@ -67,6 +67,6 @@ export class PrivacyPolicyComponent implements OnInit {
     this.translate.use(lang);
     this.currentLang = lang;
     localStorage.setItem('bp_lang', lang);
-    this.loadLegalContent(); 
+    this.loadLegalContent();
   }
 }

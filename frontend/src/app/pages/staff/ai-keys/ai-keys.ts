@@ -11,24 +11,24 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
   templateUrl: './ai-keys.html'
 })
 export class StaffAiKeysComponent implements OnInit {
-  
+
   config: any = { openrouter_api_key: '', available_models: [] };
   newModelName: string = '';
   consumption: { usage: number, limit: number | null, error?: string } = { usage: 0, limit: 0 };
-  
+
   isSaving: boolean = false;
   statusMessage: string = '';
   isError: boolean = false;
 
   constructor(
-    private http: HttpClient, 
+    private http: HttpClient,
     private translate: TranslateService,
     private cdr: ChangeDetectorRef // 🚀 Control nativo de renderizado inyectado
   ) {}
 
   private getUrl(endpoint: string = '') {
-    const base = isDevMode() ? 'http://localhost:8000/api/v1' : 'https://blackpenguin.ai/api/v1';
-    return `${base}/conversations/config${endpoint}`; 
+    const base = isDevMode() ? 'http://127.0.0.1:8001/api/v1' : 'https://blackpenguin.ai/api/v1';
+    return `${base}/conversations/config${endpoint}`;
   }
 
   private getHeaders() {
@@ -84,14 +84,14 @@ export class StaffAiKeysComponent implements OnInit {
     this.isSaving = true;
     this.statusMessage = '';
     this.cdr.detectChanges(); // 🚀 Mostramos visualmente que está "Guardando..."
-    
+
     this.http.put(this.getUrl(), this.config, { headers: this.getHeaders() }).subscribe({
       next: () => {
         this.isSaving = false;
         this.isError = false;
         this.statusMessage = 'Infraestructura guardada correctamente.';
         this.cdr.detectChanges(); // 🚀 Mostramos mensaje de éxito
-        
+
         setTimeout(() => {
           this.statusMessage = '';
           this.cdr.detectChanges(); // 🚀 Limpiamos el mensaje de éxito de forma limpia

@@ -10,7 +10,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
   templateUrl: './smtp-config.html'
 })
 export class SmtpConfigComponent implements OnInit {
-  
+
   config = {
     smtp_host: '',
     smtp_port: 587,
@@ -19,7 +19,7 @@ export class SmtpConfigComponent implements OnInit {
     smtp_security: 'TLS',
     sender_email: ''
   };
-  
+
   isSaving: boolean = false;
   statusMessage: string = '';
   isError: boolean = false;
@@ -30,9 +30,9 @@ export class SmtpConfigComponent implements OnInit {
   ) {}
 
   private getUrl() {
-    return isDevMode() 
-      ? 'http://localhost:8000/api/v1/system/smtp-config' 
-      : 'https://blackpenguin.ai/api/v1/system/smtp-config'; 
+    return isDevMode()
+      ? 'http://127.0.0.1:8001/api/v1/system/smtp-config'
+      : 'https://blackpenguin.ai/api/v1/system/smtp-config';
   }
 
   private getHeaders() {
@@ -43,9 +43,9 @@ export class SmtpConfigComponent implements OnInit {
   ngOnInit() {
     // Cargar configuración actual al iniciar
     this.http.get<any>(this.getUrl(), { headers: this.getHeaders() }).subscribe({
-      next: (data) => { 
+      next: (data) => {
         if (data) {
-          this.config = { ...this.config, ...data }; 
+          this.config = { ...this.config, ...data };
         }
         this.cdr.detectChanges(); // 🚀 Obligamos a rellenar los inputs del formulario en el DOM
       },
@@ -61,14 +61,14 @@ export class SmtpConfigComponent implements OnInit {
     this.statusMessage = '';
     this.isError = false;
     this.cdr.detectChanges(); // 🚀 Forzamos que el botón de submit muestre el estado "Guardando..."
-    
+
     this.http.put(this.getUrl(), this.config, { headers: this.getHeaders() }).subscribe({
       next: () => {
         this.isSaving = false;
         this.isError = false;
         this.statusMessage = 'Configuración SMTP guardada exitosamente.';
         this.cdr.detectChanges(); // 🚀 Mostramos el texto de éxito de inmediato
-        
+
         setTimeout(() => {
           this.statusMessage = '';
           this.cdr.detectChanges(); // 🚀 Limpiamos el mensaje de éxito del DOM

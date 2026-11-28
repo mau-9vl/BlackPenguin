@@ -12,7 +12,7 @@ import { ToastService } from '../../../../core/services/toast';
   styleUrl: './integrations-page.scss',
 })
 export class IntegrationsPageComponent implements OnInit {
-  private readonly api = `${isDevMode() ? 'http://localhost:8000' : 'https://blackpenguin.ai'}/api/v1/system`;
+  private readonly api = `${isDevMode() ? 'http://127.0.0.1:8001' : 'https://blackpenguin.ai'}/api/v1/system`;
   config = { client_id: '', client_secret: '', client_secret_configured: false, client_secret_hint: '', redirect_uri: 'https://blackpenguin.ai/api/v1/sales/calendar/google/callback', is_enabled: false, verification_status: 'not_configured', updated_at: null as string | null };
   metaConfig = {
     app_id: '', app_secret: '', app_secret_configured: false, app_secret_hint: '', login_config_id: '',

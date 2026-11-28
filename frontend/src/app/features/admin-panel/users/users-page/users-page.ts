@@ -11,9 +11,9 @@ import { InputComponent } from '../../../../shared/ui/input/input';
   selector: 'app-users-page',
   standalone: true,
   imports: [
-    CommonModule, 
-    FormsModule, 
-    GlassCardComponent, 
+    CommonModule,
+    FormsModule,
+    GlassCardComponent,
     InputComponent
     // ButtonComponent eliminado de aquí
   ],
@@ -23,7 +23,7 @@ import { InputComponent } from '../../../../shared/ui/input/input';
 export class UsersPageComponent implements OnInit {
   users: any[] = [];
   companies: any[] = [];
-  
+
   isLoading: boolean = true;
   actionUser: any = null;
   action: 'suspend' | 'reactivate' | 'delete' | '' = '';
@@ -66,7 +66,7 @@ export class UsersPageComponent implements OnInit {
   }
 
   private get baseUrl() {
-    return isDevMode() ? 'http://localhost:8000' : 'https://blackpenguin.ai';
+    return isDevMode() ? 'http://127.0.0.1:8001' : 'https://blackpenguin.ai';
   }
 
   private get headers() {

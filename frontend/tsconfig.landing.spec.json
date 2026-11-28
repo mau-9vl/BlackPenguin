@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.spec.json","include":["src/app/pages/landing/landing.spec.ts","src/app/pages/login/login.spec.ts"]}

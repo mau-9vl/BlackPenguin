@@ -76,7 +76,7 @@ export class MessagingSettingsPageComponent implements OnInit {
 
   constructor(private http: HttpClient, private toast: ToastService, private cdr: ChangeDetectorRef) {}
   ngOnInit() { this.load(); }
-  private get baseUrl() { return isDevMode() ? 'http://localhost:8000' : 'https://blackpenguin.ai'; }
+  private get baseUrl() { return isDevMode() ? 'http://127.0.0.1:8001' : 'https://blackpenguin.ai'; }
   private get headers() { return new HttpHeaders().set('Authorization', `Bearer ${localStorage.getItem('bp_token')}`); }
   private message(error: any, fallback: string) {
     const detail = error?.error?.detail;

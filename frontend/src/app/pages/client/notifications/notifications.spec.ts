@@ -1,5 +1,5 @@
 import '@angular/compiler';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
 import { NotificationsComponent } from './notifications';
 
@@ -15,4 +15,24 @@ describe('NotificationsComponent', () => {
     expect(http.post).toHaveBeenCalledWith(expect.stringContaining('/notification-1/read'), {});
     expect(router.navigateByUrl).toHaveBeenCalledWith('/app/leads?lead=lead-1');
   });
+});
+
+it('keeps a failed feed recoverable instead of implying there are no notifications', () => {
+  const http = {
+    get: vi
+      .fn()
+      .mockReturnValueOnce(throwError(() => new Error('offline')))
+      .mockReturnValueOnce(of([{ id: 'notice' }])),
+  };
+  const component = new NotificationsComponent(
+    http as any,
+    {} as any,
+    { markForCheck: vi.fn() } as any,
+  );
+  component.load();
+  expect(component.loading).toBe(false);
+  expect(component.error).toContain('retry');
+  component.load();
+  expect(component.error).toBe('');
+  expect(component.items).toHaveLength(1);
 });

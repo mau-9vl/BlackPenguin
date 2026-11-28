@@ -1,0 +1,374 @@
+.bp-client-app {
+  height: 100dvh;
+  overflow: hidden;
+  .client-sidebar {
+    position: relative;
+    width: 232px;
+    min-width: 232px;
+    height: 100%;
+    margin: 0;
+    border: 0;
+    border-right: 1px solid var(--app-border);
+    border-radius: 0;
+    background: var(--app-glass);
+    color: var(--app-ink);
+    box-shadow: none;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    z-index: 50;
+  }
+  .client-brand-row {
+    min-height: 68px;
+    padding: 14px 12px 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    border-bottom: 1px solid var(--app-border);
+  }
+  .client-logo-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .client-logo-header img {
+    display: block;
+    width: 28px;
+    height: 32px;
+    object-fit: contain;
+    background: #f2f2f0;
+    border-radius: 6px;
+    padding: 2px;
+  }
+  .client-brand-name {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+  .client-brand-row {
+    background: #ffffff;
+  }
+  .client-brand-name > .brand-black {
+    color: #0b0b0b;
+    font-weight: 700;
+  }
+  .client-brand-name > .brand-penguin {
+    color: #a3a3a3;
+    font-weight: 600;
+  }
+  .client-brand-name > .brand-ai {
+    color: #f2a517;
+    font-weight: 700;
+  }
+  .client-brand-row .client-collapse {
+    color: #62656b;
+  }
+  .client-collapse,
+  .mobile-nav-trigger,
+  .client-notifications {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    min-height: 36px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    border: 0;
+    background: transparent;
+    color: var(--app-muted);
+    cursor: pointer;
+  }
+  .client-collapse .material-symbols-outlined {
+    font-size: 19px;
+  }
+  .client-sidebar > div:last-child {
+    display: none;
+  }
+  .client-nav {
+    padding: 20px 12px;
+  }
+  .client-nav a,
+  .client-nav-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 38px;
+    width: 100%;
+    border-radius: 6px;
+    color: var(--app-muted);
+    font-size: 13px;
+    text-align: left;
+  }
+  .client-nav a {
+    padding: 8px 12px;
+  }
+  .client-nav .material-symbols-outlined {
+    font-size: 19px;
+    flex-shrink: 0;
+  }
+  .client-nav-home {
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .client-nav-section {
+    margin: 8px 0;
+  }
+  .client-nav-heading {
+    padding: 8px 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .client-nav-heading.has-current {
+    color: var(--app-ink);
+  }
+  .client-nav-chevron {
+    margin-left: auto;
+    font-size: 16px;
+    transform: rotate(-90deg);
+  }
+  .client-nav-chevron.is-open {
+    transform: rotate(0);
+  }
+  .client-nav-items {
+    display: none;
+  }
+  .client-nav-items.is-open {
+    display: block;
+  }
+  .client-nav-links {
+    margin: 4px 0 12px;
+  }
+  .client-nav-links a {
+    padding-left: 22px;
+  }
+  .client-nav a.is-active {
+    color: var(--app-ink);
+    background: var(--app-accent-soft);
+    font-weight: 600;
+    box-shadow: inset 2px 0 var(--app-accent);
+  }
+  .client-nav.motion-nav::before {
+    display: none;
+  }
+  > main#client-main {
+    background: var(--app-canvas) !important;
+    color: var(--app-ink);
+  }
+  .client-account-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 28px;
+    min-height: 68px;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--app-border);
+    background: var(--app-glass);
+  }
+  .client-context,
+  .client-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  .client-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    font-size: 12px;
+    color: var(--app-muted);
+  }
+  .client-breadcrumb [aria-current] {
+    color: var(--app-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .client-notifications {
+    position: relative;
+  }
+  .client-notification-count {
+    position: absolute;
+    right: -2px;
+    top: -2px;
+    font-size: 9px;
+    background: var(--app-accent-soft);
+    color: var(--app-accent);
+    border-radius: 4px;
+    padding: 0 3px;
+  }
+  .mobile-nav-trigger {
+    display: none;
+  }
+  main > router-outlet + * {
+    display: block;
+    animation: none !important;
+  }
+  .client-skip {
+    position: fixed;
+    left: 12px;
+    top: -80px;
+    z-index: 100;
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: var(--app-action);
+    color: var(--app-on-action);
+  }
+  .client-skip:focus {
+    top: 12px;
+  }
+  .client-nav-backdrop {
+    display: none;
+  }
+  &.sidebar-collapsed:not(.mobile-nav-open) {
+    .client-sidebar {
+      width: 72px;
+      min-width: 72px;
+    }
+    .client-brand-row {
+      flex-direction: column;
+      padding: 12px 8px;
+      gap: 8px;
+    }
+    .client-brand-name,
+    .client-link-label,
+    .client-nav-chevron {
+      display: none;
+    }
+    .client-nav {
+      padding: 12px 8px;
+    }
+    .client-nav a,
+    .client-nav-heading {
+      justify-content: center;
+      padding: 8px;
+    }
+    .client-nav-items {
+      display: none;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .client-nav a:hover,
+    .client-nav-heading:hover,
+    .client-collapse:hover,
+    .client-notifications:hover {
+      background: var(--app-surface-subtle);
+      color: var(--app-ink);
+    }
+  }
+  @media (max-width: 899px) {
+    .client-sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 260px !important;
+      min-width: 260px !important;
+      display: none;
+      height: 100dvh;
+      z-index: 70;
+    }
+    .mobile-nav-trigger {
+      display: grid;
+    }
+    .client-account-bar {
+      padding: 10px 20px;
+    }
+    &.mobile-nav-open .client-sidebar {
+      display: flex;
+      animation: client-drawer-enter 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    &.mobile-nav-open .client-nav-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      border: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.45);
+    }
+    .client-brand-row {
+      flex-direction: row !important;
+      padding: 16px 20px !important;
+    }
+    .client-brand-name,
+    .client-link-label,
+    .client-nav-chevron {
+      display: inline !important;
+    }
+    .client-nav {
+      padding: 20px 12px !important;
+    }
+    .client-nav a,
+    .client-nav-heading {
+      justify-content: start !important;
+      min-height: 44px;
+    }
+  }
+  @media (max-width: 600px) {
+    .client-account-bar {
+      padding: 10px 12px;
+      gap: 8px;
+    }
+    .client-context,
+    .client-top-actions {
+      gap: 6px;
+    }
+    .client-breadcrumb {
+      gap: 6px;
+      font-size: 12px;
+    }
+    .client-breadcrumb > a:first-child,
+    .client-breadcrumb > a:first-child + span {
+      display: none;
+    }
+    .client-notifications,
+    .mobile-nav-trigger {
+      width: 40px;
+      min-height: 44px;
+    }
+  }
+}
+@keyframes client-drawer-enter {
+  from {
+    opacity: 0.5;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .bp-client-app.mobile-nav-open > aside.client-sidebar {
+    display: flex !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .bp-client-app .client-sidebar,
+  .bp-client-app .client-account-bar {
+    background: var(--app-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.bp-client-app .client-logo-toggle {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  min-height: 40px;
+}
+.bp-client-app.sidebar-collapsed:not(.mobile-nav-open) .client-brand-row {
+  justify-content: center;
+}

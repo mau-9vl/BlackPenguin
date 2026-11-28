@@ -1,0 +1,37 @@
+/* Company Profile is the shared style for section-level page titles. */
+.bp-client-app #client-main .section-title {
+  margin: 0 !important;
+  color: #f2a517 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase;
+}
+.bp-client-app #client-main .section-title > span {
+  color: inherit !important;
+  font: inherit;
+}
+.bp-client-app
+  #client-main
+  :is(
+    .dashboard-header,
+    .bp-page-header,
+    .agent-header,
+    app-leads header,
+    app-marketing header,
+    app-sales > section > header,
+    app-notifications > section > header
+  ) {
+  min-height: 44px;
+  align-items: center;
+}
+.bp-client-app #client-main app-company-overview .company-hero h2 {
+  font-size: 28px !important;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.bp-client-app #client-main app-company-overview main {
+  max-width: 1500px;
+}

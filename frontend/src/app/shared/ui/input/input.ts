@@ -2,6 +2,8 @@ import { Component, Input, forwardRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
 
+let inputSequence = 0;
+
 @Component({
   selector: 'app-input',
   standalone: true,
@@ -10,18 +12,19 @@ import { FormsModule, NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/f
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => InputComponent),
-      multi: true
-    }
+      multi: true,
+    },
   ],
-  templateUrl: './input.html'
+  templateUrl: './input.html',
 })
 export class InputComponent implements ControlValueAccessor {
+  readonly inputId = `bp-input-${++inputSequence}`;
   @Input() label?: string;
   @Input() type: 'text' | 'password' | 'email' | 'number' = 'text';
   @Input() placeholder: string = '';
   @Input() icon?: string;
   @Input() error?: string;
-  
+
   value: string = '';
   disabled: boolean = false;
   isPasswordVisible: boolean = false;

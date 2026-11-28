@@ -1,0 +1,23 @@
+<section id="how-it-works" class="workflow-section container" aria-labelledby="workflow-title">
+  <div class="section-heading">
+    <p class="eyebrow">The connected journey</p>
+    <h2 id="workflow-title">A clearer path.<br /><span class="muted">At every step.</span></h2>
+  </div>
+  <div class="workflow-layout">
+    <ol class="workflow-timeline" aria-label="Capture, qualify and book">
+      <li
+        *ngFor="let step of workflow"
+        class="timeline-step"
+        tabindex="0"
+        [attr.aria-label]="step.label + ': ' + step.title"
+      >
+        <span class="timeline-node" aria-hidden="true">{{ step.icon }}</span>
+        <article>
+          <p class="chapter-label">{{ step.label }}</p>
+          <h3>{{ step.title }}</h3>
+          <p class="step-description">{{ step.description }}</p>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>

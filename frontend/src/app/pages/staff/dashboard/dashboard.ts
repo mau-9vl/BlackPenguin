@@ -8,7 +8,7 @@ import { RouterModule } from '@angular/router';
   selector: 'app-staff-dashboard',
   standalone: true,
   imports: [CommonModule, TranslateModule, RouterModule],
-  templateUrl: './dashboard.html', 
+  templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })
 export class StaffDashboardComponent implements OnInit {
@@ -20,7 +20,7 @@ export class StaffDashboardComponent implements OnInit {
     total_users: 0,
     system_status: 'Cargando...'
   };
-  
+
   adminName: string = '';
   isLoading: boolean = true;
   currentDate: Date = new Date();
@@ -28,12 +28,12 @@ export class StaffDashboardComponent implements OnInit {
   // 🚀 INYECCIÓN: Agregamos cdr al constructor maestro
   constructor(
     private http: HttpClient,
-    private cdr: ChangeDetectorRef 
+    private cdr: ChangeDetectorRef
   ) {}
 
   private get apiUrl() {
-    return isDevMode() 
-      ? 'http://localhost:8000/api/v1/tenants/stats' 
+    return isDevMode()
+      ? 'http://127.0.0.1:8001/api/v1/tenants/stats'
       : 'https://blackpenguin.ai/api/v1/tenants/stats';
   }
 
@@ -47,7 +47,7 @@ export class StaffDashboardComponent implements OnInit {
 
     // 🚀 Sincronizamos preventivamente el nombre desde el localStorage actualizado
     this.adminName = localStorage.getItem('bp_name') || 'Staff';
-    
+
     const token = localStorage.getItem('bp_token');
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
 
@@ -70,19 +70,19 @@ export class StaffDashboardComponent implements OnInit {
           // Si no, volvemos a leer la llave para asegurar consistencia tras el guardado
           this.adminName = localStorage.getItem('bp_name') || 'Staff';
         }
-        
+
         this.isLoading = false;
-        
+
         // 🚀 OBLIGAMOS A ANGULAR A OCULTAR EL SPINNER Y MOSTRAR LOS DATOS EN VIVO
-        this.cdr.detectChanges(); 
+        this.cdr.detectChanges();
       },
       error: (err) => {
         console.error('❌ Error al consultar métricas del Dashboard global:', err); // ✅ ESTO ES TYPESCRIPT
         this.stats.system_status = 'Error';
         this.isLoading = false;
-        
+
         // 🚀 OBLIGAMOS A ANGULAR A ACTUALIZAR EN CASO DE FALLA
-        this.cdr.detectChanges(); 
+        this.cdr.detectChanges();
       }
     });
   }

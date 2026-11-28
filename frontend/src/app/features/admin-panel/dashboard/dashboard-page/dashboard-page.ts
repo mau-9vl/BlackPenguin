@@ -19,7 +19,7 @@ export class DashboardPageComponent implements OnInit {
     total_usd: 0,
     recent_companies: []
   };
-  
+
   isLoading: boolean = true;
 
   constructor(
@@ -33,7 +33,7 @@ export class DashboardPageComponent implements OnInit {
   }
 
   private get baseUrl() {
-    return isDevMode() ? 'http://localhost:8000' : 'https://blackpenguin.ai';
+    return isDevMode() ? 'http://127.0.0.1:8001' : 'https://blackpenguin.ai';
   }
 
   private get headers() {

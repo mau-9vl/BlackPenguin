@@ -189,10 +189,10 @@ describe('ProjectChatComponent', () => {
     const scrollToBottom = vi.spyOn(component as unknown as { scrollToBottom(): void }, 'scrollToBottom');
 
     component.decideProposal(source, proposal, 'confirm');
-    http.expectOne('http://localhost:8000/api/v1/projects/project-1/proposals/proposal-last/decision').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/proposals/proposal-last/decision').flush({
       proposal: { ...proposal, status: 'confirmed' }, profile: EMPTY_PROJECT_PROFILE,
     });
-    http.expectOne('http://localhost:8000/api/v1/projects/project-1/chat/state').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/chat/state').flush({
       messages: [], profile: EMPTY_PROJECT_PROFILE,
       sources: [{ ...source, proposals: [{ ...proposal, status: 'confirmed' }] }],
       stage: 'conversation', version: 1,
@@ -223,11 +223,11 @@ describe('ProjectChatComponent', () => {
     component.sources = [source];
 
     component.decideProposal(source, first, 'confirm');
-    http.expectOne('http://localhost:8000/api/v1/projects/project-1/proposals/proposal-1/decision').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/proposals/proposal-1/decision').flush({
       proposal: { ...first, status: 'confirmed' }, profile: EMPTY_PROJECT_PROFILE,
     });
 
-    http.expectNone('http://localhost:8000/api/v1/projects/project-1/chat/state');
+    http.expectNone('http://127.0.0.1:8001/api/v1/projects/project-1/chat/state');
     expect(component.sources[0].proposals.map(item => item.status)).toEqual(['confirmed', 'pending']);
   });
 
@@ -249,7 +249,7 @@ describe('ProjectChatComponent', () => {
     component.sources = [source];
 
     component.decideProposal(source, proposal, 'correct');
-    http.expectOne('http://localhost:8000/api/v1/projects/project-1/proposals/proposal-short/decision').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/proposals/proposal-short/decision').flush({
       detail: { code: 'minimum_words', field: 'target_audience', message: 'Enter at least 8 words.', minimum_words: 8 },
     }, { status: 422, statusText: 'Unprocessable Entity' });
 
@@ -263,12 +263,12 @@ describe('ProjectChatComponent', () => {
 
     component.sendMessage();
 
-    const send = http.expectOne('http://localhost:8000/api/v1/projects/project-1/chat');
+    const send = http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/chat');
     const clientMessageId = send.request.body.client_message_id as string;
     expect(clientMessageId).toMatch(/^[0-9a-f-]{36}$/i);
     send.flush('Gateway timeout', { status: 504, statusText: 'Gateway Timeout' });
 
-    http.expectOne('http://localhost:8000/api/v1/projects/project-1/chat/state').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/chat/state').flush({
       messages: [{
         id: clientMessageId, sender: 'user', content: component.messages[0]?.content || 'Saved answer',
         created_at: new Date().toISOString(), attachments: [],
@@ -307,7 +307,7 @@ describe('ProjectChatComponent', () => {
 
     component.saveProjectName();
 
-    const request = http.expectOne('http://localhost:8000/api/v1/projects/project-1/profile');
+    const request = http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/profile');
     expect(request.request.method).toBe('PATCH');
     expect(request.request.body.updates[0]).toEqual(expect.objectContaining({
       field: 'project_name', value: 'Coahuila 34 Project', status: 'corrected_by_user',
@@ -370,7 +370,7 @@ describe('ProjectChatComponent', () => {
     component.selectCoverCandidate(source);
 
     expect(component.selectedCoverSourceId).toBe('cover-1');
-    http.expectNone('http://localhost:8000/api/v1/projects/project-1/sources/cover-1/cover');
+    http.expectNone('http://127.0.0.1:8001/api/v1/projects/project-1/sources/cover-1/cover');
   });
 
   it('keeps website images out of attachment source reviews', () => {
@@ -447,7 +447,7 @@ describe('ProjectChatComponent', () => {
     component.confirmPropertyType(propertyType);
 
     expect(component.isPropertyTypeSaving(propertyType)).toBe(true);
-    const request = http.expectOne('http://localhost:8000/api/v1/projects/project-1/property-types/type-2');
+    const request = http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/property-types/type-2');
     expect(request.request.body).not.toHaveProperty('id');
     expect(request.request.body).not.toHaveProperty('project_id');
     expect(request.request.body).not.toHaveProperty('media');
@@ -482,19 +482,19 @@ describe('ProjectChatComponent', () => {
     component.rejectPropertyType(propertyType);
 
     expect(component.removingPropertyTypeIds.has(propertyType.id)).toBe(true);
-    http.expectOne('http://localhost:8000/api/v1/projects/project-1/property-types/type-candidate')
+    http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/property-types/type-candidate')
       .flush(null, { status: 204, statusText: 'No Content' });
     expect(component.propertyCatalog.items).toEqual([]);
     expect(component.propertyCatalog.candidate_count).toBe(0);
 
-    http.expectOne('http://localhost:8000/api/v1/projects/project-1/chat/state').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/chat/state').flush({
       messages: [], profile: EMPTY_PROJECT_PROFILE, sources: [], stage: 'conversation', version: 1,
       next_question: {
         field: 'property_type_catalog', label: 'Property catalog', prompt: 'Review catalog',
         input_type: 'property_type_catalog', options: [], examples: [], allow_custom: false, minimum_words: null,
       },
     });
-    http.expectOne('http://localhost:8000/api/v1/projects/project-1/property-types').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/property-types').flush({
       items: [], confirmed_count: 0, candidate_count: 0,
       limit: 20, remaining: 20, catalog_complete: false,
     });
@@ -506,7 +506,7 @@ describe('ProjectChatComponent', () => {
     component.projectId = 'project-1';
 
     component.rejectPropertyType(propertyType);
-    http.expectOne('http://localhost:8000/api/v1/projects/project-1/property-types/type-candidate').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/property-types/type-candidate').flush({
       detail: { message: 'The catalog changed. Refresh and try again.' },
     }, { status: 409, statusText: 'Conflict' });
 
@@ -545,10 +545,10 @@ describe('ProjectChatComponent', () => {
 
     component.saveNewPropertyType();
 
-    const create = http.expectOne('http://localhost:8000/api/v1/projects/project-1/property-types');
+    const create = http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/property-types');
     expect(create.request.method).toBe('POST');
     create.flush(created);
-    const attach = http.expectOne('http://localhost:8000/api/v1/projects/project-1/property-types/type-new/media');
+    const attach = http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/property-types/type-new/media');
     expect(attach.request.body).toEqual({ source_ids: ['image-1', 'image-2'] });
     attach.flush({
       ...created, images_status: 'provided',
@@ -561,7 +561,7 @@ describe('ProjectChatComponent', () => {
     expect(component.showPropertyTypeForm).toBe(false);
     expect(component.propertyTypeDraftImageSelection.size).toBe(0);
     expect(component.propertyCatalog.items[0].media).toHaveLength(2);
-    http.expectOne('http://localhost:8000/api/v1/projects/project-1/chat/state').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/chat/state').flush({
       messages: [], profile: EMPTY_PROJECT_PROFILE, sources: [], stage: 'conversation', version: 1,
       next_question: {
         field: 'property_type_catalog', label: 'Property catalog', prompt: 'Review catalog',
@@ -598,7 +598,7 @@ describe('ProjectChatComponent', () => {
 
     component.inviteSalesUser({ id: 'team-question', sender: 'ai', content: 'Assign team', created_at: new Date(), attachments: [] });
     expect(component.teamBusy).toBe(true);
-    http.expectOne('http://localhost:8000/api/v1/projects/project-1/team/invite-sales').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/team/invite-sales').flush({
       id: 'assignment-1', project_id: 'project-1', user_id: 'user-1', responsibility: 'sales',
       is_primary: false, routing_weight: 100, accepts_new_leads: true, is_active: true,
       email: 'jorge@example.com', first_name: 'Jorge', last_name: 'Jorgei',
@@ -619,7 +619,7 @@ describe('ProjectChatComponent', () => {
     component.salesInvite = { first_name: 'Jorge', last_name: 'Jesus', email: 'jorge@example.com' };
 
     component.inviteSalesUser({ id: 'team-question', sender: 'ai', content: 'Assign team', created_at: new Date(), attachments: [] });
-    http.expectOne('http://localhost:8000/api/v1/projects/project-1/team/invite-sales').flush({
+    http.expectOne('http://127.0.0.1:8001/api/v1/projects/project-1/team/invite-sales').flush({
       detail: {
         code: 'USER_ALREADY_INVITED', message: 'This user is already pending activation.',
         user_id: 'user-1', auth_status: 'invited', next_action: 'resend_activation',
@@ -711,4 +711,16 @@ describe('ProjectChatComponent', () => {
     expect(component.metaSetupConfig.oauth_blocker_code).toBe('META_OAUTH_NOT_VERIFIED');
     expect(component.showManualMetaSetup).toBe(false);
   });
+  it('shows upload feedback only while the upload is pending', () => {
+    component.initialState = 'ready';
+    component.showWelcome = false;
+    component.isUploading = true;
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-activity="uploading"]')?.textContent).toContain('Sending files for processing');
+    component.isUploading = false;
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-activity="uploading"]')).toBeNull();
+  });
+
 });

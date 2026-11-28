@@ -1,6 +1,81 @@
+.onboarding-layout {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+main.onboarding-workspace {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+main.onboarding-workspace > router-outlet {
+  display: none;
+}
 
-.onboarding-layout { height:100dvh; max-height:100dvh; overflow:hidden; }
-main.onboarding-workspace { display:flex; flex-direction:column; min-height:0; overflow:hidden; overscroll-behavior:contain; }
-main.onboarding-workspace > router-outlet { display:none; }
+@media (max-width: 767px) {
+  .onboarding-layout > aside {
+    display: none;
+  }
+}
 
-@media (max-width:767px) { .onboarding-layout > aside { display:none; } }
+.motion-nav {
+  position: relative;
+  isolation: isolate;
+}
+
+.motion-nav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  right: 1rem;
+  height: var(--indicator-height, 0px);
+  transform: translate3d(0, var(--indicator-y, 0px), 0);
+  opacity: var(--indicator-opacity, 0);
+  pointer-events: none;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(233, 173, 0, 0.2);
+  border-left: 3px solid #e9ad00;
+  background: linear-gradient(90deg, rgba(233, 173, 0, 0.16), rgba(233, 173, 0, 0.04));
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 260ms ease,
+    opacity 160ms ease;
+}
+
+.motion-nav a {
+  position: relative;
+  z-index: 1;
+}
+
+.motion-nav a.is-active {
+  color: #e9ad00;
+  background: transparent;
+}
+
+:host ::ng-deep main > router-outlet + * {
+  display: block;
+  animation: bp-page-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes bp-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-nav::before {
+    transition: none;
+  }
+  :host ::ng-deep main > router-outlet + * {
+    animation: none;
+  }
+}

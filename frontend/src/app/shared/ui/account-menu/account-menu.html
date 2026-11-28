@@ -1,0 +1,72 @@
+<div class="account-menu" [class.is-open]="open" [class.instant]="instant">
+  <button
+    #trigger
+    type="button"
+    class="account-trigger"
+    aria-label="Open account menu"
+    [attr.aria-expanded]="open"
+    aria-controls="client-account-panel"
+    (click)="toggle($event)"
+    (keydown)="triggerKey($event)"
+  >
+    <span class="account-avatar" aria-hidden="true">{{ initials }}</span>
+  </button>
+  <section
+    *ngIf="open"
+    #content
+    class="account-panel"
+    id="client-account-panel"
+    aria-label="Your account"
+    (keydown)="panelKey($event)"
+  >
+    <header class="account-identity">
+      <div class="account-identity-top">
+        <span class="account-avatar account-avatar-large" aria-hidden="true">{{ initials }}</span
+        ><span class="account-role">{{ role }}</span>
+      </div>
+      <strong>{{ name }}</strong
+      ><span class="account-email">{{ email }}</span>
+      <span *ngIf="company" class="account-company">{{ company }}</span>
+    </header>
+    <div class="account-setting-row account-language" role="group" aria-label="Language">
+      <span>Language</span
+      ><span class="account-language-options"
+        ><button type="button" aria-pressed="true" aria-label="English">EN</button
+        ><button
+          type="button"
+          disabled
+          title="Spanish — Coming soon"
+          aria-label="Spanish — Coming soon"
+        >
+          ES
+        </button></span
+      >
+    </div>
+    <nav aria-label="Account actions">
+      <a routerLink="/app/profile" (click)="close()"
+        ><span class="material-symbols-outlined" aria-hidden="true">person</span
+        ><span>Profile</span></a
+      >
+    </nav>
+    <div class="account-signout-row">
+      <button
+        class="account-signout"
+        [class.holding]="holding"
+        type="button"
+        aria-label="Sign out — press and hold to confirm"
+        (pointerdown)="startPointerHold($event)"
+        (pointerup)="cancelHold()"
+        (pointercancel)="cancelHold()"
+        (keydown)="holdKey($event)"
+        (keyup)="releaseKey($event)"
+        (blur)="cancelHold()"
+        (click)="$event.preventDefault()"
+        (contextmenu)="$event.preventDefault()"
+      >
+        <span class="hold-progress" aria-hidden="true"></span>
+        <span class="material-symbols-outlined" aria-hidden="true">logout</span><span>Sign out</span
+        ><span class="hold-label">{{ holdHint ? 'Keep holding' : 'Hold' }}</span>
+      </button>
+    </div>
+  </section>
+</div>

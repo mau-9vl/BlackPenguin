@@ -11,7 +11,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
   templateUrl: './ai-config.html'
 })
 export class StaffAiConfigComponent implements OnInit {
-  
+
   config = {
     available_models: [] as string[],
     agent_onboarding_empresa: { model: '', system_prompt: '', protocol_prompt: '', guardrails_prompt: '' },
@@ -19,22 +19,22 @@ export class StaffAiConfigComponent implements OnInit {
     agent_ventas: { model: '', system_prompt: '', protocol_prompt: '', guardrails_prompt: '' },
     agent_reporteria: { model: '', system_prompt: '', protocol_prompt: '', guardrails_prompt: '' }
   };
-  
+
   activeTab: string = 'empresa';
   isSaving: boolean = false;
   statusMessage: string = '';
   isError: boolean = false;
 
   constructor(
-    private http: HttpClient, 
+    private http: HttpClient,
     private translate: TranslateService,
     private cdr: ChangeDetectorRef // 🚀 Inyectamos el control de renderizado
   ) {}
 
   private getUrl() {
-    return isDevMode() 
-      ? 'http://localhost:8000/api/v1/conversations/config' 
-      : 'https://blackpenguin.ai/api/v1/conversations/config'; 
+    return isDevMode()
+      ? 'http://127.0.0.1:8001/api/v1/conversations/config'
+      : 'https://blackpenguin.ai/api/v1/conversations/config';
   }
 
   private getHeaders() {
@@ -44,9 +44,9 @@ export class StaffAiConfigComponent implements OnInit {
 
   ngOnInit() {
     this.http.get<any>(this.getUrl(), { headers: this.getHeaders() }).subscribe({
-      next: (data) => { 
+      next: (data) => {
         if (data) {
-          this.config = { ...this.config, ...data }; 
+          this.config = { ...this.config, ...data };
         }
         this.cdr.detectChanges(); // 🚀 Obligamos a pintar los prompts cuando llegan del backend
       },
@@ -57,8 +57,8 @@ export class StaffAiConfigComponent implements OnInit {
     });
   }
 
-  setTab(tab: string) { 
-    this.activeTab = tab; 
+  setTab(tab: string) {
+    this.activeTab = tab;
     this.cdr.detectChanges(); // 🚀 Magia pura: La pestaña cambia instantáneamente sin doble clic
   }
 
@@ -84,7 +84,7 @@ export class StaffAiConfigComponent implements OnInit {
         this.isError = false;
         this.statusMessage = 'Configuración IA actualizada en el ecosistema.';
         this.cdr.detectChanges(); // 🚀 Mostramos el mensaje de éxito de inmediato
-        
+
         setTimeout(() => {
           this.statusMessage = '';
           this.cdr.detectChanges(); // 🚀 Ocultamos el mensaje con suavidad

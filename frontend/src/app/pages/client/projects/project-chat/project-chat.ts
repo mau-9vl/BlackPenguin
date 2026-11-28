@@ -1,3 +1,4 @@
+import { OnboardingFeedbackComponent } from '../../../../shared/ui/onboarding-feedback/onboarding-feedback';
 import { PublicResourceLinkComponent } from '../../../../shared/ui/public-resource-link/public-resource-link';
 import { MaterialCoverageEditor } from './material-coverage-editor';
 import { ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild, ViewChildren, QueryList } from '@angular/core';
@@ -53,7 +54,7 @@ import {
 
 @Component({
   selector: 'app-project-chat', standalone: true,
-  imports: [PublicResourceLinkComponent, MaterialCoverageEditor, CommonModule, FormsModule, RouterModule, OnboardingAiMessageComponent, OnboardingWelcomeComponent, ConfigureLaterComponent, OnboardingLocationComponent, ReviewCardComponent, OnboardingDetailEditor],
+  imports: [OnboardingFeedbackComponent, PublicResourceLinkComponent, MaterialCoverageEditor, CommonModule, FormsModule, RouterModule, OnboardingAiMessageComponent, OnboardingWelcomeComponent, ConfigureLaterComponent, OnboardingLocationComponent, ReviewCardComponent, OnboardingDetailEditor],
   templateUrl: './project-chat.html', styleUrls: ['./project-chat.scss'],
 })
 export class ProjectChatComponent implements OnInit, OnDestroy {

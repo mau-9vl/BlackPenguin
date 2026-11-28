@@ -1,0 +1,471 @@
+/* Visual adaptation of lovely-yak-39 by themrsami, Uiverse (MIT).
+ * Attribution and license: frontend/THIRD_PARTY_UI_NOTICES.md.
+ * Card-local tokens keep charcoal content readable in either workspace theme.
+ */
+.bp-client-app app-dashboard .dashboard-page :is(.app-panel, app-metric article),
+.bp-client-app #client-main .bp-brand-card {
+  --app-ink: #f2f2f0;
+  --app-muted: #b4b3bc;
+  --app-surface: #151517;
+  --app-surface-subtle: #222226;
+  --app-surface-hover: #2b2a2f;
+  --app-border: #343338;
+  --app-control-border: #68656b;
+  --app-accent: #f2a517;
+  --app-accent-soft: #342914;
+  --app-action: #f2a517;
+  --app-on-action: #0b0b0b;
+  --app-card-background: #151517;
+  --app-card-border: #343338;
+  --app-card-shadow: 0 8px 24px rgba(11, 11, 11, 0.1);
+  --app-card-blur: none;
+  background: #151517 !important;
+  border: 1px solid #343338 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 24px rgba(11, 11, 11, 0.1) !important;
+  color: #f2f2f0 !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition:
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 180ms ease;
+}
+.bp-client-app app-dashboard .metric-grid {
+  gap: 16px;
+}
+.bp-client-app app-dashboard app-metric article {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+.bp-client-app app-dashboard .metric-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+}
+.bp-client-app app-dashboard .metric-heading p {
+  font-size: 12px;
+  font-weight: 500;
+  color: #f2f2f0;
+}
+.bp-client-app app-dashboard .metric-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f2a517, #d68a08);
+  color: #0b0b0b;
+  font-size: 19px;
+}
+.bp-client-app app-dashboard .metric-value {
+  margin-top: 16px;
+  padding: 14px;
+  flex: 1;
+  border-radius: 10px;
+  background: #202024;
+}
+.bp-client-app app-dashboard .metric-value strong {
+  margin: 0 0 8px;
+  font-size: 30px;
+  color: #f2f2f0;
+}
+.bp-client-app app-dashboard .metric-value small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #b4b3bc;
+}
+.bp-client-app app-dashboard .metric-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 0 0;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #f2a517;
+}
+.bp-client-app app-dashboard .app-panel-heading {
+  border-bottom-color: #343338;
+  padding: 18px 20px;
+}
+.bp-client-app app-dashboard .app-panel-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f2f2f0;
+}
+.bp-client-app app-dashboard .app-panel-heading h2::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  background: #f2a517;
+  border-radius: 2px;
+}
+.bp-client-app app-dashboard .app-panel-heading a {
+  color: #f2a517;
+}
+.bp-client-app app-dashboard .app-panel .app-button {
+  background: #f2a517;
+  color: #0b0b0b;
+  border-color: #f2a517;
+  border-radius: 9px;
+  font-weight: 500;
+}
+.bp-client-app app-dashboard .workspace-actions {
+  padding: 8px;
+}
+.bp-client-app app-dashboard .workspace-actions a {
+  padding: 14px;
+  border-radius: 10px;
+}
+.bp-client-app app-dashboard .workspace-actions a > span:first-child {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #29251d;
+  color: #f2a517;
+  font-size: 19px;
+}
+.bp-client-app app-dashboard .stage-track {
+  height: 8px;
+  background: #29272c;
+}
+.bp-client-app app-dashboard .stage-track > span {
+  background: linear-gradient(90deg, #ba7407, #f2a517);
+}
+.bp-client-app app-dashboard .setup-list {
+  padding: 0 20px;
+}
+.bp-client-app app-dashboard .setup-list li {
+  border-color: #343338;
+}
+.bp-client-app app-dashboard .setup-indicator,
+.bp-client-app app-dashboard .setup-list small {
+  color: #f2a517;
+}
+.bp-client-app app-dashboard .app-panel .app-skeleton {
+  background: #343338;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bp-client-app app-dashboard .dashboard-page :is(.app-panel, app-metric article):hover {
+    transform: translateY(-2px);
+    border-color: #886022 !important;
+  }
+}
+@media (max-width: 600px) {
+  .bp-client-app app-dashboard app-metric article {
+    padding: 12px;
+  }
+  .bp-client-app app-dashboard .metric-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bp-client-app app-dashboard .metric-value {
+    padding: 12px;
+    margin-top: 12px;
+  }
+  .bp-client-app app-dashboard .metric-value strong {
+    font-size: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp-client-app app-dashboard .dashboard-page :is(.app-panel, app-metric article) {
+    transition: none;
+  }
+  .bp-client-app app-dashboard .dashboard-page :is(.app-panel, app-metric article):hover {
+    transform: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .bp-client-app app-dashboard .dashboard-page :is(.app-panel, app-metric article) {
+    border-color: #b4b3bc !important;
+  }
+}
+
+/* Shared portfolio, company and team cards use the same local palette. */
+.bp-client-app #client-main .bp-brand-card .brand-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f2f2f0;
+}
+.bp-client-app #client-main .bp-brand-card .brand-card-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  margin-right: 8px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f2a517, #d68a08);
+  color: #0b0b0b !important;
+  font-size: 19px;
+  vertical-align: middle;
+}
+.bp-client-app #client-main .bp-brand-card .brand-card-inset {
+  padding: 16px;
+  border-radius: 10px;
+  background: #222226 !important;
+}
+.bp-client-app #client-main .bp-brand-card .brand-card-action {
+  display: block;
+  border: 1px solid #f2a517 !important;
+  border-radius: 10px;
+  background: #f2a517 !important;
+  color: #0b0b0b !important;
+}
+.bp-client-app #client-main .bp-brand-card .brand-card-action:hover {
+  background: #ffb83d !important;
+}
+.bp-client-app #client-main .bp-brand-card .eyebrow {
+  color: #f2a517;
+}
+.bp-client-app #client-main app-company-overview .metric > strong {
+  margin-top: 16px;
+  padding: 16px 16px 4px;
+  border-radius: 10px 10px 0 0;
+  background: #222226;
+}
+.bp-client-app #client-main app-company-overview .metric > span {
+  margin-top: 0;
+  padding: 4px 16px 16px;
+  border-radius: 0 0 10px 10px;
+  background: #222226;
+}
+.bp-client-app #client-main app-project-list .bp-brand-card h3 {
+  flex-wrap: wrap;
+}
+.bp-client-app
+  #client-main
+  app-project-list
+  .bp-brand-card
+  .brand-card-inset
+  > div
+  > .bg-green-500 {
+  background: linear-gradient(90deg, #b87508, #f2a517) !important;
+}
+.bp-client-app #client-main app-company-users .seat-card > p:last-child {
+  margin-top: 16px;
+  padding: 14px;
+  background: #222226;
+  border-radius: 10px;
+  font-size: 24px;
+  font-weight: 600;
+}
+.bp-client-app #client-main .team-roster {
+  overflow-x: auto;
+}
+.bp-client-app #client-main .team-roster thead {
+  background: #222226 !important;
+}
+.bp-client-app #client-main .team-roster th {
+  color: #b4b3bc;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bp-client-app #client-main .bp-brand-card:hover {
+    border-color: #886022 !important;
+  }
+  .bp-client-app #client-main a.bp-brand-card:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp-client-app #client-main .bp-brand-card {
+    transition: none;
+  }
+  .bp-client-app #client-main a.bp-brand-card:hover {
+    transform: none;
+  }
+}
+/* Operational cards: table, inbox, forms and calendar share the same palette. */
+.bp-client-app #client-main .operational-metric {
+  padding: 16px;
+}
+.bp-client-app #client-main .operational-metric small {
+  color: #b4b3bc !important;
+}
+.bp-client-app #client-main .operational-metric strong {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 10px;
+  color: #f2f2f0 !important;
+  background: #222226;
+}
+.bp-client-app
+  #client-main
+  .bp-brand-card
+  :is(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+  background-color: #222226 !important;
+  color: #f2f2f0 !important;
+  border-color: #68656b !important;
+  color-scheme: dark;
+}
+.bp-client-app #client-main .bp-brand-card :is(input, textarea)::placeholder {
+  color: #b4b3bc !important;
+}
+.bp-client-app #client-main .bp-brand-card app-timezone-select .ng-select-container {
+  background: #222226 !important;
+  color: #f2f2f0 !important;
+  border-color: #68656b !important;
+}
+.bp-client-app #client-main .bp-brand-card app-timezone-select .ng-input > input {
+  background: transparent !important;
+  border: 0 !important;
+}
+.bp-client-app #client-main app-marketing .meta-grid > article {
+  background: #222226 !important;
+  border-color: #343338 !important;
+}
+.bp-client-app #client-main app-marketing .board > :is(.campaigns, .journey) {
+  background: #151517 !important;
+}
+.bp-client-app #client-main app-marketing .bp-brand-card .tabs {
+  flex-wrap: wrap;
+}
+.bp-client-app #client-main app-marketing .bp-brand-card .tabs input {
+  min-width: 0;
+}
+.bp-client-app #client-main .lead-records-card {
+  overflow: hidden;
+}
+.bp-client-app #client-main .lead-records-card :is(.app-table-wrap, .lead-empty) {
+  background: transparent !important;
+}
+.bp-client-app #client-main .lead-records-card thead {
+  background: #222226;
+}
+.bp-client-app #client-main .lead-records-card .app-button {
+  background: #f2a517;
+  color: #0b0b0b;
+  border-color: #f2a517;
+}
+.bp-client-app #client-main app-agent .bp-brand-card .consent {
+  background: #222226 !important;
+  border-color: #68656b !important;
+}
+.bp-client-app
+  #client-main
+  app-agent
+  .bp-brand-card
+  :is(.setup-head, .setup-footer, .inbox-top, .chat-head) {
+  border-color: #343338 !important;
+}
+.bp-client-app #client-main app-agent .bp-brand-card .filters button.active {
+  background: #342914 !important;
+  color: #f2a517 !important;
+}
+.bp-client-app #client-main app-agent .bp-brand-card .thread article {
+  background: #222226 !important;
+  border-color: #343338 !important;
+}
+.bp-client-app #client-main app-sales .bp-brand-card .week b {
+  color: #b4b3bc !important;
+  background: #222226;
+  border-color: #343338 !important;
+}
+.bp-client-app #client-main app-sales .bp-brand-card .calendar-days > button {
+  background: #151517 !important;
+  color: #f2f2f0 !important;
+  border-color: #343338 !important;
+}
+.bp-client-app #client-main app-sales .bp-brand-card .calendar-days > button.outside {
+  color: #8e8b94 !important;
+}
+.bp-client-app #client-main app-sales .bp-brand-card .calendar-days > button.chosen {
+  box-shadow: inset 0 0 0 2px #f2a517 !important;
+}
+.bp-client-app #client-main app-sales .bp-brand-card .view-switch button.active {
+  background: #f2a517 !important;
+  color: #0b0b0b !important;
+}
+.bp-client-app #client-main app-sales .bp-brand-card .view-switch button,
+.bp-client-app #client-main app-sales .bp-brand-card .today {
+  background: #222226 !important;
+  color: #f2f2f0 !important;
+  border-color: #68656b !important;
+}
+.bp-client-app #client-main app-sales .schedule-tabs button.active {
+  border-color: #f2a517 !important;
+}
+.bp-client-app #client-main app-sales .schedule-tabs .bp-brand-card > .material-symbols-outlined {
+  color: #f2a517 !important;
+}
+.bp-client-app #client-main .operational-metric .brand-card-heading {
+  font-size: 12px;
+  line-height: 1.4;
+}
+@media (max-width: 600px) {
+  .bp-client-app #client-main .operational-metric .brand-card-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+.bp-client-app #client-main app-project-overview .overview-shell {
+  background: transparent !important;
+  background-image: none !important;
+}
+.bp-client-app #client-main app-project-overview .project-detail-page {
+  max-width: 1500px;
+}
+.bp-client-app #client-main app-project-overview .hero {
+  position: relative;
+  animation: none;
+}
+.bp-client-app #client-main app-project-overview .hero.has-cover .project-hero-content {
+  min-height: 280px;
+  justify-content: flex-end;
+}
+.bp-client-app #client-main app-project-overview .hero .project-name {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.bp-client-app #client-main app-project-overview .hero.has-cover .hero-overlay {
+  background: linear-gradient(90deg, rgba(11, 11, 11, 0.96), rgba(11, 11, 11, 0.72));
+}
+.bp-client-app #client-main app-project-overview .hero .hero-overlay + div {
+  color: #f2f2f0;
+}
+.bp-client-app #client-main app-project-overview .metric-card > div {
+  gap: 12px;
+}
+.bp-client-app #client-main app-project-overview .metric-card > div > p {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.bp-client-app #client-main app-project-overview .metric-card > div > .material-symbols-outlined {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f2a517, #d68a08);
+  color: #0b0b0b !important;
+}
+.bp-client-app #client-main app-project-overview .integration-card {
+  background: #222226 !important;
+  border-color: #343338 !important;
+}
+.bp-client-app #client-main app-project-overview .eyebrow {
+  color: #f2a517;
+}
+.bp-client-app #client-main app-project-overview .project-detail-page > div:first-child a {
+  display: inline-flex;
+  margin-top: 8px;
+}

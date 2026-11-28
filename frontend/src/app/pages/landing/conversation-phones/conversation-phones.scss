@@ -1,0 +1,586 @@
+:host { display: block; }
+.message-slot {
+  position: relative;
+  align-self: flex-start;
+  max-width: 90%;
+}
+.message-slot.buyer-slot {
+  align-self: flex-end;
+}
+.message-slot .message {
+  max-width: 100%;
+  animation: message-cycle-0 var(--conversation-duration, 28s) cubic-bezier(0.25, 0.8, 0.25, 1)
+    infinite both;
+}
+.typing-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 11px 10px;
+  border-radius: 14px 14px 14px 4px;
+  background: #ededf0;
+  white-space: nowrap;
+  animation: typing-cycle-1 var(--conversation-duration, 28s) linear infinite both;
+}
+.whatsapp .typing-indicator {
+  background: #fff;
+}
+.typing-indicator > span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #77777c;
+  animation: typing-dot 650ms ease-in-out infinite both;
+}
+.typing-indicator > span:nth-child(2) {
+  animation-delay: 100ms;
+}
+.typing-indicator > span:nth-child(3) {
+  animation-delay: 200ms;
+}
+.typing-indicator small {
+  font-size: 9px;
+  color: #77777c;
+  margin-left: 4px;
+}
+.meeting-card {
+  animation: booking-cycle var(--conversation-duration, 28s) cubic-bezier(0.25, 0.8, 0.25, 1)
+    infinite both;
+}
+.phone-example:not(.is-playing)
+  :is(.message, .typing-indicator, .typing-indicator > span, .meeting-card) {
+  animation-play-state: paused;
+}
+@keyframes typing-dot {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+// Longer reading intervals, gentle reveals and a brief hold after booking.
+@keyframes message-cycle-0 {
+  0%,
+  1.5% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.995);
+  }
+  4.5%,
+  98% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes message-cycle-1 {
+  0%,
+  16% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.995);
+  }
+  19%,
+  98% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes message-cycle-2 {
+  0%,
+  27% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.995);
+  }
+  30%,
+  98% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes message-cycle-3 {
+  0%,
+  41.5% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.995);
+  }
+  44.5%,
+  98% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes message-cycle-4 {
+  0%,
+  52.5% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.995);
+  }
+  55.5%,
+  98% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes message-cycle-5 {
+  0%,
+  67.5% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.995);
+  }
+  70.5%,
+  98% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes typing-cycle-1 {
+  0%,
+  5.5%,
+  16%,
+  100% {
+    opacity: 0;
+  }
+  6.25%,
+  15.25% {
+    opacity: 1;
+  }
+}
+@keyframes typing-cycle-3 {
+  0%,
+  31%,
+  41.5%,
+  100% {
+    opacity: 0;
+  }
+  31.75%,
+  40.75% {
+    opacity: 1;
+  }
+}
+@keyframes typing-cycle-5 {
+  0%,
+  57%,
+  67.5%,
+  100% {
+    opacity: 0;
+  }
+  57.75%,
+  66.75% {
+    opacity: 1;
+  }
+}
+@keyframes booking-cycle {
+  0%,
+  80% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.995);
+  }
+  83%,
+  98% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+}
+.message-slot .message-0 {
+  animation-name: message-cycle-0;
+}
+.message-slot .message-1 {
+  animation-name: message-cycle-1;
+}
+.message-slot .message-2 {
+  animation-name: message-cycle-2;
+}
+.message-slot .message-3 {
+  animation-name: message-cycle-3;
+}
+.message-slot .message-4 {
+  animation-name: message-cycle-4;
+}
+.message-slot .message-5 {
+  animation-name: message-cycle-5;
+}
+.typing-indicator.typing-1 {
+  animation-name: typing-cycle-1;
+}
+.typing-indicator.typing-3 {
+  animation-name: typing-cycle-3;
+}
+.typing-indicator.typing-5 {
+  animation-name: typing-cycle-5;
+}
+// Different start times and reading speeds keep successive loops out of sync.
+.phone-example {
+  --conversation-delay: 0s;
+  --conversation-duration: 28s;
+}
+.phone-example:nth-child(2) {
+  --conversation-delay: 2.4s;
+  --conversation-duration: 30s;
+}
+.phone-example:nth-child(3) {
+  --conversation-delay: 5.1s;
+  --conversation-duration: 32s;
+}
+.phone-example:nth-child(4) {
+  --conversation-delay: 1.2s;
+  --conversation-duration: 29.5s;
+}
+.phone-example :is(.message, .typing-indicator, .meeting-card) {
+  animation-delay: var(--conversation-delay);
+}
+@media (prefers-reduced-motion: reduce) {
+  .message-slot .message,
+  .meeting-card {
+    animation: none !important;
+  }
+  .typing-indicator {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .phone-grid {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0;
+    padding-block: 12px 88px;
+    isolation: isolate;
+  }
+  .phone-example {
+    position: relative;
+    flex: 0 0 282px;
+    margin-inline: -38px;
+    transform-origin: top center;
+  }
+  .phone-example > figcaption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .phone-example:nth-child(1),
+  .phone-example:nth-child(4) {
+    z-index: 1;
+    transform: scale(0.88);
+  }
+  .phone-example:nth-child(2) {
+    z-index: 4;
+    transform: translateY(72px);
+  }
+  .phone-example:nth-child(3) {
+    z-index: 3;
+    transform: translateY(36px) scale(0.96);
+  }
+  .sample-note {
+    margin-top: 16px;
+  }
+}
+
+// The supplied photo has a baked-in checkerboard; an SVG mask exposes only its frame and camera.
+.phone:not(.android) {
+  position: relative;
+  border-color: transparent;
+}
+.phone:not(.android)::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  z-index: 2;
+  border-radius: 38px;
+  background: url('/marketing/iphone-natural-titanium-frame.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.phone:not(.android) .camera {
+  visibility: hidden;
+}
+
+.phone.android {
+  position: relative;
+  border-color: transparent;
+  border-radius: 14px;
+  padding-top: 16px;
+  padding-bottom: 56px;
+}
+.phone.android::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  z-index: 2;
+  border-radius: 14px;
+  background: url('/marketing/android-supplied-frame.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.phone.android .camera,
+.phone.android .home-indicator {
+  visibility: hidden;
+}
+.phone.android .chat-thread {
+  min-height: 433px;
+}
+
+@media (min-width: 900px) and (max-width: 1050px) {
+  .phone-example {
+    margin-inline: -40px;
+  }
+}
+
+@media (min-width: 900px) {
+  .phone-example {
+    --phone-rest-y: 0px;
+    --phone-layer: 1;
+  }
+  .phone-example:nth-child(2) {
+    --phone-rest-y: 72px;
+    --phone-layer: 4;
+  }
+  .phone-example:nth-child(3) {
+    --phone-rest-y: 36px;
+    --phone-layer: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-example {
+    transition: none;
+    animation: none !important;
+  }
+}
+
+// Keep the supplied device artwork at its native proportions; fit the chat inside its screen.
+.phone,
+.phone:not(.android),
+.phone.android {
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: 0 18px 28px -18px #0005;
+  overflow: visible;
+}
+.phone:not(.android) {
+  aspect-ratio: 344 / 713;
+  border-radius: 48px;
+}
+.phone.android {
+  aspect-ratio: 334 / 718;
+  border-radius: 14px;
+}
+.phone:not(.android)::after,
+.phone.android::after {
+  inset: 0;
+  border-radius: 0;
+}
+.phone-screen {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+}
+.phone:not(.android) .phone-screen {
+  inset: 1.82% 3.49% 1.68%;
+  border-radius: 39px;
+}
+.phone.android .phone-screen {
+  inset: 3.34% 2.99% 9.89% 2.69%;
+  border-radius: 0;
+}
+.phone-status {
+  height: 30px;
+  flex-shrink: 0;
+  padding-inline: 13px;
+}
+.chat-header {
+  min-height: 52px;
+  flex-shrink: 0;
+  padding: 6px 8px;
+}
+.phone .chat-thread,
+.phone.android .chat-thread {
+  flex: 1;
+  min-height: 0;
+  gap: 5px;
+  padding: 9px 8px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.chat-thread::-webkit-scrollbar {
+  display: none;
+}
+.message-slot .message {
+  font-size: 11.5px;
+  line-height: 1.4;
+  padding: 6px 8px;
+}
+.meeting-card {
+  padding: 8px 7px;
+}
+.meeting-card strong,
+.meeting-card div > span {
+  font-size: 10px;
+}
+.meeting-card small {
+  font-size: 8px;
+}
+.chat-composer {
+  flex-shrink: 0;
+  padding: 6px 8px;
+}
+.home-indicator {
+  flex-shrink: 0;
+}
+.phone.android .home-indicator {
+  display: none;
+}
+
+// Two-device composition, with opposing angles and a modest overlap.
+@media (min-width: 900px) {
+  .phone-grid {
+    perspective: 1000px;
+    padding-block: 32px 88px;
+    background: radial-gradient(ellipse 240px 24px at 50% 89%, #00000018, transparent 75%);
+  }
+  .phone {
+    zoom: 0.88;
+  }
+  .phone-example {
+    flex-basis: 308px;
+    margin-inline: 0;
+  }
+  .phone-example:nth-child(1) {
+    --phone-layer: 1;
+    --phone-rest-y: 0px;
+    z-index: 1;
+    transform: translate(-70px, 0) rotate(-14deg) rotateY(18deg) rotateX(6deg) scale(0.94);
+  }
+  .phone-example:nth-child(2) {
+    --phone-layer: 4;
+    --phone-rest-y: 48px;
+    z-index: 4;
+    transform: translate(70px, 48px) rotate(14deg) rotateY(-16deg) rotateX(6deg);
+  }
+}
+
+// Physical chassis depth sits behind the screen and the supplied front frame.
+.phone:not(.android),
+.phone.android {
+  isolation: isolate;
+  box-shadow:
+    10px 18px 26px -12px #0005,
+    0 3px 5px #0002;
+}
+.phone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #46464a, #a7a49c 22%, #d0cdc4 48%, #77766f 75%, #39393b);
+  box-shadow:
+    inset 1px 0 1px #eee8,
+    inset -2px 0 2px #2229;
+  transform: translate(-8px, 2px);
+  pointer-events: none;
+}
+.phone.android::before {
+  background: linear-gradient(90deg, #292a2c, #76797b 35%, #aaaeb0 64%, #414345);
+  transform: translate(8px, 2px);
+}
+.phone-screen {
+  z-index: 1;
+}
+.device-buttons {
+  position: absolute;
+  z-index: 0;
+  left: -9px;
+  top: 20%;
+  width: 3px;
+  height: 9%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #555550, #b5b1a7, #56554e);
+  box-shadow: 0 46px 0 #89867e;
+  pointer-events: none;
+}
+.android .device-buttons {
+  left: auto;
+  right: -9px;
+  top: 25%;
+  height: 12%;
+  background: linear-gradient(90deg, #444, #9c9fa1, #555);
+  box-shadow: none;
+}
+@media (min-width: 900px) {
+  .phone-grid {
+    position: relative;
+    background: none;
+  }
+  .phone-grid::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    bottom: 34px;
+    width: 760px;
+    max-width: 100%;
+    height: 126px;
+    background:
+      radial-gradient(ellipse 135px 23px at 29% 30%, #0000002b, #0000000d 58%, transparent 78%),
+      radial-gradient(ellipse 145px 25px at 71% 67%, #00000030, #0000000e 58%, transparent 78%);
+    filter: blur(9px);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+}
+
+.phone-example {
+  cursor: default;
+}
+
+// More readable chat text without changing the device geometry.
+.message-slot .message {
+  line-height: 1.4;
+  padding: 5px 7px;
+}
+.meeting-card strong,
+.meeting-card div > span {
+  font-size: 11px;
+}
+.meeting-card small {
+  font-size: 9px;
+}

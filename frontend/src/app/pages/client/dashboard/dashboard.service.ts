@@ -12,6 +12,12 @@ export interface DashboardStats {
   sales?: { assigned_leads: number; appointments_today: number; upcoming_appointments: number };
 }
 
+export interface DashboardLead {
+  id: string;
+  funnel_stage?: string;
+  platform?: string;
+}
+
 export type SetupStepId = 'company' | 'project' | 'availability' | 'lead';
 export type SetupStepStatus = 'complete' | 'current' | 'locked';
 
@@ -34,7 +40,12 @@ export interface SetupProgress {
 @Injectable({ providedIn: 'root' })
 export class DashboardService {
   constructor(private readonly http: HttpClient) {}
-  getStats(): Observable<DashboardStats> { return this.http.get<DashboardStats>(`${API_V1_URL}/dashboard/stats`); }
+  getStats(): Observable<DashboardStats> {
+    return this.http.get<DashboardStats>(`${API_V1_URL}/dashboard/stats`);
+  }
+  getLeads(): Observable<DashboardLead[]> {
+    return this.http.get<DashboardLead[]>(`${API_V1_URL}/sales/leads`);
+  }
   getSetupProgress(): Observable<SetupProgress> {
     return this.http.get<SetupProgress>(`${API_V1_URL}/dashboard/setup-progress`);
   }

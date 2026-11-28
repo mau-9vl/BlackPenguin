@@ -20,7 +20,7 @@ export class StaffMonitorComponent implements OnDestroy {
   error = ''; busy = false; exporting = false; companiesMore = false; leadsMore = false;
   lastRefresh = ''; private generation = 0; private timer?: ReturnType<typeof setInterval>;
   private requests = new Subscription();
-  private base = (isDevMode() ? 'http://localhost:8000' : '') + '/api/v1/monitor';
+  private base = (isDevMode() ? 'http://127.0.0.1:8001' : '') + '/api/v1/monitor';
   constructor(private http: HttpClient, @Inject(PLATFORM_ID) platform: object) {
     if (isPlatformBrowser(platform)) {
       this.loadCompanies(); this.timer = setInterval(() => this.refresh(), 5000);

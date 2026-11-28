@@ -1,3 +1,4 @@
+import { OnboardingFeedbackComponent } from '../../shared/ui/onboarding-feedback/onboarding-feedback';
 import {
   ChangeDetectorRef,
   Component,
@@ -61,7 +62,7 @@ import { ReviewCardComponent } from '../../shared/ui/review-card';
 @Component({
   selector: 'app-chat',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, OnboardingAiMessageComponent, OnboardingWelcomeComponent, TimezoneSelectComponent, ConfigureLaterComponent, OnboardingLocationComponent, ReviewCardComponent],
+  imports: [OnboardingFeedbackComponent, CommonModule, FormsModule, RouterModule, TranslateModule, OnboardingAiMessageComponent, OnboardingWelcomeComponent, TimezoneSelectComponent, ConfigureLaterComponent, OnboardingLocationComponent, ReviewCardComponent],
   templateUrl: './chat.html',
   styleUrl: './chat.scss',
 })

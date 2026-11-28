@@ -1,3 +1,4 @@
+import { ClientPageActionsDirective } from '../../../../shared/ui/client-page-actions';
 import { PublicResourceLinkComponent } from '../../../../shared/ui/public-resource-link/public-resource-link';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
@@ -10,13 +11,15 @@ import { ProjectOverviewService } from './project-overview.service';
 @Component({
   selector: 'app-project-overview',
   standalone: true,
-  imports: [CommonModule, RouterModule, PublicResourceLinkComponent],
+  imports: [ClientPageActionsDirective, CommonModule, RouterModule, PublicResourceLinkComponent],
   templateUrl: './project-overview.html',
   styleUrls: ['./project-overview.scss'],
 })
 export class ProjectOverviewComponent implements OnInit, OnDestroy {
   readonly canEditProject = ['admin', 'assistant'].includes(localStorage.getItem('bp_role') || '');
-  readonly canViewMarketing = ['admin', 'assistant', 'mkt'].includes(localStorage.getItem('bp_role') || '');
+  readonly canViewMarketing = ['admin', 'assistant', 'mkt'].includes(
+    localStorage.getItem('bp_role') || '',
+  );
   projectId = '';
   overview: ProjectOverview | null = null;
   coverObjectUrl: string | null = null;
@@ -39,13 +42,19 @@ export class ProjectOverviewComponent implements OnInit, OnDestroy {
     this.projectId = this.route.snapshot.paramMap.get('id') || '';
     this.overviewService.getOverview(this.projectId).subscribe({
       next: (overview) => {
-        this.overview = overview; this.isLoading = false;
+        this.overview = overview;
+        this.isLoading = false;
         this.mapSafeUrl = this.buildMapUrl(overview);
         if (overview.cover_image_url) this.loadCover(overview.cover_image_url);
-        for (const item of overview.inventory) for (const url of item.images) this.loadInventoryImage(url);
+        for (const item of overview.inventory)
+          for (const url of item.images) this.loadInventoryImage(url);
         this.cdr.detectChanges();
       },
-      error: () => { this.isLoading = false; this.errorMessage = 'The Project Overview could not be loaded.'; this.cdr.detectChanges(); },
+      error: () => {
+        this.isLoading = false;
+        this.errorMessage = 'The Project Overview could not be loaded.';
+        this.cdr.detectChanges();
+      },
     });
   }
 
@@ -57,47 +66,77 @@ export class ProjectOverviewComponent implements OnInit, OnDestroy {
 
   get locationLabel(): string {
     if (!this.overview) return 'Pending';
-    return this.overview.location?.address
-      || [this.overview.address, this.overview.city, this.overview.country].filter(Boolean).join(', ')
-      || 'Pending';
+    return (
+      this.overview.location?.address ||
+      [this.overview.address, this.overview.city, this.overview.country]
+        .filter(Boolean)
+        .join(', ') ||
+      'Pending'
+    );
   }
 
   private buildMapUrl(overview: ProjectOverview): SafeResourceUrl | null {
     const location = overview.location;
     if (!location) return null;
-    const query = location.latitude != null && location.longitude != null
-      ? `${location.latitude},${location.longitude}` : location.address;
-    return query ? this.sanitizer.bypassSecurityTrustResourceUrl(`https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed&hl=en`) : null;
+    const query =
+      location.latitude != null && location.longitude != null
+        ? `${location.latitude},${location.longitude}`
+        : location.address;
+    return query
+      ? this.sanitizer.bypassSecurityTrustResourceUrl(
+          `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed&hl=en`,
+        )
+      : null;
   }
 
   formatMoney(value: number | null, currency?: string | null): string {
     if (value == null) return 'Pending';
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency: currency || 'USD', maximumFractionDigits: 0 }).format(value);
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: currency || 'USD',
+      maximumFractionDigits: 0,
+    }).format(value);
+  }
+
+  clearCover(): void {
+    if (this.coverObjectUrl) URL.revokeObjectURL(this.coverObjectUrl);
+    this.coverObjectUrl = null;
   }
 
   private loadCover(url: string): void {
     this.overviewService.getCover(url).subscribe({
-      next: (blob) => { this.coverObjectUrl = URL.createObjectURL(blob); this.cdr.detectChanges(); },
+      next: (blob) => {
+        this.coverObjectUrl = URL.createObjectURL(blob);
+        this.cdr.detectChanges();
+      },
     });
   }
   private loadInventoryImage(url: string): void {
     if (this.inventoryImageUrls.has(url)) return;
-    this.overviewService.getCover(url).subscribe({ next: blob => {
-      this.inventoryImageUrls.set(url, URL.createObjectURL(blob)); this.cdr.detectChanges();
-    }});
+    this.overviewService.getCover(url).subscribe({
+      next: (blob) => {
+        this.inventoryImageUrls.set(url, URL.createObjectURL(blob));
+        this.cdr.detectChanges();
+      },
+    });
   }
 
   previewMaterial(url: string | null): void {
     if (!url) return;
     this.overviewService.getCover(url).subscribe({
-      next: blob => {
+      next: (blob) => {
         this.closeMaterialPreview();
         this.materialPreviewObjectUrl = URL.createObjectURL(blob);
         this.materialPreviewMimeType = blob.type;
-        this.materialPreviewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.materialPreviewObjectUrl);
+        this.materialPreviewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+          this.materialPreviewObjectUrl,
+        );
         this.cdr.detectChanges();
       },
-      error: () => { this.errorMessage = 'The Project material could not be previewed.'; this.cdr.detectChanges(); },
+      error: () => {
+        this.errorMessage = 'The Project material could not be previewed.';
+        this.cdr.detectChanges();
+      },
     });
   }
 

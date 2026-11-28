@@ -38,7 +38,7 @@ export class ConfigureLaterComponent {
   save() {
     if (this.busy || this.blocked || !this.entityId) return;
     this.busy=true;this.error='';
-    const base=(isDevMode() ? 'http://localhost:8000' : '')+'/api/v1/onboarding-deferrals';
+    const base=(isDevMode() ? 'http://127.0.0.1:8001' : '')+'/api/v1/onboarding-deferrals';
     this.http.post<{deferrals:DeferredCards}>(`${base}/${this.scope}/${encodeURIComponent(this.entityId)}`,{card:this.card,resume:!!this.records[this.card]?.deferred,draft:this.draft}).subscribe({next:r=>{this.records=r.deferrals;this.busy=false;this.saved.emit(r.deferrals);},error:e=>{this.busy=false;this.error=typeof e.error?.detail==='string' ? e.error.detail : 'Your configuration could not be saved. Nothing was approved. Please retry.';}});
   }
 }

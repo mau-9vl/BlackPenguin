@@ -1,3 +1,16 @@
+@use './app/shared/theme/client-foundation';
+@use './app/shared/theme/client-skins';
+@use './app/shared/theme/client-shell';
+@use './app/shared/theme/client-workflows';
+@use './app/shared/theme/client-polish';
+@use './app/shared/theme/dashboard-cards';
+@use './app/shared/theme/client-starfield';
+@use './app/shared/theme/client-section-titles';
+@use './app/shared/theme/client-input-effects';
+@use './app/shared/theme/landing-header';
+@use './app/shared/theme/landing-showcase-layout';
+@use './app/shared/theme/landing-phone-layout';
+@use './app/shared/theme/client-compact-header';
 @use './app/shared/ui/timezone-select/timezone-panel';
 
 @tailwind base;
@@ -7,14 +20,17 @@
 // ==========================================
 // CONFIGURACIÓN BASE BLACK PENGUIN
 // ==========================================
-body { position: relative; }
+body {
+  position: relative;
+}
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   width: 100%;
   min-h: 100vh;
-  background-color: #0A0A0A;
+  background-color: #0a0a0a;
   color: #e4e2e1;
   font-family: 'Space Grotesk', sans-serif;
   overflow-x: hidden;
@@ -31,15 +47,56 @@ html, body {
   padding: clamp(1rem, 3vw, 3rem);
 }
 
-.bp-page__container { width: 100%; margin-inline: auto; position: relative; z-index: 1; }
-.bp-page__container--form { max-width: 70rem; }
-.bp-page__container--data { max-width: 94rem; }
-.bp-page-header { display: flex; align-items: end; justify-content: space-between; gap: 1.25rem; padding-bottom: 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,.1); }
-.bp-page-header > div > p:first-child { margin: 0; color: #e9ad00; font-size: .625rem; font-weight: 800; letter-spacing: .18em; }
-.bp-page-header > div > h1 { margin: .3rem 0; color: white; font-size: clamp(1.8rem, 3vw, 2.2rem); font-weight: 400; letter-spacing: -.025em; }
-.bp-page-header > div > span { color: #7f8491; font-size: .82rem; }
-.bp-loading { padding: 5rem 1rem; text-align: center; color: #777; }
-@media (max-width: 720px) { .bp-page-header { align-items: stretch; flex-direction: column; } }
+.bp-page__container {
+  width: 100%;
+  margin-inline: auto;
+  position: relative;
+  z-index: 1;
+}
+.bp-page__container--form {
+  max-width: 70rem;
+}
+.bp-page__container--data {
+  max-width: 94rem;
+}
+.bp-page-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.bp-page-header > div > p:first-child {
+  margin: 0;
+  color: #e9ad00;
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+.bp-page-header > div > h1 {
+  margin: 0.3rem 0;
+  color: white;
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+.bp-page-header > div > span {
+  color: #7f8491;
+  font-size: 0.82rem;
+}
+.bp-loading {
+  padding: 5rem 1rem;
+  text-align: center;
+  color: #777;
+}
+@media (max-width: 720px) {
+  .bp-page-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
 
 // Clases utilitarias personalizadas exigidas por la UI
 .px-margin-mobile {
@@ -68,25 +125,31 @@ html, body {
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-radius: 1rem; // 🌟 CORRECCIÓN: De 9999px a 1rem para evitar deformidades en móvil
   overflow: hidden;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 
   // 🚀 Restauración del borde de gradiente iluminado original del equipo de diseño
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     padding: 1px;
     border-radius: inherit;
     background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.2) 0%,
-        rgba(255, 255, 255, 0.05) 40%,
-        rgba(255, 255, 255, 0) 50%,
-        rgba(255, 255, 255, 0.05) 60%,
-        rgba(255, 255, 255, 0.2) 100%
+      135deg,
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0.05) 40%,
+      rgba(255, 255, 255, 0) 50%,
+      rgba(255, 255, 255, 0.05) 60%,
+      rgba(255, 255, 255, 0.2) 100%
     );
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
@@ -113,8 +176,10 @@ html, body {
 .fade-in {
   opacity: 0;
   transform: translateY(16px);
-  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-  
+  transition:
+    opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+
   &.visible {
     opacity: 1;
     transform: translateY(0);
@@ -126,8 +191,10 @@ html, body {
   opacity: 0;
   display: inline-block;
   transform: translateY(12px);
-  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  
+  transition:
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+
   &.visible {
     opacity: 1;
     transform: translateY(0);
@@ -138,12 +205,16 @@ html, body {
    attributes. Keep public legal typography global and shared by all policies. */
 .legal-markdown {
   color: #d1d5db;
-  font-size: .95rem;
+  font-size: 0.95rem;
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
-.legal-markdown > :first-child { margin-top: 0; }
-.legal-markdown > :last-child { margin-bottom: 0; }
+.legal-markdown > :first-child {
+  margin-top: 0;
+}
+.legal-markdown > :last-child {
+  margin-bottom: 0;
+}
 .legal-markdown h1,
 .legal-markdown h2,
 .legal-markdown h3,
@@ -151,32 +222,123 @@ html, body {
   color: #fff;
   font-weight: 500;
   line-height: 1.25;
-  letter-spacing: -.02em;
-  margin: 2.25rem 0 .8rem;
+  letter-spacing: -0.02em;
+  margin: 2.25rem 0 0.8rem;
 }
-.legal-markdown h1 { font-size: 1.9rem; }
-.legal-markdown h2 { font-size: 1.45rem; padding-bottom: .55rem; border-bottom: 1px solid rgba(255,255,255,.1); }
-.legal-markdown h3 { font-size: 1.15rem; }
-.legal-markdown h4 { font-size: 1rem; }
-.legal-markdown p { margin: .8rem 0; }
-.legal-markdown strong { color: #f9fafb; font-weight: 600; }
-.legal-markdown a { color: #f2bd16; text-decoration: underline; text-underline-offset: 3px; }
+.legal-markdown h1 {
+  font-size: 1.9rem;
+}
+.legal-markdown h2 {
+  font-size: 1.45rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.legal-markdown h3 {
+  font-size: 1.15rem;
+}
+.legal-markdown h4 {
+  font-size: 1rem;
+}
+.legal-markdown p {
+  margin: 0.8rem 0;
+}
+.legal-markdown strong {
+  color: #f9fafb;
+  font-weight: 600;
+}
+.legal-markdown a {
+  color: #f2bd16;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .legal-markdown ul,
-.legal-markdown ol { margin: .85rem 0 1.15rem; padding-left: 1.5rem; }
-.legal-markdown ul { list-style: disc; }
-.legal-markdown ol { list-style: decimal; }
-.legal-markdown li { margin: .4rem 0; padding-left: .25rem; }
-.legal-markdown li::marker { color: #f2bd16; font-weight: 600; }
-.legal-markdown blockquote { margin: 1.25rem 0; border-left: 3px solid #f2bd16; background: rgba(242,189,22,.06); padding: .8rem 1rem; color: #e5e7eb; }
-.legal-markdown hr { margin: 2rem 0; border-color: rgba(255,255,255,.12); }
-.legal-markdown table { display: block; width: 100%; overflow-x: auto; margin: 1.25rem 0; border-collapse: collapse; }
+.legal-markdown ol {
+  margin: 0.85rem 0 1.15rem;
+  padding-left: 1.5rem;
+}
+.legal-markdown ul {
+  list-style: disc;
+}
+.legal-markdown ol {
+  list-style: decimal;
+}
+.legal-markdown li {
+  margin: 0.4rem 0;
+  padding-left: 0.25rem;
+}
+.legal-markdown li::marker {
+  color: #f2bd16;
+  font-weight: 600;
+}
+.legal-markdown blockquote {
+  margin: 1.25rem 0;
+  border-left: 3px solid #f2bd16;
+  background: rgba(242, 189, 22, 0.06);
+  padding: 0.8rem 1rem;
+  color: #e5e7eb;
+}
+.legal-markdown hr {
+  margin: 2rem 0;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.legal-markdown table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+}
 .legal-markdown th,
-.legal-markdown td { border: 1px solid rgba(255,255,255,.12); padding: .65rem .8rem; text-align: left; }
-.legal-markdown th { background: rgba(255,255,255,.05); color: #fff; font-weight: 600; }
-.legal-markdown code { border-radius: .3rem; background: rgba(255,255,255,.08); padding: .12rem .32rem; color: #fde68a; }
+.legal-markdown td {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+}
+.legal-markdown th {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-weight: 600;
+}
+.legal-markdown code {
+  border-radius: 0.3rem;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.12rem 0.32rem;
+  color: #fde68a;
+}
 
 @media (max-width: 640px) {
-  .legal-markdown { font-size: .9rem; line-height: 1.7; }
-  .legal-markdown h1 { font-size: 1.55rem; }
-  .legal-markdown h2 { font-size: 1.25rem; }
+  .legal-markdown {
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .legal-markdown h1 {
+    font-size: 1.55rem;
+  }
+  .legal-markdown h2 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Dashboard cards retain their normal layout when motion is disabled. */
+.bp-motion-card {
+  display: block;
+  animation: bp-card-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(60ms + var(--card-order, 0) * 75ms);
+}
+
+@keyframes bp-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-motion-card {
+    animation: none;
+  }
 }

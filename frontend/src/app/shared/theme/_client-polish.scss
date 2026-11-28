@@ -1,0 +1,322 @@
+/* One client material and control system, including Safari's native form controls. */
+.bp-client-app {
+  --app-radius: 16px;
+  --app-card-background: var(--app-glass);
+  --app-card-border: var(--app-border);
+  --app-card-shadow: inset 0 1px rgba(255, 255, 255, 0.35), 0 5px 18px rgba(20, 18, 12, 0.035);
+  --app-card-blur: blur(14px);
+  background: var(--app-canvas) !important;
+
+  .bp-page-header > div:first-child {
+    min-width: 0;
+    flex: 1;
+  }
+  .bp-page-header > :is(button, a, app-button) {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .bp-page-header > div > p {
+    max-width: 72ch;
+    line-height: 1.6;
+  }
+  :is(button, a).bg-secondary {
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  app-button {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  /* Native select chrome ignores min-height in Safari unless appearance is removed. */
+  #client-main select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: block;
+    box-sizing: border-box;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 9px 36px 9px 12px !important;
+    border: 1px solid var(--app-border) !important;
+    border-radius: 10px !important;
+    background-color: var(--app-surface) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23757575' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 10 4 4 4-4'/%3E%3C/svg%3E") !important;
+    background-position: right 12px center !important;
+    background-repeat: no-repeat !important;
+    background-size: 16px !important;
+    color: var(--app-ink) !important;
+    font-size: 13px !important;
+    line-height: 22px !important;
+    text-overflow: ellipsis;
+  }
+  :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), textarea) {
+    border: 1px solid var(--app-border) !important;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  input:not([type='checkbox']):not([type='radio']):not([type='file']) {
+    min-height: 42px;
+  }
+  /* ng-select's transparent search input is not a separate form field. */
+  app-timezone-select .timezone-select .ng-select-container .ng-input > input {
+    appearance: none;
+    -webkit-appearance: none;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--app-ink) !important;
+  }
+  app-timezone-select .timezone-select .ng-select-container {
+    min-height: 42px !important;
+    border: 1px solid var(--app-border) !important;
+    border-radius: 10px !important;
+    background: var(--app-surface) !important;
+  }
+  app-timezone-select .timezone-select.ng-select-disabled .ng-input {
+    display: none;
+  }
+  app-timezone-select .timezone-select .ng-value {
+    color: var(--app-ink) !important;
+  }
+
+  :is(
+    .app-panel,
+    app-company-overview .metric,
+    app-company-overview .panel,
+    app-company-overview .company-hero,
+    app-marketing .meta-state,
+    app-marketing .metrics > article,
+    app-marketing .board,
+    app-sales .metrics > article,
+    app-sales .calendar,
+    app-sales .workspace > aside,
+    app-project-list .grid > div,
+    app-company-users .grid > div
+  ) {
+    background: var(--app-glass) !important;
+    color: var(--app-ink) !important;
+    border: 1px solid var(--app-border) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--app-card-shadow) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  app-company-overview > div {
+    background: transparent !important;
+  }
+  app-company-overview .company-hero {
+    background-image: none !important;
+  }
+  app-company-overview .metric :is(p, span),
+  app-company-overview .panel dt {
+    color: var(--app-muted) !important;
+  }
+  app-company-overview .metric strong,
+  app-company-overview .panel :is(h2, dd) {
+    color: var(--app-ink) !important;
+  }
+  app-company-overview .company-hero h1 {
+    font-size: 28px !important;
+  }
+  app-company-overview .company-hero p {
+    margin-top: 10px;
+  }
+  app-company-overview .metric p {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  app-marketing .meta-grid > article {
+    padding: 18px;
+    background: var(--app-surface) !important;
+    border-radius: 12px;
+  }
+  app-marketing .meta-grid h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  app-marketing .meta-grid article > strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  app-marketing .meta-grid article > a {
+    display: inline-flex;
+    margin-top: 12px;
+    min-height: 32px;
+    align-items: center;
+    font-size: 13px;
+  }
+  app-marketing .meta-grid article > p {
+    line-height: 1.6;
+  }
+  :is(app-marketing, app-sales) .metrics > article {
+    padding: 20px;
+  }
+  :is(app-marketing, app-sales) .metrics small {
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--app-muted) !important;
+    font-size: 12px;
+  }
+  :is(app-marketing, app-sales) .metrics strong {
+    color: var(--app-ink) !important;
+    font-size: 30px;
+    font-weight: 600;
+    margin-top: 12px;
+  }
+  app-marketing .journey {
+    background: transparent !important;
+  }
+  app-sales .timezone-bar {
+    border-radius: 14px;
+    gap: 20px;
+  }
+  app-sales .calendar {
+    overflow: hidden;
+  }
+  app-sales .calendar-toolbar {
+    padding: 14px;
+  }
+  app-sales .schedule-tabs button {
+    border-radius: 14px;
+  }
+  app-sales .schedule-tabs button.active {
+    background: var(--app-surface) !important;
+    border-color: var(--app-accent) !important;
+    box-shadow: inset 0 -2px var(--app-brand);
+  }
+  app-leads .leads-feed > app-empty-state {
+    display: block;
+  }
+  app-leads .leads-feed {
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  app-agent .setup-notice {
+    border-radius: 12px;
+  }
+  app-company-users .team-administrator {
+    background: var(--app-glass) !important;
+  }
+  app-company-users .team-administrator > p:last-child {
+    max-width: 80ch;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 900px) {
+    .client-sidebar {
+      margin: 14px 0 14px 14px;
+      height: calc(100% - 28px);
+      width: 208px;
+      min-width: 208px;
+      border: 1px solid var(--app-border);
+      border-radius: 0;
+      box-shadow: 0 8px 28px rgba(20, 18, 12, 0.04);
+      overflow: hidden;
+    }
+    .client-brand-row {
+      padding: 14px 10px 14px 14px;
+    }
+    .client-brand-name {
+      font-size: 12px;
+    }
+    .client-account-bar {
+      background: transparent;
+      border-bottom-color: transparent;
+    }
+  }
+  @media (max-width: 600px) {
+    #client-main select {
+      height: 44px !important;
+      min-height: 44px !important;
+      font-size: 16px !important;
+    }
+    .bp-page-header {
+      align-items: flex-start;
+    }
+    app-company-users .team-administrator > div {
+      flex-wrap: wrap;
+    }
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .bp-client-app {
+    --app-glass: var(--app-surface);
+    --app-card-shadow: none;
+    --app-card-blur: none;
+  }
+}
+
+.bp-client-app app-marketing .metrics article:nth-child(2) strong {
+  color: var(--app-ink) !important;
+}
+.bp-client-app :is(app-marketing, app-sales) .metrics small {
+  text-transform: none !important;
+}
+.bp-client-app app-company-overview main {
+  background: transparent !important;
+}
+.bp-client-app app-sales .layout > :is(.project, .detail) {
+  min-width: 0;
+  background: var(--app-glass) !important;
+  border: 1px solid var(--app-border) !important;
+  border-radius: 16px;
+  box-shadow: var(--app-card-shadow);
+}
+.bp-client-app app-sales .layout .calendar {
+  min-width: 0;
+}
+@media (max-width: 1450px) {
+  .bp-client-app app-sales .layout {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+  .bp-client-app app-sales .layout > .project {
+    display: none;
+  }
+}
+@media (max-width: 1050px) {
+  .bp-client-app app-sales .layout {
+    display: block;
+  }
+  .bp-client-app app-sales .layout > .detail {
+    margin-top: 16px;
+  }
+}
+
+.bp-client-app:not([data-theme='dark']) {
+  --app-canvas: #f1f2f4;
+  --app-surface-subtle: #edeef1;
+  --app-surface-hover: #e6e8ec;
+  --app-border: #dfe2e6;
+  --app-muted: #62656b;
+}
+.bp-client-app app-project-list .portfolio-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+}
+.bp-client-app app-project-list .project-readiness {
+  color: var(--app-muted);
+}
+.bp-client-app app-project-list .project-readiness > span:last-child {
+  flex-basis: 100%;
+  font-size: 12px;
+}
+.bp-client-app app-metric article {
+  border-radius: 16px;
+}
+.bp-client-app app-leads .filters > :is(select, input) {
+  min-width: 0;
+  width: 100%;
+}
+@media (max-width: 600px) {
+  .bp-client-app app-leads .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

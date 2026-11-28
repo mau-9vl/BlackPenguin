@@ -6,10 +6,10 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class CompanyService {
-  
+
   private get apiUrl(): string {
-    return isDevMode() 
-      ? 'http://localhost:8000/api/v1/companies/' 
+    return isDevMode()
+      ? 'http://127.0.0.1:8001/api/v1/companies/'
       : 'https://blackpenguin.ai/api/v1/companies/';
   }
 
@@ -25,8 +25,8 @@ export class CompanyService {
   }
 
   getPlans(): Observable<any[]> {
-    const url = isDevMode() 
-      ? 'http://localhost:8000/api/v1/plans/' 
+    const url = isDevMode()
+      ? 'http://127.0.0.1:8001/api/v1/plans/'
       : 'https://blackpenguin.ai/api/v1/plans/';
     return this.http.get<any[]>(url, { headers: this.headers });
   }

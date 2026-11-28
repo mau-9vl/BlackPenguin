@@ -1,4 +1,4 @@
-import { Component, OnInit, isDevMode, ChangeDetectorRef } from '@angular/core'; 
+import { Component, OnInit, isDevMode, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
@@ -16,11 +16,11 @@ export class StaffPlansComponent implements OnInit {
   plans: any[] = [];
   isLoading: boolean = true;
   isSaving: boolean = false;
-  
+
   showModal: boolean = false;
   isEditing: boolean = false;
   currentPlanId: string | null = null;
-  
+
   showDeleteModal: boolean = false;
   planToDelete: string | null = null;
   isDeleting: boolean = false;
@@ -45,8 +45,8 @@ export class StaffPlansComponent implements OnInit {
 
   // 🚀 CORRECCIÓN: Quitamos la barra final '/'
   private get apiUrl() {
-    return isDevMode() 
-      ? 'http://localhost:8000/api/v1/tenants/plans' 
+    return isDevMode()
+      ? 'http://127.0.0.1:8001/api/v1/tenants/plans'
       : 'https://blackpenguin.ai/api/v1/tenants/plans';
   }
 
@@ -61,18 +61,18 @@ export class StaffPlansComponent implements OnInit {
 
   loadPlans() {
     this.isLoading = true;
-    this.cdr.detectChanges(); 
+    this.cdr.detectChanges();
 
     this.http.get<any[]>(this.apiUrl, { headers: this.headers }).subscribe({
       next: (data) => {
         this.plans = data;
         this.isLoading = false;
-        this.cdr.detectChanges(); 
+        this.cdr.detectChanges();
       },
       error: (err) => {
         console.error('Error loading plans:', err);
         this.isLoading = false;
-        this.cdr.detectChanges(); 
+        this.cdr.detectChanges();
       }
     });
   }
@@ -97,18 +97,18 @@ export class StaffPlansComponent implements OnInit {
       };
     }
     this.showModal = true;
-    this.cdr.detectChanges(); 
+    this.cdr.detectChanges();
   }
 
   closeModal() {
     this.showModal = false;
     this.currentPlanId = null;
-    this.cdr.detectChanges(); 
+    this.cdr.detectChanges();
   }
 
   savePlan() {
     this.isSaving = true;
-    this.cdr.detectChanges(); 
+    this.cdr.detectChanges();
 
     if (this.isEditing && this.currentPlanId) {
       // 🚀 CORRECCIÓN: Añadimos la barra explícitamente en la URL de edición
@@ -121,8 +121,8 @@ export class StaffPlansComponent implements OnInit {
         },
         error: (err) => {
           this.isSaving = false;
-          this.cdr.detectChanges(); 
-          this.toast.showError(err.error?.detail || 'Error al actualizar el plan.'); 
+          this.cdr.detectChanges();
+          this.toast.showError(err.error?.detail || 'Error al actualizar el plan.');
         }
       });
     } else {
@@ -135,8 +135,8 @@ export class StaffPlansComponent implements OnInit {
         },
         error: (err) => {
           this.isSaving = false;
-          this.cdr.detectChanges(); 
-          this.toast.showError(err.error?.detail || 'Error al crear el plan.'); 
+          this.cdr.detectChanges();
+          this.toast.showError(err.error?.detail || 'Error al crear el plan.');
         }
       });
     }
@@ -145,19 +145,19 @@ export class StaffPlansComponent implements OnInit {
   openDeleteModal(id: string) {
     this.planToDelete = id;
     this.showDeleteModal = true;
-    this.cdr.detectChanges(); 
+    this.cdr.detectChanges();
   }
 
   closeDeleteModal() {
     this.showDeleteModal = false;
     this.planToDelete = null;
-    this.cdr.detectChanges(); 
+    this.cdr.detectChanges();
   }
 
   confirmDelete() {
     if (!this.planToDelete) return;
     this.isDeleting = true;
-    this.cdr.detectChanges(); 
+    this.cdr.detectChanges();
 
     // 🚀 CORRECCIÓN: Añadimos la barra explícitamente en la URL de borrado
     this.http.delete(`${this.apiUrl}/${this.planToDelete}`, { headers: this.headers }).subscribe({

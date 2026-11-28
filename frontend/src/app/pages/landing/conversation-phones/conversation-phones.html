@@ -1,0 +1,94 @@
+<section id="plataforma" class="conversation-section" aria-labelledby="conversation-title">
+  <div class="conversation-container">
+    <div class="conversation-heading">
+      <div>
+        <p class="eyebrow">The buyer experience</p>
+        <h2 id="conversation-title">A question becomes<br /><span>a meeting.</span></h2>
+      </div>
+      <p>
+        Meet buyers where they already are. Answer their questions, understand what they need, and
+        book the next step—over SMS or WhatsApp.
+      </p>
+    </div>
+    <div class="phone-grid">
+      <figure *ngFor="let chat of conversations" class="phone-example" #phonePreview>
+        <figcaption>
+          <span>{{ chat.device }}</span
+          ><strong>{{ chat.channel }}</strong>
+        </figcaption>
+        <div
+          class="phone"
+          [class.android]="chat.device === 'Android'"
+          [class.whatsapp]="chat.channel === 'WhatsApp'"
+          [attr.lang]="chat.name === 'Vista del Sol' ? 'es' : 'en'"
+        >
+          <span class="device-buttons" aria-hidden="true"></span>
+          <div class="phone-screen">
+            <div class="phone-status" aria-hidden="true">
+              <span>{{ chat.time }}</span
+              ><span class="camera"></span><span>▰ ▰</span>
+            </div>
+            <div class="chat-header">
+              <span class="back" aria-hidden="true">‹</span
+              ><span class="contact-avatar">{{ chat.initials }}</span>
+              <div>
+                <strong>{{ chat.name }}</strong
+                ><span>BlackPenguin AI · {{ chat.channel }}</span>
+              </div>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 3 4 5c-1 5 10 16 15 15l2-3-5-3-2 2c-3-1-5-3-6-6l2-2z" />
+              </svg>
+            </div>
+            <div class="chat-thread">
+              <p class="chat-date">{{ chat.name === 'Vista del Sol' ? 'Hoy' : 'Today' }}</p>
+              <div
+                *ngFor="let message of chat.messages; let messageIndex = index"
+                class="message-slot"
+                [class.buyer-slot]="message.buyer"
+              >
+                <div
+                  class="typing-indicator"
+                  [ngClass]="'typing-' + messageIndex"
+                  *ngIf="!message.buyer"
+                  aria-hidden="true"
+                >
+                  <span></span><span></span><span></span
+                  ><small>{{
+                    chat.name === 'Vista del Sol' ? 'IA escribiendo' : 'AI typing'
+                  }}</small>
+                </div>
+                <div
+                  class="message"
+                  [class.buyer]="message.buyer"
+                  [ngClass]="'message-' + messageIndex"
+                >
+                  <span class="sr-only">{{ message.buyer ? 'Buyer: ' : 'AI agent: ' }}</span
+                  >{{ message.text }}
+                </div>
+              </div>
+              <div class="meeting-card">
+                <span class="meeting-check" aria-hidden="true">✓</span>
+                <div>
+                  <strong>{{
+                    chat.name === 'Vista del Sol' ? 'Visita confirmada' : 'Tour confirmed'
+                  }}</strong
+                  ><span>{{ chat.meeting }}</span
+                  ><small>{{ chat.location }}</small>
+                </div>
+              </div>
+            </div>
+            <div class="chat-composer" aria-hidden="true">
+              <span>＋</span
+              ><span class="composer-placeholder">{{
+                chat.channel === 'WhatsApp' ? 'Message' : 'Text message'
+              }}</span
+              ><span class="send">↑</span>
+            </div>
+            <div class="home-indicator" aria-hidden="true"></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <p class="sample-note">Illustrative conversations and appointment times · SMS and WhatsApp</p>
+  </div>
+</section>

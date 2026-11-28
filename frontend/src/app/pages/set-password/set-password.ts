@@ -16,7 +16,7 @@ export class SetPasswordComponent implements OnInit {
   token: string | null = null;
   form = { new_password: '', confirm_password: '' };
   isLoading: boolean = false;
-  
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -45,7 +45,7 @@ export class SetPasswordComponent implements OnInit {
     if (!this.token) return;
     this.isLoading = true;
 
-    const url = isDevMode() ? 'http://localhost:8000/api/v1/auth/set-password' : 'https://blackpenguin.ai/api/v1/auth/set-password';
+    const url = isDevMode() ? 'http://127.0.0.1:8001/api/v1/auth/set-password' : 'https://blackpenguin.ai/api/v1/auth/set-password';
 
     this.http.post(url, { token: this.token, new_password: this.form.new_password }).subscribe({
       next: () => {

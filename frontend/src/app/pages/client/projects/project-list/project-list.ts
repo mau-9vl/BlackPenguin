@@ -1,3 +1,4 @@
+import { ClientPageActionsDirective } from '../../../../shared/ui/client-page-actions';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
@@ -22,12 +23,20 @@ interface ProjectDeletionImpact {
 @Component({
   selector: 'app-project-list',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [ClientPageActionsDirective, CommonModule, RouterModule, FormsModule],
   templateUrl: './project-list.html',
-  styleUrls: ['./project-list.scss']
+  styleUrls: ['./project-list.scss'],
 })
 export class ProjectListComponent implements OnInit, OnDestroy {
   projects: any[] = [];
+  search = '';
+  get visibleProjects(): any[] {
+    const query = this.search.trim().toLowerCase();
+    return this.projects.filter(
+      (project) =>
+        !query || `${project.name} ${project.location || ''}`.toLowerCase().includes(query),
+    );
+  }
   isLoading: boolean = true;
   isCreating: boolean = false;
   showDeleteModal = false;
@@ -36,7 +45,9 @@ export class ProjectListComponent implements OnInit, OnDestroy {
   projectToDelete: any | null = null;
   deletionImpact: ProjectDeletionImpact | null = null;
   confirmProjectName = '';
-  readonly canManageProjects = ['admin', 'assistant'].includes(localStorage.getItem('bp_role') || '');
+  readonly canManageProjects = ['admin', 'assistant'].includes(
+    localStorage.getItem('bp_role') || '',
+  );
   readonly isSales = localStorage.getItem('bp_role') === 'sales';
   private destroyed = false;
 
@@ -55,23 +66,28 @@ export class ProjectListComponent implements OnInit, OnDestroy {
     this.loadProjects();
   }
 
-  ngOnDestroy(): void { this.destroyed = true; }
+  ngOnDestroy(): void {
+    this.destroyed = true;
+  }
 
   loadProjects() {
     this.isLoading = true;
-    this.http.get<any[]>(this.apiUrl).pipe(
-      finalize(() => {
-        this.isLoading = false;
-        if (!this.destroyed) this.cdr.detectChanges();
-      }),
-    ).subscribe({
-      next: (data) => {
-        this.projects = [...data];
-      },
-      error: () => {
-        this.toastService.showError('Error loading projects');
-      }
-    });
+    this.http
+      .get<any[]>(this.apiUrl)
+      .pipe(
+        finalize(() => {
+          this.isLoading = false;
+          if (!this.destroyed) this.cdr.detectChanges();
+        }),
+      )
+      .subscribe({
+        next: (data) => {
+          this.projects = [...data];
+        },
+        error: () => {
+          this.toastService.showError('Error loading projects');
+        },
+      });
   }
 
   createProject() {
@@ -84,18 +100,21 @@ export class ProjectListComponent implements OnInit, OnDestroy {
     this.confirmProjectName = '';
     this.showDeleteModal = true;
     this.isCheckingDeletion = true;
-    this.http.get<ProjectDeletionImpact>(`${API_V1_URL}/projects/${project.id}/deletion-impact`).pipe(
-      finalize(() => {
-        this.isCheckingDeletion = false;
-        if (!this.destroyed) this.cdr.detectChanges();
-      }),
-    ).subscribe({
-      next: (impact) => this.deletionImpact = impact,
-      error: () => {
-        this.toastService.showError('Could not check whether this project can be deleted');
-        this.closeDeleteModal();
-      },
-    });
+    this.http
+      .get<ProjectDeletionImpact>(`${API_V1_URL}/projects/${project.id}/deletion-impact`)
+      .pipe(
+        finalize(() => {
+          this.isCheckingDeletion = false;
+          if (!this.destroyed) this.cdr.detectChanges();
+        }),
+      )
+      .subscribe({
+        next: (impact) => (this.deletionImpact = impact),
+        error: () => {
+          this.toastService.showError('Could not check whether this project can be deleted');
+          this.closeDeleteModal();
+        },
+      });
   }
 
   closeDeleteModal(): void {
@@ -107,43 +126,51 @@ export class ProjectListComponent implements OnInit, OnDestroy {
 
   deleteProject(): void {
     const project = this.projectToDelete;
-    if (!project || !this.deletionImpact?.can_delete || this.confirmProjectName !== project.name) return;
+    if (!project || !this.deletionImpact?.can_delete || this.confirmProjectName !== project.name)
+      return;
     this.isDeleting = true;
-    this.http.delete(`${API_V1_URL}/projects/${project.id}`, {
-      body: { confirm_name: this.confirmProjectName },
-    }).pipe(
-      finalize(() => {
-        this.isDeleting = false;
-        if (!this.destroyed) this.cdr.detectChanges();
-      }),
-    ).subscribe({
-      next: () => {
-        this.projects = this.projects.filter((item) => item.id !== project.id);
-        this.toastService.showSuccess('Project deleted permanently');
-        this.closeDeleteModal();
-      },
-      error: (error) => this.toastService.showError(
-        error.error?.detail?.message || error.error?.detail || 'Error deleting project',
-      ),
-    });
+    this.http
+      .delete(`${API_V1_URL}/projects/${project.id}`, {
+        body: { confirm_name: this.confirmProjectName },
+      })
+      .pipe(
+        finalize(() => {
+          this.isDeleting = false;
+          if (!this.destroyed) this.cdr.detectChanges();
+        }),
+      )
+      .subscribe({
+        next: () => {
+          this.projects = this.projects.filter((item) => item.id !== project.id);
+          this.toastService.showSuccess('Project deleted permanently');
+          this.closeDeleteModal();
+        },
+        error: (error) =>
+          this.toastService.showError(
+            error.error?.detail?.message || error.error?.detail || 'Error deleting project',
+          ),
+      });
   }
 
   archiveProject(): void {
     const project = this.projectToDelete;
     if (!project) return;
     this.isDeleting = true;
-    this.http.post(`${API_V1_URL}/projects/${project.id}/archive`, {}).pipe(
-      finalize(() => {
-        this.isDeleting = false;
-        if (!this.destroyed) this.cdr.detectChanges();
-      }),
-    ).subscribe({
-      next: () => {
-        this.projects = this.projects.filter((item) => item.id !== project.id);
-        this.toastService.showSuccess('Project archived');
-        this.closeDeleteModal();
-      },
-      error: () => this.toastService.showError('Error archiving project'),
-    });
+    this.http
+      .post(`${API_V1_URL}/projects/${project.id}/archive`, {})
+      .pipe(
+        finalize(() => {
+          this.isDeleting = false;
+          if (!this.destroyed) this.cdr.detectChanges();
+        }),
+      )
+      .subscribe({
+        next: () => {
+          this.projects = this.projects.filter((item) => item.id !== project.id);
+          this.toastService.showSuccess('Project archived');
+          this.closeDeleteModal();
+        },
+        error: () => this.toastService.showError('Error archiving project'),
+      });
   }
 }

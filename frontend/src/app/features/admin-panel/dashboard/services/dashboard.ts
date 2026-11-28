@@ -7,10 +7,10 @@ import { catchError } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class DashboardService {
-  
+
   private get apiUrl(): string {
-    return isDevMode() 
-      ? 'http://localhost:8000/api/v1/system/stats' 
+    return isDevMode()
+      ? 'http://127.0.0.1:8001/api/v1/system/stats'
       : 'https://blackpenguin.ai/api/v1/system/stats';
   }
 

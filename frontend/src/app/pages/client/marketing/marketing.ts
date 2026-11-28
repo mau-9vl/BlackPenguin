@@ -1,3 +1,4 @@
+import { ClientPageActionsDirective } from '../../../shared/ui/client-page-actions';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +9,7 @@ import { API_V1_URL } from '../../../core/config/api.config';
 import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-marketing', standalone: true, imports: [CommonModule, FormsModule, RouterModule],
+  selector: 'app-marketing', standalone: true, imports: [ClientPageActionsDirective, CommonModule, FormsModule, RouterModule],
   templateUrl: './marketing.html', styleUrls: ['./marketing.scss'],
 })
 export class MarketingComponent implements OnInit, OnDestroy {

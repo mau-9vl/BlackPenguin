@@ -1,0 +1,505 @@
+@use './brand';
+
+/* Scoped to authenticated clients. Public pages and the administrator never inherit these tokens. */
+.bp-client-app {
+  --app-brand: #{brand.$amber};
+  --app-on-brand: #{brand.$ink};
+  --app-brand-hover: #{brand.$amber-hover};
+  --app-glass: rgba(255, 255, 255, 0.84);
+  --app-glass-border: rgba(255, 255, 255, 0.94);
+  --app-canvas: #f5f4f1;
+  --app-surface: #ffffff;
+  --app-surface-subtle: #eeede9;
+  --app-surface-hover: #e7e5e0;
+  --app-ink: #{brand.$ink};
+  --app-muted: #62605b;
+  --app-border: #dedbd4;
+  --app-control-border: #928c80;
+  --app-accent: #{brand.$amber-ink};
+  --app-accent-soft: #fff1d3;
+  --app-action: var(--app-brand);
+  --app-on-action: var(--app-on-brand);
+  --app-success: #21643e;
+  --app-success-soft: #edf7f0;
+  --app-danger: #a02a33;
+  --app-danger-soft: #fff0f0;
+  --app-info: #285ca0;
+  --app-info-soft: #eef4ff;
+  --app-shadow: 0 4px 18px rgba(20, 27, 44, 0.06);
+  --app-radius: 10px;
+  --app-space-1: 4px;
+  --app-space-2: 8px;
+  --app-space-3: 12px;
+  --app-space-4: 16px;
+  --app-space-6: 24px;
+  --app-space-8: 32px;
+  color-scheme: light;
+  color: var(--app-ink);
+  background: var(--app-canvas) !important;
+  font:
+    14px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+}
+.bp-client-app[data-theme='dark'] {
+  --app-glass: rgba(21, 21, 23, 0.9);
+  --app-glass-border: rgba(255, 255, 255, 0.13);
+  --app-canvas: #{brand.$ink};
+  --app-surface: #{brand.$surface};
+  --app-surface-subtle: #{brand.$stone};
+  --app-surface-hover: #302f32;
+  --app-ink: #{brand.$paper};
+  --app-muted: #b2afa7;
+  --app-border: #3c3933;
+  --app-control-border: #827b6d;
+  --app-accent: var(--app-brand);
+  --app-accent-soft: #2e2412;
+  --app-action: var(--app-brand);
+  --app-on-action: var(--app-on-brand);
+  --app-success: #89d5a4;
+  --app-success-soft: #1b3025;
+  --app-danger: #ffb4ba;
+  --app-danger-soft: #362025;
+  --app-info: #a8c7ff;
+  --app-info-soft: #1b2b42;
+  --app-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+  color-scheme: dark;
+}
+.bp-client-app {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  main {
+    min-width: 0;
+  }
+  h1 {
+    font-size: 26px !important;
+    line-height: 1.2;
+    font-weight: 600 !important;
+    letter-spacing: -0.035em;
+  }
+  h2 {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  h3 {
+    font-weight: 600;
+  }
+  [class*='text-white'],
+  [class~='text-gray-200'],
+  [class~='text-gray-300'] {
+    color: var(--app-ink) !important;
+  }
+  [class~='text-gray-400'],
+  [class~='text-gray-500'],
+  [class~='text-gray-600'],
+  [class~='text-gray-700'] {
+    color: var(--app-muted) !important;
+  }
+  [class*='text-secondary'],
+  [class~='text-yellow-400'],
+  [class~='text-yellow-300'] {
+    color: var(--app-accent) !important;
+  }
+  [class*='text-green-'],
+  [class*='text-emerald-'] {
+    color: var(--app-success) !important;
+  }
+  [class*='text-red-'] {
+    color: var(--app-danger) !important;
+  }
+  [class*='text-blue-'] {
+    color: var(--app-info) !important;
+  }
+  [class*='bg-black'],
+  [class*='bg-[#0'],
+  [class*='bg-[#1'],
+  [class*='bg-surface'] {
+    background-color: var(--app-surface) !important;
+  }
+  [class*='bg-white/'],
+  [class*='bg-secondary/'] {
+    background-color: var(--app-surface-subtle) !important;
+  }
+  [class*='bg-secondary/'] {
+    background-color: var(--app-accent-soft) !important;
+  }
+  [class*='bg-red-'] {
+    background-color: var(--app-danger-soft) !important;
+  }
+  [class*='bg-green-'],
+  [class*='bg-emerald-'] {
+    background-color: var(--app-success-soft) !important;
+  }
+  [class*='border-white/'],
+  [class*='divide-white/'] {
+    border-color: var(--app-border) !important;
+  }
+  [class*='border-secondary/'] {
+    border-color: var(--app-control-border) !important;
+  }
+  [class~='rounded-3xl'],
+  [class~='rounded-2xl'] {
+    border-radius: var(--app-radius) !important;
+  }
+  [class*='shadow-'] {
+    box-shadow: var(--app-shadow) !important;
+  }
+  [class*='blur-['],
+  [class*='backdrop-blur'] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .absolute[class*='blur-'] {
+    display: none;
+  }
+  .liquid-glass {
+    background: var(--app-surface) !important;
+    border: 1px solid var(--app-border) !important;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .liquid-glass::before {
+    display: none;
+  }
+  .bp-page {
+    padding: 28px;
+    background: var(--app-canvas);
+    color: var(--app-ink);
+  }
+  .bp-page-header {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-color: var(--app-border);
+    align-items: center;
+  }
+  .bp-page-header > div > h1 {
+    color: var(--app-ink);
+  }
+  .bp-page-header > div > p,
+  .bp-page-header > div > span {
+    color: var(--app-muted);
+    font-size: 13px;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  :is(button, input, select, textarea) {
+    font-family: inherit;
+  }
+  :where(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+    background: var(--app-surface) !important;
+    color: var(--app-ink) !important;
+    border-color: var(--app-control-border) !important;
+    border-radius: 7px;
+    min-height: 38px;
+    font-size: 13px;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: var(--app-action);
+    width: 16px;
+    height: 16px;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--app-muted);
+    opacity: 1;
+  }
+  input[type='file'] {
+    max-width: 100%;
+  }
+  select {
+    max-width: 100%;
+  }
+  label {
+    font-size: 12px;
+  }
+  .text-\[9px\],
+  .text-\[10px\],
+  .text-\[11px\] {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  :is(button, a, summary, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--app-accent) !important;
+    outline-offset: 3px;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  .bg-secondary,
+  .primary {
+    background: var(--app-action) !important;
+    color: var(--app-on-action) !important;
+    border-color: var(--app-action) !important;
+  }
+  .material-symbols-outlined {
+    font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 20;
+  }
+  .notice {
+    border-radius: 8px;
+  }
+  [class*='transition-all'] {
+    transition-property: background-color, border-color, color, opacity !important;
+  }
+  .bp-motion-card {
+    animation: none !important;
+  }
+  .empty,
+  .choose,
+  .bp-loading,
+  .loading {
+    color: var(--app-muted);
+  }
+  .app-panel {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius);
+  }
+  .app-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--app-border);
+  }
+  .app-panel-heading h2 {
+    margin: 0;
+    font-size: 14px;
+  }
+  .app-panel-heading a {
+    color: var(--app-muted);
+    font-size: 12px;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .app-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 8px 14px;
+    border: 1px solid var(--app-control-border);
+    border-radius: 7px;
+    background: var(--app-surface);
+    color: var(--app-ink);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .app-button--primary {
+    background: var(--app-action);
+    color: var(--app-on-action);
+    border-color: var(--app-action);
+  }
+  .app-skeleton {
+    display: block;
+    height: 16px;
+    width: 100%;
+    border-radius: 4px;
+    background: var(--app-surface-hover);
+    animation: app-skeleton-pulse 1.3s ease-in-out infinite alternate;
+  }
+  .app-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--app-border);
+    padding: 5px 9px;
+    border-radius: 6px;
+    color: var(--app-muted);
+    font-size: 12px;
+    background: var(--app-surface);
+  }
+  .app-status .material-symbols-outlined {
+    font-size: 16px;
+  }
+  .app-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 18px;
+    border: 1px solid var(--app-danger);
+    border-radius: 8px;
+    background: var(--app-danger-soft);
+    color: var(--app-danger);
+    font-size: 13px;
+  }
+  .app-table-wrap {
+    overflow-x: auto;
+  }
+  .app-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+  }
+  .app-table th {
+    background: var(--app-surface-subtle);
+    font-weight: 500;
+    color: var(--app-muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .app-table th,
+  .app-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--app-border);
+  }
+  .app-table tbody tr:last-child td {
+    border: 0;
+  }
+  .app-table tbody tr:hover {
+    background: var(--app-surface-subtle);
+  }
+  @media (max-width: 900px) {
+    .bp-page {
+      padding: 20px;
+    }
+  }
+  @media (max-width: 600px) {
+    .bp-page {
+      padding: 20px 16px;
+    }
+    h1 {
+      font-size: 23px !important;
+    }
+    :is(button, summary, .app-button) {
+      min-height: 44px;
+    }
+    input:not([type='checkbox']):not([type='radio']),
+    select,
+    textarea {
+      font-size: 16px;
+      min-height: 44px;
+    }
+    .app-panel-heading {
+      padding: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  @media (forced-colors: active) {
+    .app-panel,
+    .app-status,
+    .app-button {
+      border: 1px solid CanvasText;
+    }
+  }
+}
+@keyframes app-skeleton-pulse {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.bp-client-app.font-sans {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.bp-client-app .font-sans {
+  font-family: inherit;
+}
+
+.bp-client-app {
+  [class*='text-cyan-'] {
+    color: var(--app-info) !important;
+  }
+  [class*='bg-cyan-'] {
+    background-color: var(--app-info-soft) !important;
+  }
+  .bg-green-500,
+  .bg-emerald-500 {
+    background-color: var(--app-success) !important;
+  }
+}
+
+.bp-client-app {
+  .fixed.inset-0[class*='bg-black/'] {
+    background: rgba(0, 0, 0, 0.45) !important;
+  }
+  app-button button {
+    min-height: 38px;
+    border-radius: 7px;
+    font-weight: 500;
+    box-shadow: none !important;
+  }
+  app-button button.bg-white {
+    background: var(--app-action);
+    color: var(--app-on-action);
+  }
+  app-modal h2 {
+    font-size: 20px;
+  }
+}
+body:has(.bp-client-app) .bp-global-toast {
+  max-width: min(420px, calc(100vw - 32px));
+  right: 16px;
+  top: 80px;
+  background: #fff;
+  color: #0b0b0b;
+  border-color: #928c80;
+  backdrop-filter: none;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  animation: none;
+}
+body:has(.bp-client-app[data-theme='dark']) .bp-global-toast {
+  background: #151517;
+  color: #f2f2f0;
+  border-color: #827b6d;
+}
+
+/* Glass is reserved for navigation and menus, with solid fallbacks for legibility. */
+.bp-client-app {
+  .client-sidebar,
+  .client-account-bar {
+    background: var(--app-glass);
+    border-color: var(--app-glass-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.24);
+  }
+  .client-sidebar {
+    border-right-color: var(--app-border);
+  }
+  .client-nav a.is-active {
+    background: var(--app-accent-soft);
+    color: var(--app-accent);
+  }
+  .client-brand-name > span {
+    color: var(--app-accent);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .bp-client-app .client-sidebar,
+  .bp-client-app .client-account-bar {
+    background: var(--app-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

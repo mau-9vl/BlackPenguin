@@ -1,0 +1,345 @@
+/* Shared title and account row for every client screen. */
+.bp-client-app .client-account-bar {
+  position: relative;
+  top: auto;
+  right: auto;
+  width: 100%;
+  height: 68px;
+  min-height: 68px;
+  padding: 8px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent !important;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.bp-client-app .client-breadcrumb {
+  display: none;
+}
+.bp-client-app .client-context {
+  min-width: 0;
+}
+.bp-client-app .client-top-actions {
+  gap: 4px;
+  padding: 4px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 18px #0002;
+}
+.bp-client-app #client-main .client-page-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The layout owns the single page title; route content owns its actions. */
+.bp-client-app #client-main > router-outlet + * .section-title {
+  display: none;
+}
+.bp-client-app
+  #client-main
+  :is(.bp-page, .marketing-page, .leads-page, .agent-page, .sales-page, .notifications-page) {
+  padding: 16px 28px 28px;
+  max-width: none;
+}
+.bp-client-app #client-main :is(.company-page, .overview-shell) > main {
+  padding: 16px 28px 28px;
+  max-width: none !important;
+}
+.bp-client-app #client-main .bp-page__container--data {
+  max-width: none;
+}
+.bp-client-app
+  #client-main
+  :is(
+    .bp-page-header,
+    .agent-header,
+    .company-page-heading,
+    .marketing-page > header,
+    .leads-page > header,
+    .sales-page > header,
+    .notifications-page > header
+  ) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0 0 20px;
+  border: 0;
+}
+.bp-client-app
+  #client-main
+  :is(
+    .bp-page-header,
+    .agent-header,
+    .marketing-page > header,
+    .leads-page > header,
+    .sales-page > header,
+    .notifications-page > header
+  )
+  > div:has(> .section-title):not(:has(p, a, button, select)) {
+  display: none;
+}
+.bp-client-app #client-main .company-page-heading {
+  justify-content: space-between;
+}
+.bp-client-app #client-main :is(.company-page-actions, .detail-actions, .header-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.bp-client-app
+  #client-main
+  :is(.company-page-actions, .detail-actions, .header-actions)
+  > :is(button, a, select),
+.bp-client-app #client-main .bp-page-header > button {
+  min-height: 44px;
+}
+.bp-client-app #client-main .sales-page > header .header-actions {
+  width: 100%;
+  justify-content: flex-end;
+}
+.bp-client-app #client-main .sales-page > header select {
+  max-width: 100%;
+  min-width: 0;
+}
+@media (max-width: 899px) {
+  .bp-client-app .mobile-nav-trigger {
+    background: #fff;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 600px) {
+  .bp-client-app .client-account-bar {
+    padding-inline: 16px;
+  }
+  .bp-client-app
+    #client-main
+    :is(.bp-page, .marketing-page, .leads-page, .agent-page, .sales-page, .notifications-page),
+  .bp-client-app #client-main :is(.company-page, .overview-shell) > main {
+    padding: 12px 16px 24px;
+  }
+  .bp-client-app #client-main :is(.company-page-actions, .detail-actions, .header-actions) {
+    width: 100%;
+  }
+  .bp-client-app #client-main .header-actions select {
+    flex: 1 1 180px;
+    max-width: 100%;
+  }
+  .bp-client-app #client-main .company-page-actions > a {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+.bp-client-app #client-main .dashboard-page {
+  padding: 16px 28px 28px;
+}
+.bp-client-app #client-main .dashboard-page .bp-page__container--data {
+  max-width: none;
+}
+.bp-client-app #client-main .dashboard-page .metric-grid {
+  gap: 20px;
+  align-items: stretch;
+}
+.bp-client-app #client-main .dashboard-page app-metric {
+  min-width: 0;
+  height: 100%;
+}
+.bp-client-app #client-main .dashboard-page app-metric article {
+  height: 100%;
+}
+.bp-client-app #client-main .dashboard-page .dashboard-grid {
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 20px;
+}
+.bp-client-app #client-main .dashboard-page .dashboard-primary,
+.bp-client-app #client-main .dashboard-page .dashboard-secondary {
+  gap: 20px;
+}
+@media (max-width: 1100px) {
+  .bp-client-app #client-main .dashboard-page .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bp-client-app #client-main .dashboard-page .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .bp-client-app .client-account-bar:has(.client-page-title) {
+    padding-inline: 16px;
+  }
+  .bp-client-app #client-main .dashboard-page {
+    padding: 12px 16px 24px;
+  }
+  .bp-client-app #client-main .dashboard-page .metric-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .bp-client-app #client-main .dashboard-page .dashboard-grid {
+    gap: 16px;
+  }
+}
+
+/* Route-owned templates keep action bindings and permissions in their page components. */
+.bp-client-app .client-account-bar {
+  gap: 20px;
+}
+.bp-client-app .client-context {
+  flex-shrink: 0;
+}
+.bp-client-app .client-page-actions {
+  margin-left: auto;
+  min-width: 0;
+}
+.bp-client-app .client-page-actions :is(header, .bp-page-header, .company-page-actions) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.bp-client-app .client-page-actions .section-title,
+.bp-client-app .client-page-actions :is(header, .bp-page-header) > div:has(> .section-title) {
+  display: none;
+}
+.bp-client-app .client-page-actions :is(button, a, select) {
+  min-height: 44px;
+}
+.bp-client-app .client-page-actions :is(.detail-actions, .header-actions) {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.bp-client-app .client-page-actions select {
+  min-width: 0;
+  max-width: 320px;
+}
+.bp-client-app #client-main .company-page-heading {
+  min-height: 0;
+  margin-bottom: 16px;
+}
+@media (max-width: 1199px) {
+  .bp-client-app .client-account-bar {
+    height: auto;
+    min-height: 68px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .bp-client-app .client-top-actions {
+    margin-left: auto;
+  }
+  .bp-client-app .client-page-actions {
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+  .bp-client-app .client-page-actions :is(header, .bp-page-header, .company-page-actions) {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 600px) {
+  .bp-client-app .client-page-actions select {
+    max-width: 100%;
+    flex: 1 1 160px;
+  }
+  .bp-client-app .client-page-actions :is(.header-actions, .detail-actions) {
+    width: 100%;
+  }
+}
+
+.bp-client-app
+  #client-main
+  .client-page-actions
+  :is(header, .bp-page-header, .company-page-actions) {
+  margin: 0;
+  padding: 0;
+  min-height: 44px;
+  align-items: center;
+  border: 0;
+}
+.bp-client-app .client-page-actions {
+  --app-ink: #f2f2f0;
+  --app-muted: #b4b3bc;
+  --app-surface: #151517;
+  --app-surface-subtle: #222226;
+  --app-border: #343338;
+  --app-control-border: #55545d;
+}
+.bp-client-app .client-page-actions select {
+  color: #f2f2f0;
+  background-color: #151517;
+}
+.bp-client-app .client-page-actions button.primary {
+  background: #f2a517;
+  color: #0b0b0b;
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+
+.bp-client-app
+  #client-main
+  .client-page-actions
+  :is(header, .bp-page-header, .header-actions, .detail-actions) {
+  flex-direction: row;
+}
+.bp-client-app #client-main .client-page-actions select {
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+}
+@media (max-width: 600px) {
+  .bp-client-app #client-main .client-page-actions .header-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+  .bp-client-app #client-main .client-page-actions select {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.bp-client-app #client-main .client-page-actions :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.bp-client-app #client-main .client-page-actions .material-symbols-outlined {
+  font-size: 18px;
+  color: inherit;
+}
+.bp-client-app #client-main .client-page-actions a.export {
+  background: #f2a517;
+  color: #0b0b0b;
+  border: 1px solid #f2a517;
+}
+.bp-client-app #client-main .client-page-actions button.export {
+  background: #222226;
+  color: #f2a517;
+  border: 1px solid #55545d;
+}
+.bp-client-app #client-main .client-page-actions a.border { color: #f2a517 !important; }

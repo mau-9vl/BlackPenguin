@@ -1,137 +1,183 @@
-import { Component, AfterViewInit, ViewChild, ElementRef, ViewChildren, QueryList, HostListener, isDevMode, ChangeDetectorRef } from '@angular/core';
+import { ConversationPhonesComponent } from './conversation-phones/conversation-phones';
+import { LandingDetailsComponent } from './landing-details/landing-details';
+import { ProductShowcaseComponent } from './product-showcase/product-showcase';
+import { ProductJourneyComponent } from './product-journey/product-journey';
+import {
+  AfterViewInit,
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  HostListener,
+  OnDestroy,
+  ViewChild,
+  ViewChildren,
+  QueryList,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router'; 
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { HttpClient } from '@angular/common/http'; 
+import { ActivatedRoute, RouterModule } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { Subscription } from 'rxjs';
+import { API_V1_URL } from '../../core/config/api.config';
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslateModule, RouterModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterModule,
+    ProductJourneyComponent,
+    ProductShowcaseComponent,
+    ConversationPhonesComponent,
+    LandingDetailsComponent,
+  ],
   templateUrl: './landing.html',
-  styleUrl: './landing.scss'
+  styleUrl: './landing.scss',
 })
-export class LandingComponent implements AfterViewInit {
-  email: string = '';
-  isSubmitting: boolean = false;
-  showSuccess: boolean = false;
-  errorMessage: string = ''; 
-  currentLang: string = 'en';
-  isMobileMenuOpen: boolean = false;
-
-  @ViewChild('bgVideo') bgVideo!: ElementRef<HTMLVideoElement>;
-  @ViewChild('heroHeading') heroHeading!: ElementRef<HTMLHeadingElement>;
-  @ViewChild('statusRow') statusRow!: ElementRef<HTMLDivElement>;
-  @ViewChild('heroSubheading') heroSubheading!: ElementRef<HTMLParagraphElement>;
-  @ViewChild('heroCta') heroCta!: ElementRef<HTMLDivElement>;
-  @ViewChildren('featureCard') featureCards!: QueryList<ElementRef<HTMLDivElement>>;
+export class LandingComponent implements AfterViewInit, OnDestroy {
+  readonly backgroundVideoSrc =
+    'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4';
+  backgroundMotionAllowed =
+    typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  backgroundPaused = false;
+  @ViewChild('heroVideo') heroVideo?: ElementRef<HTMLVideoElement>;
+  private heroSegmentStart = 0;
+  private heroSegmentEnd = 0;
+  email = '';
+  isSubmitting = false;
+  showSuccess = false;
+  errorMessage = '';
+  isMobileMenuOpen = false;
+  readonly year = new Date().getFullYear();
+  @ViewChild('emailInput') emailInput?: ElementRef<HTMLInputElement>;
+  @ViewChild('menuButton') menuButton?: ElementRef<HTMLButtonElement>;
+  @ViewChildren('reveal') revealElements!: QueryList<ElementRef<HTMLElement>>;
+  private observers: IntersectionObserver[] = [];
+  private animations: Animation[] = [];
+  private subscriptions = new Subscription();
+  private destroyed = false;
 
   constructor(
-    private translate: TranslateService,
     private http: HttpClient,
-    private cdr: ChangeDetectorRef // 🚀 NUEVO: Inyectamos el actualizador de vista
-  ) {
-    this.currentLang = 'en'; this.translate.use('en');
-    if (typeof localStorage !== 'undefined') localStorage.setItem('bp_lang', 'en');
+    private cdr: ChangeDetectorRef,
+    private route: ActivatedRoute,
+  ) {}
+
+  ngAfterViewInit(): void {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof IntersectionObserver !== 'undefined') {
+      if (!reduced) {
+        const reveals = new IntersectionObserver(
+          (entries) => {
+            entries
+              .filter((entry) => entry.isIntersecting)
+              .forEach((entry) => {
+                const animation = (entry.target as HTMLElement).animate(
+                  [
+                    { opacity: 0, transform: 'translateY(20px)' },
+                    { opacity: 1, transform: 'translateY(0)' },
+                  ],
+                  { duration: 650, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+                );
+                this.animations.push(animation);
+                reveals.unobserve(entry.target);
+              });
+          },
+          { threshold: 0.12 },
+        );
+        this.revealElements.forEach((item) => reveals.observe(item.nativeElement));
+        this.observers.push(reveals);
+      }
+    }
+    this.subscriptions.add(
+      this.route.fragment.subscribe((fragment) => {
+        if (fragment) this.scrollToSection(fragment);
+      }),
+    );
   }
 
-  switchLanguage(lang: string) {
-    if (lang !== 'en') return;
-    this.translate.use(lang);
-    this.currentLang = lang;
-    localStorage.setItem('bp_lang', lang);
+  syncHeroVideo(): void {
+    const video = this.heroVideo?.nativeElement;
+    if (!video || !Number.isFinite(video.duration) || video.duration <= 0) return;
+    const half = video.duration / 2;
+    const minutes = new Date().getHours() * 60 + new Date().getMinutes();
+    const daytime = minutes >= 360 && minutes <= 1020;
+    this.heroSegmentStart = (daytime ? 0 : half) + Math.max(1, half * 0.08);
+    this.heroSegmentEnd = daytime ? half : video.duration;
+    video.currentTime = this.heroSegmentStart;
+    if (!this.backgroundPaused) void video.play().catch(() => {});
   }
 
-  toggleMobileMenu() {
+  loopHeroVideo(): void {
+    const video = this.heroVideo?.nativeElement;
+    if (!video || !this.heroSegmentEnd || this.backgroundPaused) return;
+    if (video.currentTime >= this.heroSegmentEnd - 0.15) {
+      video.currentTime = this.heroSegmentStart;
+      void video.play().catch(() => {});
+    }
+  }
+
+  toggleHeroMotion(): void {
+    this.backgroundPaused = !this.backgroundPaused;
+    const video = this.heroVideo?.nativeElement;
+    if (this.backgroundPaused) video?.pause();
+    else if (video) void video.play().catch(() => {});
+  }
+
+  toggleMobileMenu(): void {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
   }
-
-  // 🚀 FUNCIÓN AÑADIDA: Permite deslizarse suavemente por las secciones del Landing
-  scrollToSection(sectionId: string) {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  @HostListener('document:keydown.escape')
+  closeMobileMenu(): void {
+    if (!this.isMobileMenuOpen) return;
+    this.isMobileMenuOpen = false;
+    this.menuButton?.nativeElement.focus();
   }
-
-  ngAfterViewInit() {
-    if (this.bgVideo?.nativeElement) {
-      this.bgVideo.nativeElement.muted = true;
-      this.bgVideo.nativeElement.play().catch(() => {});
-    }
-    this.triggerFadeIns();
-    this.setupScrollObserver();
-  }
-
-  joinWaitlist() {
-    if (!this.email) return;
-
-    this.isSubmitting = true;
-    this.errorMessage = '';
-
-    const apiUrl = isDevMode() 
-      ? 'http://localhost:8000/api/v1/waitlist/' 
-      : 'https://blackpenguin.ai/api/v1/waitlist/';
-
-    const payload = { 
-      email: this.email, 
-      language: this.currentLang 
-    };
-
-    this.http.post(apiUrl, payload).subscribe({
-      next: () => {
-        this.isSubmitting = false;
-        this.showSuccess = true;
-        this.email = ''; 
-        this.cdr.detectChanges(); // 🚀 Obligamos a renderizar el éxito
-        
-        setTimeout(() => this.showSuccess = false, 5000);
-      },
-      error: (err) => {
-        this.isSubmitting = false;
-        
-        // 🚀 MAPEO DE ERRORES CON TRADUCCIÓN (Inglés por defecto como fallback)
-        if (err.status === 400) {
-          // Captura el error de duplicado (400)
-          this.errorMessage = this.translate.instant('LANDING.WAITLIST_DUPLICATE') || 'This email is already on the waitlist.';
-        } else {
-          // Captura cualquier otro error de servidor (500, etc)
-          this.errorMessage = this.translate.instant('LANDING.WAITLIST_ERROR') || 'An error occurred. Please try again.';
-        }
-        
-        this.cdr.detectChanges(); // 🚀 OBLIGAMOS A ANGULAR A MOSTRAR EL ERROR
-        
-        setTimeout(() => this.errorMessage = '', 5000);
-      }
+  scrollToSection(id: string): void {
+    this.isMobileMenuOpen = false;
+    document.getElementById(id)?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth',
+      block: 'start',
     });
   }
-
-  private triggerFadeIns() {
-    setTimeout(() => this.statusRow.nativeElement.classList.add('visible'), 100);
-    setTimeout(() => this.heroSubheading.nativeElement.classList.add('visible'), 1000);
-    setTimeout(() => this.heroCta.nativeElement.classList.add('visible'), 1300);
+  requestDemo(): void {
+    this.scrollToSection('waitlist');
+    this.emailInput?.nativeElement.focus({ preventScroll: true });
   }
-
-  private setupScrollObserver() {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-
-    this.featureCards.forEach(card => observer.observe(card.nativeElement));
+  joinWaitlist(): void {
+    const email = this.email.trim();
+    if (this.isSubmitting || !email || !this.emailInput?.nativeElement.checkValidity()) return;
+    this.isSubmitting = true;
+    this.showSuccess = false;
+    this.errorMessage = '';
+    this.subscriptions.add(
+      this.http.post(`${API_V1_URL}/waitlist/`, { email, language: 'en' }).subscribe({
+        next: () => {
+          if (this.destroyed) return;
+          this.isSubmitting = false;
+          this.showSuccess = true;
+          this.email = '';
+          this.cdr.markForCheck();
+        },
+        error: (error) => {
+          if (this.destroyed) return;
+          this.isSubmitting = false;
+          this.errorMessage =
+            error.status === 400
+              ? 'This email is already on the waitlist. Please use another email address.'
+              : 'Your request could not be sent. Please try again.';
+          this.cdr.markForCheck();
+        },
+      }),
+    );
   }
-
-  @HostListener('document:mousemove', ['$event'])
-  onMouseMove(e: MouseEvent) {
-    if (this.bgVideo && this.bgVideo.nativeElement) {
-      const moveX = (e.clientX - window.innerWidth / 2) * 0.015;
-      const moveY = (e.clientY - window.innerHeight / 2) * 0.015;
-      this.bgVideo.nativeElement.style.transform = `scale(1.1) translate(${moveX}px, ${moveY}px)`;
-    }
+  ngOnDestroy(): void {
+    this.destroyed = true;
+    this.observers.forEach((observer) => observer.disconnect());
+    this.animations.forEach((animation) => animation.cancel());
+    this.subscriptions.unsubscribe();
   }
 }

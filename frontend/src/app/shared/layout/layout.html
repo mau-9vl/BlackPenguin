@@ -1,12 +1,58 @@
-<div [class.onboarding-layout]="isProjectOnboarding" class="flex h-screen bg-black text-white font-sans overflow-hidden">
-  
-  <aside class="w-64 border-r border-white/10 liquid-glass flex flex-col justify-between relative z-20">
-    
-    <a [routerLink]="userRole === 'superadmin' ? '/admin/dashboard' : '/app/dashboard'" class="p-6 border-b border-white/10 flex flex-col gap-1 cursor-pointer select-none block hover:bg-white/5 transition-colors">
+<div
+  [class.bp-client-app]="userRole !== 'superadmin'"
+  [attr.data-theme]="userRole !== 'superadmin' ? theme.resolved() : null"
+  [class.sidebar-collapsed]="sidebarCollapsed"
+  [class.company-profile-layout]="pageTitle === 'Company profile' && !isClientOnboarding"
+  [class.mobile-nav-open]="mobileNavOpen"
+  [class.onboarding-layout]="isClientOnboarding"
+  class="flex h-screen bg-black text-white font-sans overflow-hidden"
+>
+  <div
+    *ngIf="userRole !== 'superadmin'"
+    class="client-starfield"
+    [class.is-paused]="backgroundPaused"
+    aria-hidden="true"
+  >
+    <span class="star-layer stars-far"></span><span class="star-layer stars-mid"></span
+    ><span class="star-layer stars-near"></span>
+  </div>
+  <a *ngIf="userRole !== 'superadmin'" class="client-skip" href="#client-main">Skip to workspace</a>
+  <button
+    *ngIf="userRole !== 'superadmin' && mobileNavOpen"
+    class="client-nav-backdrop"
+    type="button"
+    (click)="dismissNavigation()"
+    aria-label="Close navigation"
+    tabindex="-1"
+  ></button>
+  <aside
+    #clientAside
+    id="client-sidebar"
+    [attr.inert]="userRole !== 'superadmin' && isCompact && !mobileNavOpen ? '' : null"
+    [attr.role]="userRole !== 'superadmin' && mobileNavOpen ? 'dialog' : null"
+    [attr.aria-modal]="userRole !== 'superadmin' && mobileNavOpen ? 'true' : null"
+    [attr.aria-label]="userRole !== 'superadmin' ? 'Workspace navigation' : null"
+    (keydown)="trapNavigationFocus($event)"
+    [class.client-sidebar]="userRole !== 'superadmin'"
+    class="w-64 border-r border-white/10 liquid-glass flex flex-col justify-between relative z-20"
+  >
+    <a
+      *ngIf="userRole === 'superadmin'"
+      [routerLink]="userRole === 'superadmin' ? '/admin/dashboard' : '/app/dashboard'"
+      class="p-6 border-b border-white/10 flex flex-col gap-1 cursor-pointer select-none block hover:bg-white/5 transition-colors"
+    >
       <div class="flex items-center gap-3">
-        <img _ngcontent-ng-c3323940937="" alt="Black Penguin Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxl2QxLaz1QVZlAWP1ksa3Vsw8hnGkq7DN9pIFoivY_s0ANfwB6_2SUVcF-XuzZxv_QkfH-yYy0Zc1TjmtQ9hP1gQTJB2TYxp1DFMuGtCSL7fddgkgG8ENFAvecOdZ0uABF1CY5yR7_VUrse9PALCGMFUALu0wLsTml1PYbq2FbNq3FTatmSUOjSFUiuhDInqKQifEP-apKuFd0djcZrYKCm-40vcNvQSEutAVuANBR8keQgsajYWdrcIrDHDKew0a7QkZVGOKBUM" routerlink="/" class="h-8 w-8 object-contain cursor-pointer" tabindex="0">
+        <img
+          alt="Black Penguin Logo"
+          src="/marketing/penguin-mark.webp"
+          routerlink="/"
+          class="h-8 w-8 object-contain cursor-pointer bg-white rounded-md p-0.5"
+          tabindex="0"
+        />
         <div class="font-wordmark text-xl flex items-center tracking-tighter">
-          <span class="text-white font-light">black</span><span class="text-secondary font-medium">penguin</span><span class="text-gray-custom font-light">.ai</span>
+          <span class="text-white font-light">black</span
+          ><span class="text-secondary font-medium">penguin</span
+          ><span class="text-gray-custom font-light">.ai</span>
         </div>
       </div>
       <span class="text-[10px] font-mono uppercase tracking-widest text-secondary mt-1 ml-1">
@@ -14,171 +60,426 @@
       </span>
     </a>
 
-    <nav *ngIf="userRole === 'superadmin'" class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto scrollbar-hide">
-      
-      <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2 mt-2">Main Menu</p>
-      
-      <a routerLink="/admin/dashboard" routerLinkActive="bg-white/10 text-white" [routerLinkActiveOptions]="{exact: true}" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer">
+    <div *ngIf="userRole !== 'superadmin'" class="client-brand-row">
+      <button
+        type="button"
+        class="client-logo-header client-logo-toggle"
+        (click)="toggleSidebar()"
+        [attr.aria-label]="
+          isCompact ? 'Close navigation' : sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'
+        "
+        [attr.aria-expanded]="!sidebarCollapsed"
+        aria-controls="client-sidebar"
+        [attr.title]="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+      >
+        <img src="/marketing/penguin-mark.webp" alt="" width="32" height="32" />
+        <span class="client-brand-name"
+          ><span class="brand-black">black</span><span class="brand-penguin">penguin</span
+          ><span class="brand-ai">.ai</span></span
+        >
+      </button>
+    </div>
+
+    <nav
+      appNavMotion
+      *ngIf="userRole === 'superadmin'"
+      class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto scrollbar-hide"
+    >
+      <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2 mt-2">
+        Main Menu
+      </p>
+
+      <a
+        routerLink="/admin/dashboard"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer"
+      >
         <span class="material-symbols-outlined text-[18px]">dashboard</span>
         Dashboard
       </a>
-      
-      <a routerLink="/admin/profile" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer">
+
+      <a
+        routerLink="/admin/profile"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer"
+      >
         <span class="material-symbols-outlined text-[18px]">person</span>
         My Profile
       </a>
 
-      <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2 mt-6">Tenant Management</p>
-      
-      <a routerLink="/admin/companies" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer">
+      <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2 mt-6">
+        Tenant Management
+      </p>
+
+      <a
+        routerLink="/admin/companies"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer"
+      >
         <span class="material-symbols-outlined text-[18px]">business_center</span>
         Companies
       </a>
 
-      <a routerLink="/admin/users" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer">
+      <a
+        routerLink="/admin/users"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer"
+      >
         <span class="material-symbols-outlined text-[18px]">group</span>
         Users
       </a>
 
-      <a routerLink="/admin/leads" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer">
+      <a
+        routerLink="/admin/leads"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer"
+      >
         <span class="material-symbols-outlined text-[18px]">groups</span>
         Lead administration
       </a>
 
-      <a routerLink="/admin/data-export-audit" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer">
+      <a
+        routerLink="/admin/data-export-audit"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer"
+      >
         <span class="material-symbols-outlined text-[18px]">policy</span>
         Export audit
       </a>
 
-      <a routerLink="/admin/waitlist" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-2 cursor-pointer">
+      <a
+        routerLink="/admin/waitlist"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-2 cursor-pointer"
+      >
         <span class="material-symbols-outlined text-[18px]">list_alt</span>
         Waitlist
       </a>
 
-      <a routerLink="/admin/plans" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer">
+      <a
+        routerLink="/admin/plans"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer"
+      >
         <span class="material-symbols-outlined text-[18px]">view_list</span>
         Plans
       </a>
 
-      <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2 mt-6">System & AI</p>
+      <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2 mt-6">
+        System & AI
+      </p>
 
-      <a routerLink="/admin/ai-infrastructure" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer">
+      <a
+        routerLink="/admin/ai-infrastructure"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer"
+      >
         <span class="material-symbols-outlined text-[18px]">dns</span>
         AI Infrastructure
       </a>
 
-      <a routerLink="/admin/ai-settings" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer">
+      <a
+        routerLink="/admin/ai-settings"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer"
+      >
         <span class="material-symbols-outlined text-[18px]">tune</span>
         AI Settings
       </a>
 
-      <a routerLink="/admin/email-settings" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer">
+      <a
+        routerLink="/admin/email-settings"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer"
+      >
         <span class="material-symbols-outlined text-[18px]">mail</span>
         Email Settings
       </a>
 
-      <a routerLink="/admin/messaging-settings" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer">
+      <a
+        routerLink="/admin/messaging-settings"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer"
+      >
         <span class="material-symbols-outlined text-[18px]">sms</span>
         Messaging Settings
       </a>
 
-      <a routerLink="/admin/integrations" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer">
+      <a
+        routerLink="/admin/integrations"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer"
+      >
         <span class="material-symbols-outlined text-[18px]">extension</span>
         Integrations
       </a>
 
-      <a routerLink="/admin/seo" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer">
+      <a
+        routerLink="/admin/seo"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer"
+      >
         <span class="material-symbols-outlined text-[18px]">query_stats</span>
         SEO Monitoring
       </a>
 
-      <a routerLink="/admin/legal-compliance" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer">
+      <a
+        routerLink="/admin/legal-compliance"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-3 cursor-pointer"
+      >
         <span class="material-symbols-outlined text-[18px]">gavel</span>
         Legal & Compliance
       </a>
     </nav>
 
-    <nav *ngIf="userRole !== 'superadmin'" class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto scrollbar-hide">
-      <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2">Main Menu</p>
-      
-      <a routerLink="/app/dashboard" routerLinkActive="bg-white/10 text-white" [routerLinkActiveOptions]="{exact: true}" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-2 cursor-pointer">
-        <span class="material-symbols-outlined text-[18px]">space_dashboard</span>
-        Dashboard
-      </a>
+    <nav
+      *ngIf="userRole !== 'superadmin'"
+      class="client-nav flex-1 overflow-y-auto scrollbar-hide"
+      aria-label="Client navigation"
+      (click)="selectNavigationPage($event)"
+    >
+      <a
+        routerLink="/app/dashboard"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="client-nav-home"
+        title="Home"
+        ><span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span
+        ><span class="client-link-label">Home</span></a
+      >
 
-      <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2 mt-6">Company Management</p>
+      <section class="client-nav-section">
+        <button
+          type="button"
+          class="client-nav-heading"
+          [class.has-current]="currentNavSection === 'workspace'"
+          [attr.aria-expanded]="navSections.workspace"
+          aria-controls="client-workspace-links"
+          (click)="toggleNavSection('workspace')"
+          title="Workspace"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">workspaces</span
+          ><span class="client-link-label">Workspace</span
+          ><span
+            class="client-nav-chevron"
+            [class.is-open]="navSections.workspace"
+            aria-hidden="true"
+            >⌄</span
+          >
+        </button>
+        <div
+          id="client-workspace-links"
+          class="client-nav-items"
+          [class.is-open]="navSections.workspace"
+          [attr.inert]="navSections.workspace ? null : ''"
+        >
+          <div class="client-nav-links">
+            <a
+              *ngIf="userRole === 'admin' || userRole === 'assistant'"
+              routerLink="/app/company"
+              routerLinkActive="is-active"
+              ariaCurrentWhenActive="page"
+              ><span class="material-symbols-outlined" aria-hidden="true">business</span
+              ><span class="client-link-label">Company Profile</span></a
+            >
+            <a routerLink="/app/projects" routerLinkActive="is-active" ariaCurrentWhenActive="page"
+              ><span class="material-symbols-outlined" aria-hidden="true">apartment</span
+              ><span class="client-link-label">Projects</span></a
+            >
+            <a
+              *ngIf="userRole === 'admin' || userRole === 'assistant'"
+              routerLink="/app/users"
+              routerLinkActive="is-active"
+              ariaCurrentWhenActive="page"
+              ><span class="material-symbols-outlined" aria-hidden="true">group</span
+              ><span class="client-link-label">Team</span></a
+            >
+          </div>
+        </div>
+      </section>
 
-      <a *ngIf="userRole === 'admin' || userRole === 'assistant'" routerLink="/app/company" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-2 cursor-pointer">
-        <span class="material-symbols-outlined text-[18px]">corporate_fare</span>
-        Company Profile
-      </a>
-
-      <a routerLink="/app/projects" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-2 cursor-pointer">
-        <span class="material-symbols-outlined text-[18px]">apartment</span>
-        Projects
-      </a>
-
-      <a *ngIf="userRole === 'admin' || userRole === 'assistant'" routerLink="/app/users" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-2 cursor-pointer">
-        <span class="material-symbols-outlined text-[18px]">group</span>
-        Team
-      </a>
-
-      <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2 mt-6">Operations</p>
-
-      <a *ngIf="userRole === 'admin' || userRole === 'assistant' || userRole === 'mkt'" routerLink="/app/marketing" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-2 cursor-pointer">
-        <span class="material-symbols-outlined text-[18px]">campaign</span>
-        Marketing
-      </a>
-
-      <a *ngIf="userRole === 'admin' || userRole === 'assistant'" routerLink="/app/leads" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-2 cursor-pointer">
-        <span class="material-symbols-outlined text-[18px]">groups</span>
-        Leads
-      </a>
-
-      <a *ngIf="userRole === 'admin' || userRole === 'assistant' || userRole === 'mkt'" routerLink="/app/agent" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-2 cursor-pointer">
-        <span class="material-symbols-outlined text-[18px]">smart_toy</span>
-        Agent
-      </a>
-
-      <a *ngIf="userRole === 'admin' || userRole === 'assistant' || userRole === 'sales'" routerLink="/app/schedule" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-2 cursor-pointer">
-        <span class="material-symbols-outlined text-[18px]">calendar_month</span>
-        Schedule
-      </a>
-
-      <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2 mt-6">Account</p>
-
-      <a routerLink="/app/profile" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-2 cursor-pointer">
-        <span class="material-symbols-outlined text-[18px]">person</span>
-        My Profile
-      </a>
-
-      <a routerLink="/app/notifications" routerLinkActive="bg-white/10 text-white" class="px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400 transition-colors flex items-center gap-2 cursor-pointer">
-        <span class="material-symbols-outlined text-[18px]">notifications</span>
-        Notifications
-        <b *ngIf="notificationCount" class="ml-auto rounded-full bg-secondary px-2 py-0.5 text-[9px] text-black">{{notificationCount > 99 ? '99+' : notificationCount}}</b>
-      </a>
+      <section class="client-nav-section">
+        <button
+          type="button"
+          class="client-nav-heading"
+          [class.has-current]="currentNavSection === 'operations'"
+          [attr.aria-expanded]="navSections.operations"
+          aria-controls="client-operations-links"
+          (click)="toggleNavSection('operations')"
+          title="Operations"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">hub</span
+          ><span class="client-link-label">Operations</span
+          ><span
+            class="client-nav-chevron"
+            [class.is-open]="navSections.operations"
+            aria-hidden="true"
+            >⌄</span
+          >
+        </button>
+        <div
+          id="client-operations-links"
+          class="client-nav-items"
+          [class.is-open]="navSections.operations"
+          [attr.inert]="navSections.operations ? null : ''"
+        >
+          <div class="client-nav-links">
+            <a
+              *ngIf="userRole === 'admin' || userRole === 'assistant' || userRole === 'mkt'"
+              routerLink="/app/marketing"
+              routerLinkActive="is-active"
+              ariaCurrentWhenActive="page"
+              ><span class="material-symbols-outlined" aria-hidden="true">campaign</span
+              ><span class="client-link-label">Marketing</span></a
+            >
+            <a
+              *ngIf="userRole === 'admin' || userRole === 'assistant'"
+              routerLink="/app/leads"
+              routerLinkActive="is-active"
+              ariaCurrentWhenActive="page"
+              ><span class="material-symbols-outlined" aria-hidden="true">group_add</span
+              ><span class="client-link-label">Leads</span></a
+            >
+            <a
+              *ngIf="userRole === 'admin' || userRole === 'assistant' || userRole === 'mkt'"
+              routerLink="/app/agent"
+              routerLinkActive="is-active"
+              ariaCurrentWhenActive="page"
+              ><span class="material-symbols-outlined" aria-hidden="true">forum</span
+              ><span class="client-link-label">Conversations</span></a
+            >
+            <a
+              *ngIf="userRole === 'admin' || userRole === 'assistant' || userRole === 'sales'"
+              routerLink="/app/schedule"
+              routerLinkActive="is-active"
+              ariaCurrentWhenActive="page"
+              ><span class="material-symbols-outlined" aria-hidden="true">calendar_today</span
+              ><span class="client-link-label">Schedule</span></a
+            >
+          </div>
+        </div>
+      </section>
     </nav>
 
     <div class="p-4 border-t border-white/10 flex flex-col gap-3">
-      <a [routerLink]="userRole === 'superadmin' ? '/admin/profile' : '/app/profile'" class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 hover:border-secondary/40">
-        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-secondary/15 text-xs font-bold text-secondary">{{ initials }}</span>
-        <span class="min-w-0"><b class="block truncate text-xs text-white">{{ displayName }}</b><small class="block truncate text-[10px] text-secondary">{{ roleLabel }}</small><small class="block truncate text-[9px] text-gray-500">{{ identityScope }}</small></span>
+      <a
+        *ngIf="userRole === 'superadmin'"
+        [routerLink]="userRole === 'superadmin' ? '/admin/profile' : '/app/profile'"
+        class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 hover:border-secondary/40"
+      >
+        <span
+          class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-secondary/15 text-xs font-bold text-secondary"
+          >{{ initials }}</span
+        >
+        <span class="min-w-0"
+          ><b class="block truncate text-xs text-white">{{ displayName }}</b
+          ><small class="block truncate text-[10px] text-secondary">{{ roleLabel }}</small
+          ><small class="block truncate text-[9px] text-gray-500">{{ identityScope }}</small></span
+        >
       </a>
-      <div class="flex items-center justify-center gap-2 p-1.5 bg-black/40 rounded-lg border border-white/5">
-        <button (click)="switchLanguage('en')" class="flex-1 rounded-md bg-white/10 py-1 text-xs font-bold text-white">EN</button>
-        <button type="button" disabled title="Spanish — Coming soon" class="flex-1 cursor-not-allowed rounded-md py-1 text-xs font-bold text-gray-700">ES</button>
+      <div
+        *ngIf="userRole === 'superadmin'"
+        class="flex items-center justify-center gap-2 p-1.5 bg-black/40 rounded-lg border border-white/5"
+      >
+        <button
+          (click)="switchLanguage('en')"
+          class="flex-1 rounded-md bg-white/10 py-1 text-xs font-bold text-white"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          disabled
+          title="Spanish — Coming soon"
+          class="flex-1 cursor-not-allowed rounded-md py-1 text-xs font-bold text-gray-700"
+        >
+          ES
+        </button>
       </div>
 
-      <button (click)="logout()" class="w-full text-left px-3 py-2 text-red-400 hover:bg-white/5 rounded-lg transition-colors flex items-center gap-2 cursor-pointer">
+      <button
+        *ngIf="userRole === 'superadmin'"
+        (click)="logout()"
+        class="w-full text-left px-3 py-2 text-red-400 hover:bg-white/5 rounded-lg transition-colors flex items-center gap-2 cursor-pointer"
+      >
         <span class="material-symbols-outlined text-[18px]">logout</span>
         Logout
       </button>
     </div>
-
   </aside>
 
-  <main [class.onboarding-workspace]="isProjectOnboarding" class="min-w-0 flex-1 overflow-y-auto bg-black relative">
+  <main
+    id="client-main"
+    tabindex="-1"
+    [attr.inert]="userRole !== 'superadmin' && mobileNavOpen ? '' : null"
+    [class.onboarding-workspace]="isClientOnboarding"
+    class="min-w-0 flex-1 overflow-y-auto bg-black relative"
+  >
+    <header *ngIf="userRole !== 'superadmin'" class="client-account-bar">
+      <div class="client-context">
+        <button
+          #mobileNavTrigger
+          type="button"
+          class="mobile-nav-trigger"
+          (click)="openMobileNavigation()"
+          aria-label="Open navigation"
+          [attr.aria-expanded]="mobileNavOpen"
+          aria-controls="client-sidebar"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+        <h1 class="section-title client-page-title">{{ pageTitle }}</h1>
+        <nav class="client-breadcrumb" aria-label="Breadcrumb">
+          <a routerLink="/app/dashboard">The AI sales engine built for builders</a
+          ><span aria-hidden="true">/</span
+          ><a *ngIf="isProjectPage" routerLink="/app/projects">Projects</a
+          ><span *ngIf="isProjectPage" aria-hidden="true">/</span
+          ><span aria-current="page">{{ pageTitle }}</span>
+        </nav>
+      </div>
+      <div *ngIf="pageActions.template()" class="client-page-actions">
+        <ng-container [ngTemplateOutlet]="pageActions.template()"></ng-container>
+      </div>
+      <div class="client-top-actions">
+        <a
+          class="client-notifications"
+          routerLink="/app/notifications"
+          [attr.aria-label]="
+            notificationCount ? 'Notifications, ' + notificationCount + ' unread' : 'Notifications'
+          "
+          ><span class="material-symbols-outlined" aria-hidden="true">notifications</span
+          ><span *ngIf="notificationCount" class="client-notification-count">{{
+            notificationCount > 99 ? '99+' : notificationCount
+          }}</span></a
+        >
+        <app-account-menu
+          [name]="displayName"
+          [email]="profile?.email || ''"
+          [initials]="initials"
+          [role]="roleLabel"
+          [company]="identityScope"
+          (signOut)="logout()"
+        ></app-account-menu>
+      </div>
+    </header>
     <router-outlet></router-outlet>
   </main>
-
 </div>

@@ -17,7 +17,7 @@ export class StaffEmailsComponent implements OnInit {
   emails: { id: string; email: string; created_at: string }[] = [];
   isLoading: boolean = true;
   errorMsg: string = '';
-  
+
   // Variables para Edición (CRUD)
   editingId: string | null = null;
   editEmailValue: string = '';
@@ -43,8 +43,8 @@ export class StaffEmailsComponent implements OnInit {
   }
 
   private get apiUrl() {
-    return isDevMode() 
-      ? 'http://localhost:8000/api/v1/leads/waitlist' 
+    return isDevMode()
+      ? 'http://127.0.0.1:8001/api/v1/leads/waitlist'
       : 'https://blackpenguin.ai/api/v1/leads/waitlist';
   }
 
@@ -80,7 +80,7 @@ export class StaffEmailsComponent implements OnInit {
 
   saveEdit(id: string) {
     if (!this.editEmailValue.trim()) return;
-    
+
     this.http.put(`${this.apiUrl}/${id}`, { email: this.editEmailValue }, { headers: this.headers }).subscribe({
       next: () => {
         this.loadData(); // Recarga la tabla
@@ -135,7 +135,7 @@ export class StaffEmailsComponent implements OnInit {
     const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(dataToExport);
     const wb: XLSX.WorkBook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Waitlist');
-    
+
     // 3. Forzamos la descarga del archivo con la fecha de hoy
     const fileName = `BlackPenguin_Waitlist_${new Date().toISOString().slice(0, 10)}.xlsx`;
     XLSX.writeFile(wb, fileName);
