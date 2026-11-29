@@ -40,7 +40,16 @@ export class ConversationPhonesComponent {
     });
   }
 
-  readonly conversations = [
+  readonly conversations: {
+    device: string;
+    channel: string;
+    name: string;
+    initials: string;
+    time: string;
+    meeting: string;
+    location: string;
+    messages: { buyer: boolean; text: string; floorPlan?: string }[];
+  }[] = [
     {
       device: 'iPhone',
       channel: 'SMS',
@@ -76,12 +85,16 @@ export class ConversationPhonesComponent {
         { buyer: true, text: 'Is there parking for an electric car?' },
         {
           buyer: false,
-          text: 'Hi Sam! I’m your BlackPenguin AI assistant. The Grove offers EV-ready parking. Are you looking for a two- or three-bedroom home?',
+          text: 'Hi Sam! The Grove has EV-ready parking. Two or three bedrooms?',
         },
         { buyer: true, text: 'Three bedrooms. Could we see one Saturday?' },
-        { buyer: false, text: 'Of course. Would 11 AM suit you for a private tour?' },
+        { buyer: false, text: 'Of course. Saturday at 11 AM?' },
         { buyer: true, text: 'Yes, perfect. Thank you!' },
-        { buyer: false, text: 'All set. Your advisor will have the three-bedroom plans ready.' },
+        {
+          buyer: false,
+          text: 'All set! Here’s your floor plan.',
+          floorPlan: '/marketing/the-grove-floor-plan-preview.png',
+        },
       ],
     },
   ];

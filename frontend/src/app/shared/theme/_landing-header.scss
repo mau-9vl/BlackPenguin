@@ -171,3 +171,48 @@ app-landing .trusted-letter {
     animation: none;
   }
 }
+
+app-landing .hero .hero-eyebrow {
+  max-width: 900px;
+  margin-inline: auto;
+  font-size: clamp(20px, 2.4vw, 32px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: #f2a517;
+  background: linear-gradient(
+    110deg,
+    #f2a517 40%,
+    #ffc45c 47%,
+    #ffda93 50%,
+    #ffc45c 53%,
+    #f2a517 60%
+  );
+  background-size: 250% 100%;
+  background-position: 100% 50%;
+  animation: hero-orange-shimmer 7s ease-in-out infinite;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 24px rgb(242 165 23 / 18%);
+  text-wrap: balance;
+}
+
+// Only this small text surface repaints; keep the surrounding hero stationary.
+@keyframes hero-orange-shimmer {
+  0%,
+  18% {
+    background-position: 100% 50%;
+  }
+  58%,
+  100% {
+    background-position: 0% 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  app-landing .hero .hero-eyebrow {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

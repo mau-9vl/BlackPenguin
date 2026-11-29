@@ -66,6 +66,22 @@
                 >
                   <span class="sr-only">{{ message.buyer ? 'Buyer: ' : 'AI agent: ' }}</span
                   >{{ message.text }}
+                  <a
+                    *ngIf="message.floorPlan"
+                    class="floor-plan-link"
+                    [href]="message.floorPlan"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="View The Grove three-bedroom sample floor plan (opens in a new tab)"
+                  >
+                    <img
+                      [src]="message.floorPlan"
+                      alt="Sample furnished apartment floor plan"
+                      width="326"
+                      height="320"
+                    />
+                    <span>View floor plan ↗</span>
+                  </a>
                 </div>
               </div>
               <div class="meeting-card">

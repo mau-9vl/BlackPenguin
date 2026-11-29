@@ -1,41 +1,46 @@
 <section *ngIf="section === 'proof'" id="proof" class="chapter" aria-labelledby="proof-title">
   <div class="container">
-    <p class="eyebrow">The response gap</p>
-    <h2 id="proof-title">Every lead deserves<br /><span>a reply.</span></h2>
-    <p class="intro">
-      Published research shows why the
-      <span #researchMark class="research-marker" [class.is-drawn]="markerDrawn"
-        >first conversation matters.</span
-      >
-    </p>
-    <div class="evidence">
-      <article>
-        <strong
-          ><span class="sr-only">68 percent</span
-          ><span aria-hidden="true"><span [appCountUp]="68">68</span>%</span></strong
+    <div class="proof-heading">
+      <p class="eyebrow">The response gap</p>
+      <h2 id="proof-title">Every lead deserves<br /><span>a reply.</span></h2>
+      <p class="intro">
+        Published research shows why the
+        <span #researchMark class="research-marker" [class.is-drawn]="markerDrawn"
+          >first conversation matters.</span
         >
-        <h3>Unanswered within 24 hours</h3>
-        <p>
-          68% of web inquiries received no response of any type within 24 hours in Pied Piper’s 2026
-          study of 21 large real estate brokerage brands.
-        </p>
-        <a
-          href="https://www.piedpiperpsi.com/press/press-release-more-than-two-thirds-of-real-estate-inquiries-fail-to-connect-with-an-agent-pied-piper-study-finds-548.htm"
-          >Read the Pied Piper study</a
-        >
-      </article>
-      <article>
-        <strong>15.3 <span class="stat-unit">hours</span></strong>
-        <h3>Average response time · historical sample</h3>
-        <p>
-          WAV Group’s 2013 study, published in 2014, reported 917 minutes (15.3 hours) across a
-          sample of 384 brokers in 11 states. Historical context, not a current market average.
-        </p>
-        <a
-          href="https://www.wavgroup.com/2014/01/13/agent-responsiveness-study-reveals-critical-flaws-in-real-estate-lead-response/"
-          >Read the WAV Group study</a
-        >
-      </article>
+      </p>
+    </div>
+    <div class="proof-layout">
+      <div class="evidence">
+        <article>
+          <strong
+            ><span class="sr-only">68 percent</span
+            ><span aria-hidden="true"><span [appCountUp]="68">68</span>%</span></strong
+          >
+          <h3>Unanswered within 24 hours</h3>
+          <p>
+            68% of web inquiries received no response of any type within 24 hours in Pied Piper’s
+            2026 study of 21 large real estate brokerage brands.
+          </p>
+          <a
+            href="https://www.piedpiperpsi.com/press/press-release-more-than-two-thirds-of-real-estate-inquiries-fail-to-connect-with-an-agent-pied-piper-study-finds-548.htm"
+            >Read the Pied Piper study</a
+          >
+        </article>
+        <article>
+          <strong>15.3 <span class="stat-unit">hours</span></strong>
+          <h3>Average response time · historical sample</h3>
+          <p>
+            WAV Group’s 2013 study, published in 2014, reported 917 minutes (15.3 hours) across a
+            sample of 384 brokers in 11 states. Historical context, not a current market average.
+          </p>
+          <a
+            href="https://www.wavgroup.com/2014/01/13/agent-responsiveness-study-reveals-critical-flaws-in-real-estate-lead-response/"
+            >Read the WAV Group study</a
+          >
+        </article>
+      </div>
+      <app-product-showcase class="proof-team"></app-product-showcase>
     </div>
   </div>
 </section>
@@ -47,57 +52,110 @@
 >
   <div class="container">
     <p class="eyebrow">Results with Black Penguin</p>
-    <h2 id="results-title">Measure what matters.<br /><span>Replies. Booked meetings.</span></h2>
+    <h2 id="results-title">From first reply<br /><span>to a booked meeting.</span></h2>
     <p class="intro">
-      Published response benchmarks provide context. Black Penguin results will be reported from
-      matched customer pilots; verified customer results are not yet published.
+      The metrics we track, the context behind them, and answers to your questions. Black Penguin’s
+      verified customer results are not yet published.
     </p>
-    <p class="table-hint">Scroll the table to see all measurements.</p>
-    <div
-      class="comparison"
-      role="region"
-      aria-label="Response benchmarks and Black Penguin measurement definitions"
-      tabindex="0"
-    >
-      <table>
-        <caption>
-          Industry context and how we measure Black Penguin · not a measured performance comparison
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Metric</th>
-            <th scope="col">Benchmark or baseline</th>
-            <th scope="col">Black Penguin measurement</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Average first-response time</th>
-            <td>15.3 hours · historical WAV Group sample (2013; published 2014)</td>
-            <td>Time from lead receipt to first meaningful reply</td>
-          </tr>
-          <tr>
-            <th scope="row">Unanswered within 24 hours</th>
-            <td>68% · Pied Piper’s 2026 brokerage web sample</td>
-            <td>Eligible leads with no meaningful reply in 24 hours ÷ eligible leads</td>
-          </tr>
-          <tr>
-            <th scope="row">Lead-to-booked-meeting rate</th>
-            <td>Matched pilot baseline; no comparable market average verified</td>
-            <td>Unique eligible leads with a confirmed booking ÷ unique eligible campaign leads</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="results-columns">
+      <div class="results-metrics">
+        <div class="metrics-heading">
+          <p class="eyebrow">Measurement</p>
+          <h3>Track what matters.</h3>
+        </div>
+        <p class="table-hint">Scroll the table to see all measurements.</p>
+        <div
+          class="comparison"
+          role="region"
+          aria-label="Response benchmarks and Black Penguin measurement definitions"
+          tabindex="0"
+        >
+          <table>
+            <caption>
+              Industry context and how we measure Black Penguin · not a measured performance
+              comparison
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">Benchmark or baseline</th>
+                <th scope="col">Black Penguin measurement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Average first-response time</th>
+                <td>15.3 hours · historical WAV Group sample (2013; published 2014)</td>
+                <td>Time from lead receipt to first meaningful reply</td>
+              </tr>
+              <tr>
+                <th scope="row">Unanswered within 24 hours</th>
+                <td>68% · Pied Piper’s 2026 brokerage web sample</td>
+                <td>Eligible leads with no meaningful reply in 24 hours ÷ eligible leads</td>
+              </tr>
+              <tr>
+                <th scope="row">Lead-to-booked-meeting rate</th>
+                <td>Matched pilot baseline; no comparable market average verified</td>
+                <td>
+                  Unique eligible leads with a confirmed booking ÷ unique eligible campaign leads
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="results-notes">
+          <p class="note">
+            The studies cover brokerage inquiries, not matched developer campaign leads. Pied Piper
+            counts any response; Black Penguin’s metric requires a meaningful reply. These measures
+            are not directly comparable.
+          </p>
+          <p class="note">
+            A customer case will match the project or campaign, lead eligibility, booking definition
+            and follow-up window, with dates and sample sizes for both groups.
+          </p>
+        </div>
+      </div>
+      <section id="faq" class="results-faq" aria-labelledby="faq-title">
+        <div class="faq-heading">
+          <p class="eyebrow">FAQs</p>
+          <h3 id="faq-title">Your questions, answered.</h3>
+        </div>
+        <div class="questions" id="text-demo-status">
+          <details>
+            <summary>Does this replace our sales team or CRM?</summary>
+            <p>
+              Your sales team remains part of the workflow. Black Penguin supports conversations and
+              handoffs; we’ll review how it fits your existing tools during a demo rather than
+              assume every CRM integration is available.
+            </p>
+          </details>
+          <details>
+            <summary>What needs to be connected before we can use it?</summary>
+            <p>
+              You’ll need your company and project information, plus the required lead-source,
+              messaging and calendar configuration for the workflow you want to run. Availability
+              depends on those providers being configured.
+            </p>
+          </details>
+
+          <details>
+            <summary>How fast will the agent reply or book a tour?</summary>
+            <p>
+              We haven’t published measured production response or booking times. Timing depends on
+              the configured workflow, provider delivery and buyer responses. Industry statistics
+              above are not product guarantees.
+            </p>
+          </details>
+          <details>
+            <summary>How do I join the founding partner cohort?</summary>
+            <p>
+              Mention your interest when requesting a demo. We’ll share the offer once it’s
+              confirmed; a demo request does not reserve a place or commit you to a purchase.
+            </p>
+          </details>
+        </div>
+      </section>
     </div>
-    <p class="note">
-      The studies cover brokerage inquiries, not matched developer campaign leads. Pied Piper counts
-      any response; Black Penguin’s metric requires a meaningful reply. These measures are not
-      directly comparable.
-    </p>
-    <p class="note">
-      A customer case will match the project or campaign, lead eligibility, booking definition and
-      follow-up window, with dates and sample sizes for both groups.
-    </p>
   </div>
 </section>
 <section
@@ -117,46 +175,6 @@
       <p>
         Cohort size, eligibility, benefits, pricing and terms will be announced here once confirmed.
       </p>
-    </div>
-  </div>
-</section>
-<section *ngIf="section === 'faq'" id="faq" class="chapter light" aria-labelledby="faq-title">
-  <div class="container">
-    <p class="eyebrow">A few answers</p>
-    <h2 id="faq-title">Before the<br /><span>first conversation.</span></h2>
-    <div class="questions" id="text-demo-status">
-      <details>
-        <summary>Does this replace our sales team or CRM?</summary>
-        <p>
-          Your sales team remains part of the workflow. Black Penguin supports conversations and
-          handoffs; we’ll review how it fits your existing tools during a demo rather than assume
-          every CRM integration is available.
-        </p>
-      </details>
-      <details>
-        <summary>What needs to be connected before we can use it?</summary>
-        <p>
-          You’ll need your company and project information, plus the required lead-source, messaging
-          and calendar configuration for the workflow you want to run. Availability depends on those
-          providers being configured.
-        </p>
-      </details>
-
-      <details>
-        <summary>How fast will the agent reply or book a tour?</summary>
-        <p>
-          We haven’t published measured production response or booking times. Timing depends on the
-          configured workflow, provider delivery and buyer responses. Industry statistics above are
-          not product guarantees.
-        </p>
-      </details>
-      <details>
-        <summary>How do I join the founding partner cohort?</summary>
-        <p>
-          Mention your interest when requesting a demo. We’ll share the offer once it’s confirmed; a
-          demo request does not reserve a place or commit you to a purchase.
-        </p>
-      </details>
     </div>
   </div>
 </section>

@@ -24,6 +24,9 @@
             loading="lazy"
             decoding="async"
           />
+          <span class="preview-play-indicator" role="img" aria-label="Demo video coming soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14l11-7z" /></svg>
+          </span>
         </ng-template>
       </div>
     </div>
@@ -32,19 +35,5 @@
       <span *ngIf="!videoSrc">Product preview · demonstration data · full video coming soon</span>
       <span *ngIf="videoSrc">Product demonstration · demo data</span>
     </figcaption>
-  </figure>
-  <figure
-    class="walkthrough-preview"
-    aria-label="Reserved 16 by 9 onboarding walkthrough animation"
-  >
-    <div class="gif-slot">
-      <p class="slot-label">The journey to a confirmed meeting</p>
-      <p>
-        Onboarding <span aria-hidden="true">→</span> Campaign &amp; calendar connection
-        <span aria-hidden="true">→</span> Confirmed meeting
-      </p>
-      <span class="slot-status">Walkthrough animation coming soon</span>
-    </div>
-    <figcaption>Onboarding walkthrough · 16:9 animation preview</figcaption>
   </figure>
 </div>

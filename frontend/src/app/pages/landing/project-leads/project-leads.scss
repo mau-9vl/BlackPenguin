@@ -132,8 +132,10 @@ h3 {
   align-items: baseline;
   gap: 16px;
   margin-top: 24px;
+  justify-content: center;
 }
-.lead-total strong {
+.lead-total strong,
+.campaign-stats strong {
   font-size: clamp(64px, 7vw, 96px);
   font-weight: 500;
   letter-spacing: -0.06em;
@@ -146,10 +148,12 @@ h3 {
 }
 .campaign-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: auto;
-  padding-top: 28px;
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff18;
+  gap: 16px;
+  text-align: center;
 }
 .campaign-stats strong {
   font-size: 32px;
@@ -168,7 +172,8 @@ h3 {
   color: #a1a1a6;
   font-size: 12px;
   line-height: 1.5;
-  margin-top: 24px;
+  margin-top: 20px;
+  text-align: center;
 }
 .activity-strip {
   display: flex;
@@ -329,7 +334,8 @@ h3 {
   h3 {
     font-size: 52px;
   }
-  .lead-total strong {
+  .lead-total strong,
+  .campaign-stats strong {
     font-size: 84px;
   }
   .lead-total > span {
@@ -415,5 +421,166 @@ h3 {
 @media (max-width: 1100px) {
   .inventory {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lead-sync {
+  margin-top: 24px;
+}
+.lead-sources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.lead-source {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  grid-template-rows: 57px auto;
+  align-items: center;
+}
+.source-logo {
+  display: block;
+  width: min(70%, 82px);
+  height: 57px;
+  overflow: visible;
+}
+.lead-source > span {
+  color: #d7d7dc;
+  font-size: 13px;
+}
+.sync-caption {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #8e8e93;
+  text-align: center;
+}
+.matrix-dot {
+  border-radius: 50%;
+  fill: #f2a517;
+  opacity: 0.06;
+}
+.matrix-dot.is-lit {
+  opacity: 0.5;
+  animation: lead-upload-pulse 4.333333s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-play-state: paused;
+}
+.meta-card.is-streaming .matrix-dot.is-lit {
+  animation-play-state: running;
+}
+@keyframes lead-upload-pulse {
+  0%,
+  65%,
+  100% {
+    opacity: 0.65;
+    transform: translateY(0);
+  }
+  28%,
+  36% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .matrix-dot.is-lit {
+    animation: none;
+    opacity: 0.85;
+  }
+}
+
+.campaign-stats div {
+  align-items: center;
+}
+.lead-source > span {
+  line-height: 1.4;
+}
+
+.card-topline {
+  min-height: 26px;
+}
+.project-identity {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding-block: 24px;
+  text-align: center;
+}
+.project-identity h3,
+.project-identity .project-tagline {
+  margin-top: 0;
+}
+.inventory {
+  margin-top: 0;
+  text-align: center;
+}
+.inventory div {
+  align-items: center;
+}
+.inventory strong {
+  font-size: 32px;
+}
+.inventory-note {
+  margin-top: 20px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: #111a;
+}
+
+.campaign-stats div > span {
+  min-height: 2.8em;
+  line-height: 1.4;
+}
+@media (max-width: 400px) {
+  .campaign-stats {
+    gap: 8px;
+  }
+  .campaign-stats strong {
+    font-size: 28px;
+  }
+  .campaign-stats div > span {
+    font-size: 12px;
+  }
+}
+.inventory span {
+  min-height: 2.8em;
+  line-height: 1.4;
+}
+
+.lead-total strong,
+.campaign-stats strong {
+  font-variant-numeric: tabular-nums;
+}
+.lead-total strong.is-arriving,
+.campaign-stats strong.is-arriving {
+  animation: campaign-lead-arrival 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lead-source > span {
+  transition: color 250ms ease;
+}
+.lead-source.is-receiving > span {
+  color: #f2a517;
+}
+@keyframes campaign-lead-arrival {
+  from {
+    opacity: 0.65;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lead-total strong.is-arriving,
+  .campaign-stats strong.is-arriving {
+    animation: none;
+  }
+  .lead-source > span {
+    transition: none;
   }
 }

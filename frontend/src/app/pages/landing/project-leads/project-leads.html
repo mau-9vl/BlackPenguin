@@ -17,36 +17,87 @@
       <div class="board-summary">
         <article class="project-card">
           <div class="card-topline"><span>Featured project</span><span>Miami, Florida</span></div>
-          <h3>Miami<br />Residences<span class="title-period">.</span></h3>
-          <p class="project-tagline">Ocean views. A new place to call home.</p>
+          <div class="project-identity">
+            <h3>Miami<br />Residences<span class="title-period">.</span></h3>
+            <p class="project-tagline">Ocean views. A new place to call home.</p>
+          </div>
           <div class="inventory">
             <div><strong>121</strong><span>Type A apartments</span></div>
             <div><strong>84</strong><span>Type B apartments</span></div>
             <div><strong>56</strong><span>Type C apartments</span></div>
             <div><strong>13</strong><span>Penthouses</span></div>
           </div>
+          <p class="inventory-note">Illustrative project inventory</p>
         </article>
-        <article class="meta-card">
+        <article class="meta-card" [class.is-streaming]="uploadActive()">
           <div class="card-topline">
-            <span>Meta campaign snapshot</span><span class="sample-badge">Demo data</span>
+            <span>Campaign snapshot</span><span class="sample-badge">Demo data</span>
           </div>
-          <div class="lead-total"><strong>847</strong><span>campaign leads</span></div>
+          <div class="lead-total">
+            <strong [class.is-arriving]="arrivalPulse()">{{ campaignLeadCount() | number }}</strong
+            ><span>campaign leads</span>
+          </div>
+          <div class="lead-sync">
+            <div class="lead-sources">
+              <div
+                class="lead-source"
+                *ngFor="let source of leadSources"
+                [class.is-receiving]="arrivalPulse() && arrivalSource() === source.name"
+              >
+                <svg
+                  class="source-logo"
+                  [attr.viewBox]="source.viewBox"
+                  role="img"
+                  [attr.aria-label]="source.name + ' illustrative lead upload animation'"
+                >
+                  <circle
+                    *ngFor="let dot of source.dots"
+                    class="matrix-dot"
+                    r="2.5"
+                    [attr.cx]="dot.x"
+                    [attr.cy]="dot.y"
+                    [class.is-lit]="dot.lit"
+                    [style.animation-delay]="dot.delay + 's'"
+                    aria-hidden="true"
+                  />
+                </svg>
+                <span>{{ source.name }}</span>
+              </div>
+            </div>
+            <p class="sync-caption">
+              {{ arrivalSource() ? '+1 lead from ' + arrivalSource() : 'Incoming leads' }} ·
+              illustrative activity
+            </p>
+          </div>
           <div class="campaign-stats">
             <div>
-              <strong>54<span>%</span></strong
+              <strong [class.is-arriving]="arrivalPulse()"
+                >{{ menPercentage() | number: '1.0-1' }}<span>%</span></strong
               ><span>Men</span>
             </div>
             <div>
-              <strong>46<span>%</span></strong
+              <strong [class.is-arriving]="arrivalPulse()"
+                >{{ womenPercentage() | number: '1.0-1' }}<span>%</span></strong
               ><span>Women</span>
             </div>
-            <div><strong>127</strong><span>Bookings</span></div>
+            <div>
+              <strong [class.is-arriving]="conversationPulse()">{{
+                conversationCount() | number
+              }}</strong
+              ><span>AI conversations</span>
+            </div>
+            <div>
+              <strong [class.is-arriving]="bookingPulse()">{{ bookingCount() | number }}</strong
+              ><span>Bookings</span>
+            </div>
           </div>
-          <p class="stats-note">Illustrative audience split and bookings · not customer results</p>
+          <p class="stats-note">
+            Illustrative audience, conversations and bookings · not customer results
+          </p>
         </article>
       </div>
       <div class="activity-strip" aria-hidden="true">
-        <span>Meta campaign leads</span><i>✦</i><span>Reply &amp; qualify</span><i>✦</i
+        <span>Meta, Google &amp; email leads</span><i>✦</i><span>Reply &amp; qualify</span><i>✦</i
         ><span>Book a meeting</span><i>✦</i><span>Hand off to your team</span>
       </div>
       <div class="list-heading">

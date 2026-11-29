@@ -63,3 +63,54 @@ app-product-showcase {
     }
   }
 }
+
+app-product-showcase.proof-team {
+  .product-showcase,
+  .workflow-visual {
+    display: contents;
+  }
+  .network-heading {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+  .agent-network {
+    grid-column: 2;
+    grid-row: 2;
+    width: min(100%, 540px);
+    margin: 0 auto;
+    align-self: stretch;
+  }
+  .preview-column {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    border-top: 1px solid #343437;
+    padding-top: 32px;
+  }
+  .product-principles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+  @media (max-width: 900px) {
+    .workflow-visual {
+      display: block;
+      grid-column: 1;
+      grid-row: auto;
+      min-width: 0;
+      width: 100%;
+    }
+    .agent-network {
+      margin-top: 24px;
+    }
+    .preview-column {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+  @media (max-width: 600px) {
+    .product-principles {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+  }
+}

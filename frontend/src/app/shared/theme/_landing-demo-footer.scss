@@ -1,0 +1,104 @@
+app-landing .site-footer {
+  padding-top: 0;
+  color: #f5f5f7;
+  .demo-section {
+    padding-block: 56px 40px;
+  }
+  .demo-section .demo-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .demo-section .demo-layout h2 {
+    margin-top: 16px;
+    font-size: 42px;
+    line-height: 1.1;
+  }
+  .demo-section .demo-copy {
+    margin-top: 16px;
+    max-width: 440px;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .demo-section .eyebrow {
+    font-size: 14px;
+  }
+  .demo-section .demo-form-wrap label {
+    margin-bottom: 8px;
+  }
+  .demo-section .demo-form-wrap input {
+    min-height: 52px;
+    padding: 14px 16px;
+  }
+  .demo-section .demo-form-wrap .button {
+    margin-top: 12px;
+    min-height: 48px;
+  }
+  .demo-section .form-feedback {
+    min-height: 20px;
+    padding-top: 6px;
+  }
+  .demo-section #demo-privacy {
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+  .footer-top {
+    padding-bottom: 28px;
+  }
+  .footer-bottom {
+    padding-top: 20px;
+  }
+  .demo-layout h2 .secondary {
+    color: #f2a517;
+  }
+  .demo-copy,
+  #demo-privacy {
+    color: #b0b0b5;
+  }
+  .demo-section .demo-form-wrap label {
+    color: #f5f5f7;
+  }
+  .demo-section .demo-form-wrap input {
+    background: #161617;
+    border-color: #55555a;
+    color: #f5f5f7;
+  }
+  .demo-section .demo-form-wrap input::placeholder {
+    color: #a1a1a6;
+  }
+  .demo-section .demo-form-wrap input:focus-visible {
+    outline: 2px solid #f2a517;
+    outline-offset: 3px;
+  }
+  .demo-section .demo-form-wrap .button {
+    background: #f2a517;
+    color: #111;
+  }
+  .success {
+    color: #7ddc9a;
+  }
+  .error {
+    color: #ff8990;
+  }
+  > .container {
+    padding-top: 24px;
+    border-top: 1px solid #303033;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .demo-section .demo-form-wrap .button:hover:not(:disabled) {
+      background: #ffc65a;
+    }
+  }
+  @media (max-width: 734px) {
+    .demo-section .demo-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+    .demo-section .demo-layout h2 {
+      font-size: 36px;
+    }
+    .demo-section {
+      padding-block: 40px 32px;
+    }
+  }
+}

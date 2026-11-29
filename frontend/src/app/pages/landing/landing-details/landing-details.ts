@@ -10,11 +10,12 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CountUpDirective } from './count-up.directive';
+import { ProductShowcaseComponent } from '../product-showcase/product-showcase';
 
 @Component({
   selector: 'app-landing-details',
   standalone: true,
-  imports: [CommonModule, CountUpDirective],
+  imports: [CommonModule, CountUpDirective, ProductShowcaseComponent],
   templateUrl: './landing-details.html',
   styleUrl: './landing-details.scss',
 })
@@ -50,5 +51,5 @@ export class LandingDetailsComponent implements AfterViewInit, OnDestroy {
     this.observer?.disconnect();
   }
 
-  @Input({ required: true }) section!: 'proof' | 'comparison' | 'partners' | 'faq';
+  @Input({ required: true }) section!: 'proof' | 'comparison' | 'partners';
 }

@@ -1,7 +1,6 @@
 import { ProjectLeadsComponent } from './project-leads/project-leads';
 import { ConversationPhonesComponent } from './conversation-phones/conversation-phones';
 import { LandingDetailsComponent } from './landing-details/landing-details';
-import { ProductShowcaseComponent } from './product-showcase/product-showcase';
 import { ProductJourneyComponent } from './product-journey/product-journey';
 import {
   AfterViewInit,
@@ -29,7 +28,6 @@ import { API_V1_URL } from '../../core/config/api.config';
     FormsModule,
     RouterModule,
     ProductJourneyComponent,
-    ProductShowcaseComponent,
     ConversationPhonesComponent,
     LandingDetailsComponent,
     ProjectLeadsComponent,
