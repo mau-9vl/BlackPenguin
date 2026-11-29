@@ -1,0 +1,50 @@
+<div class="demo-layout">
+  <figure class="product-preview" id="product-demo">
+    <div class="product-frame">
+      <div class="frame-bar">
+        <span class="frame-brand">Black Penguin</span><span>Project onboarding</span>
+        <span class="frame-demo">Demo data</span>
+      </div>
+      <div class="preview-media">
+        <video
+          *ngIf="videoSrc; else stillPreview"
+          [src]="videoSrc"
+          controls
+          playsinline
+          preload="metadata"
+          poster="/marketing/onboarding-demo-cover.webp"
+          aria-label="Black Penguin product demonstration"
+        ></video>
+        <ng-template #stillPreview>
+          <img
+            src="/marketing/onboarding-demo-cover.webp"
+            width="1440"
+            height="936"
+            alt="Black Penguin onboarding preview: share your project website, review the extracted information, complete and approve the project."
+            loading="lazy"
+            decoding="async"
+          />
+        </ng-template>
+      </div>
+    </div>
+    <figcaption>
+      <span class="demo-label">View demo: how it works</span>
+      <span *ngIf="!videoSrc">Product preview · demonstration data · full video coming soon</span>
+      <span *ngIf="videoSrc">Product demonstration · demo data</span>
+    </figcaption>
+  </figure>
+  <figure
+    class="walkthrough-preview"
+    aria-label="Reserved 16 by 9 onboarding walkthrough animation"
+  >
+    <div class="gif-slot">
+      <p class="slot-label">The journey to a confirmed meeting</p>
+      <p>
+        Onboarding <span aria-hidden="true">→</span> Campaign &amp; calendar connection
+        <span aria-hidden="true">→</span> Confirmed meeting
+      </p>
+      <span class="slot-status">Walkthrough animation coming soon</span>
+    </div>
+    <figcaption>Onboarding walkthrough · 16:9 animation preview</figcaption>
+  </figure>
+</div>

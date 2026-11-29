@@ -1,9 +1,9 @@
 <section *ngIf="section === 'proof'" id="proof" class="chapter" aria-labelledby="proof-title">
   <div class="container">
     <p class="eyebrow">The response gap</p>
-    <h2 id="proof-title">The opportunity is real.<br /><span>So is the evidence.</span></h2>
+    <h2 id="proof-title">Every lead deserves<br /><span>a reply.</span></h2>
     <p class="intro">
-      Industry research shows why the
+      Published research shows why the
       <span #researchMark class="research-marker" [class.is-drawn]="markerDrawn"
         >first conversation matters.</span
       >
@@ -11,100 +11,92 @@
     <div class="evidence">
       <article>
         <strong
-          ><span class="sr-only">917 minutes</span
-          ><span aria-hidden="true"><span [appCountUp]="917">917</span> min</span></strong
+          ><span class="sr-only">68 percent</span
+          ><span aria-hidden="true"><span [appCountUp]="68">68</span>%</span></strong
         >
-        <h3>Average response time</h3>
+        <h3>Unanswered within 24 hours</h3>
         <p>
-          Reported in WAV Group’s 2013 agent responsiveness study, published in 2014. A historical
-          benchmark, not a current market average.
+          68% of web inquiries received no response of any type within 24 hours in Pied Piper’s 2026
+          study of 21 large real estate brokerage brands.
+        </p>
+        <a
+          href="https://www.piedpiperpsi.com/press/press-release-more-than-two-thirds-of-real-estate-inquiries-fail-to-connect-with-an-agent-pied-piper-study-finds-548.htm"
+          >Read the Pied Piper study</a
+        >
+      </article>
+      <article>
+        <strong>15.3 <span class="stat-unit">hours</span></strong>
+        <h3>Average response time · historical sample</h3>
+        <p>
+          WAV Group’s 2013 study, published in 2014, reported 917 minutes (15.3 hours) across a
+          sample of 384 brokers in 11 states. Historical context, not a current market average.
         </p>
         <a
           href="https://www.wavgroup.com/2014/01/13/agent-responsiveness-study-reveals-critical-flaws-in-real-estate-lead-response/"
-          >Read the WAV Group study ↗</a
+          >Read the WAV Group study</a
         >
-      </article>
-      <article>
-        <strong
-          ><span class="sr-only">41 percent</span
-          ><span aria-hidden="true"><span [appCountUp]="41">41</span>%</span></strong
-        >
-        <h3>Did not respond</h3>
-        <p>Of 74 leading brokerages tested by Roof AI, 41% did not respond to the test enquiry.</p>
-        <a href="https://www.roofai.com/blog/lead-response-time">Read Roof AI’s vendor study ↗</a>
-      </article>
-      <article>
-        <strong
-          ><span class="sr-only">9 percent</span
-          ><span aria-hidden="true"><span [appCountUp]="9">9</span>%</span></strong
-        >
-        <h3>Replied within five minutes</h3>
-        <p>
-          Only 9% of brokerages in the same Roof AI test replied within five minutes. Results
-          describe that sample.
-        </p>
-        <a href="https://www.roofai.com/blog/lead-response-time">See the test and methodology ↗</a>
       </article>
     </div>
   </div>
 </section>
 <section
   *ngIf="section === 'comparison'"
-  id="why-blackpenguin"
+  id="results"
   class="chapter light"
-  aria-labelledby="why-title"
+  aria-labelledby="results-title"
 >
   <div class="container">
-    <p class="eyebrow">Why Black Penguin</p>
-    <h2 id="why-title">Built around the journey.<br /><span>Not just one part.</span></h2>
+    <p class="eyebrow">Results with Black Penguin</p>
+    <h2 id="results-title">Measure what matters.<br /><span>Replies. Booked meetings.</span></h2>
     <p class="intro">
-      Choose the role you need technology to play. This is a comparison of approaches; individual
-      CRM and AI products vary.
+      Published response benchmarks provide context. Black Penguin results will be reported from
+      matched customer pilots; verified customer results are not yet published.
     </p>
+    <p class="table-hint">Scroll the table to see all measurements.</p>
     <div
       class="comparison"
       role="region"
-      aria-label="Comparison of platform approaches"
+      aria-label="Response benchmarks and Black Penguin measurement definitions"
       tabindex="0"
     >
       <table>
         <caption>
-          Builder CRM · generic AI agent · Black Penguin
+          Industry context and how we measure Black Penguin · not a measured performance comparison
         </caption>
         <thead>
           <tr>
-            <th scope="col">Approach</th>
-            <th scope="col">Primary role</th>
-            <th scope="col">What to evaluate</th>
+            <th scope="col">Metric</th>
+            <th scope="col">Benchmark or baseline</th>
+            <th scope="col">Black Penguin measurement</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Builder CRM</th>
-            <td>A system of record for the sales team.</td>
-            <td>How lead records connect to timely conversations and follow-up.</td>
+            <th scope="row">Average first-response time</th>
+            <td>15.3 hours · historical WAV Group sample (2013; published 2014)</td>
+            <td>Time from lead receipt to first meaningful reply</td>
           </tr>
           <tr>
-            <th scope="row">Generic AI agent</th>
-            <td>A configurable conversational assistant.</td>
-            <td>
-              How much real estate context, qualification logic and appointment routing you must
-              configure.
-            </td>
+            <th scope="row">Unanswered within 24 hours</th>
+            <td>68% · Pied Piper’s 2026 brokerage web sample</td>
+            <td>Eligible leads with no meaningful reply in 24 hours ÷ eligible leads</td>
           </tr>
           <tr>
-            <th scope="row">Black Penguin</th>
-            <td>
-              A real estate workflow connecting project knowledge, qualification and appointment
-              coordination.
-            </td>
-            <td>Fit with your projects, messaging providers, calendars and human handoffs.</td>
+            <th scope="row">Lead-to-booked-meeting rate</th>
+            <td>Matched pilot baseline; no comparable market average verified</td>
+            <td>Unique eligible leads with a confirmed booking ÷ unique eligible campaign leads</td>
           </tr>
         </tbody>
       </table>
     </div>
     <p class="note">
-      Provider setup is required. We’ll review integration fit during your demonstration.
+      The studies cover brokerage inquiries, not matched developer campaign leads. Pied Piper counts
+      any response; Black Penguin’s metric requires a meaningful reply. These measures are not
+      directly comparable.
+    </p>
+    <p class="note">
+      A customer case will match the project or campaign, lead eligibility, booking definition and
+      follow-up window, with dates and sample sizes for both groups.
     </p>
   </div>
 </section>

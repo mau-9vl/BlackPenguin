@@ -182,3 +182,17 @@ h2 {
     outline-color: Highlight;
   }
 }
+
+.journey-path {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 20px;
+  margin-top: 32px;
+  color: #b0b0b5;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.journey-path span[aria-hidden] {
+  color: brand.$amber;
+}

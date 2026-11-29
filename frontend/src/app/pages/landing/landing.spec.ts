@@ -71,10 +71,23 @@ describe('Public website conversion flow', () => {
     const links = Array.from(fixture.nativeElement.querySelectorAll('a')).map((a: any) =>
       a.getAttribute('href'),
     );
-    ['/login', '/legal/privacy', '/legal/terms', '/legal/data-deletion'].forEach((path) =>
+    ['/login', '/register', '/legal/privacy', '/legal/terms', '/legal/data-deletion'].forEach((path) =>
       expect(links).toContain(path),
     );
     expect(fixture.nativeElement.querySelectorAll('h1')).toHaveLength(1);
     expect(fixture.nativeElement.querySelector('label[for="demo-email"]')).toBeTruthy();
   });
+  it('links the hero to the workflow and keeps benchmark context separate from product claims', async () => {
+    const fixture = await setup('');
+    const page: HTMLElement = fixture.nativeElement;
+    const workflowLink = page.querySelector<HTMLAnchorElement>('.hero-actions a');
+    expect(workflowLink?.getAttribute('href')).toBe('#how-it-works');
+    const workflow = page.querySelector('#how-it-works');
+    expect(workflow?.querySelector('#product-demo')).toBeTruthy();
+    expect(workflow?.querySelector('button[aria-label="Play product demo"]')).toBeNull();
+    expect(page.querySelector('.comparison table tbody')?.children.length).toBe(3);
+    expect(page.querySelector('#results')?.textContent).toContain('verified customer results are not yet published');
+    expect(page.textContent).not.toContain('2,000');
+  });
+
 });

@@ -1,9 +1,10 @@
-<section class="product-showcase" aria-label="AI agent network and product preview">
+<section class="product-showcase" aria-label="The AI sales team behind each booked meeting">
   <div class="workflow-visual">
     <div class="network-heading">
-      <h3 class="network-title">Every lead.<br /><span>Multiple AI agents.</span></h3>
+      <h3 class="network-title">One sales team.<br /><span>Working on every lead.</span></h3>
       <p class="network-intro">
-        Working together for a better conversation—and the right next step toward conversion.
+        Specialist AI agents bring project knowledge, buyer qualification, follow-up and booking
+        into one connected workflow.
       </p>
     </div>
     <figure
@@ -168,76 +169,5 @@
         <p>Use role-based access, review extracted information, and manage project readiness.</p>
       </div>
     </div>
-    <figure class="product-preview">
-      <div class="product-frame">
-        <div class="frame-bar">
-          <span class="frame-brand">Black Penguin</span><span>Project onboarding</span
-          ><span class="frame-demo">Demo data</span>
-        </div>
-        <div class="preview-media">
-          <img
-            src="/marketing/onboarding-demo-cover.webp"
-            width="1440"
-            height="936"
-            alt="BlackPenguin project onboarding with the BP Onboarding orb, website input, and four setup steps."
-            fetchpriority="high"
-            decoding="async"
-          />
-
-          <div
-            id="demo-video-notice"
-            class="demo-video-notice"
-            *ngIf="demoNoticeVisible"
-            role="status"
-          >
-            <p>Demo video coming soon.</p>
-            <a href="#waitlist">Book a guided demo <span aria-hidden="true">↗</span></a>
-            <button
-              type="button"
-              aria-label="Close demo video message"
-              (click)="demoNoticeVisible = false; demoPlay.focus()"
-            >
-              ×
-            </button>
-          </div>
-        </div>
-        <div class="demo-player-controls" role="group" aria-label="Demo player controls">
-          <button class="player-control" type="button" disabled aria-label="Shuffle demos">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M3 6h2c5 0 9 12 14 12h2M17 14l4 4-4 4M3 18h2c2 0 4-2 6-6s5-6 8-6h2M17 2l4 4-4 4"
-              />
-            </svg>
-          </button>
-          <button class="player-control" type="button" disabled aria-label="Previous demo">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path class="filled" d="M5 4h3v16H5zM19 4v16L8 12z" />
-            </svg>
-          </button>
-          <button
-            class="preview-play"
-            #demoPlay
-            type="button"
-            aria-label="Play product demo"
-            [attr.aria-expanded]="demoNoticeVisible"
-            aria-controls="demo-video-notice"
-            (click)="demoNoticeVisible = !demoNoticeVisible"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13l10-6.5z" /></svg>
-          </button>
-          <button class="player-control" type="button" disabled aria-label="Next demo">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path class="filled" d="M16 4h3v16h-3zM5 4l11 8-11 8z" />
-            </svg>
-          </button>
-          <button class="player-control" type="button" disabled aria-label="Repeat demo">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 9V7a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h10M14 15l4 4-4 4" />
-            </svg>
-          </button>
-        </div>
-      </div>
-      <figcaption>Product preview · demonstration data</figcaption>
-    </figure>
   </div>
 </section>

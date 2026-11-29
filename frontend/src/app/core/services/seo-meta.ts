@@ -7,7 +7,7 @@ import { filter } from 'rxjs/operators';
 @Injectable({ providedIn: 'root' })
 export class SeoMetaService {
   private readonly publicPages: Record<string, { title: string; description: string }> = {
-    '/': { title: 'Black Penguin AI | Autonomous Real Estate Lead Conversion', description: 'Black Penguin helps real estate developers qualify Meta leads, continue conversations by SMS, route appointments and prepare Sales teams with traceable AI intelligence.' },
+    '/': { title: 'Black Penguin | Turn your leads into booked meetings', description: 'Black Penguin is the AI sales team for real estate developers. Follow up with campaign leads, qualify buyers, and book meetings and property tours.' },
     '/legal/privacy': { title: 'Privacy Policy | Black Penguin AI', description: 'Learn how Black Penguin AI handles personal information, lead data and platform usage.' },
     '/legal/terms': { title: 'Terms and Conditions | Black Penguin AI', description: 'Review the terms governing use of the Black Penguin AI platform.' },
     '/legal/data-deletion': { title: 'User Data Deletion | Black Penguin AI', description: 'Request deletion of personal information handled by Black Penguin AI, including data received from connected Meta services.' },

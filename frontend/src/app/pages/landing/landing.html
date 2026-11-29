@@ -39,73 +39,52 @@
         ></video>
       </div>
       <div class="hero-copy container">
-        <p class="eyebrow hero-eyebrow">Autonomous real estate lead conversion</p>
+        <p class="eyebrow hero-eyebrow">The AI sales team for real estate developers</p>
         <h1 id="hero-title">
-          From first interest.<br /><span class="muted">To the next meeting.</span>
+          Turn your leads into<br /><span class="muted">booked meetings.</span>
         </h1>
         <p class="hero-intro">
-          Turn real estate enquiries into informed conversations.<br class="desktop-break" />
-          Qualify prospects. Coordinate appointments. Keep your team connected.
+          Black Penguin is the AI sales team for real estate developers. It follows up with leads
+          from your campaigns, qualifies buyers, and books meetings and property tours on your
+          calendar.
         </p>
         <div class="hero-actions">
           <button class="button" (click)="requestDemo()">
             Book a demo <span aria-hidden="true">↗</span>
           </button>
-          <button class="text-link" type="button" disabled aria-describedby="text-demo-note">
-            Text our agent <span aria-hidden="true">↗</span>
-          </button>
+          <a class="text-link" href="#how-it-works">See how it works</a>
         </div>
-        <p
-          id="text-demo-note"
-          class="eyebrow"
-          style="font-size: 14px; color: #a1a1a6; margin-top: 16px"
-        >
-          Live text demo coming soon.
-        </p>
       </div>
     </div>
   </section>
 
-  <app-product-showcase></app-product-showcase>
-
-  <app-landing-details section="proof"></app-landing-details>
-
   <section class="problem light-chapter" aria-labelledby="problem-title">
-    <p class="trusted-statement container">
-      Trusted by more than <strong>2,000</strong> Top Real Estate projects in
-      <span class="trusted-regions" aria-label="USA and Latin America">
-        <span
-          aria-hidden="true"
-          class="trusted-letter"
-          *ngFor="let letter of 'USA and Latin America'.split(''); let i = index"
-          [style.--letter-index]="i"
-          >{{ letter === ' ' ? ' ' : letter }}</span
-        >
-      </span>
-    </p>
     <div class="container split-intro">
       <div #reveal>
-        <p class="eyebrow">The opportunity</p>
+        <p class="eyebrow">The problem</p>
         <h2 id="problem-title">
-          You’re on a tour.<br /><span class="secondary">Your next lead is waiting.</span>
+          You paid for the lead.<br /><span class="secondary">Don’t lose it waiting to reply.</span>
         </h2>
       </div>
       <div class="editorial-copy" #reveal>
         <p>
-          When your sales team is showing a property, a new enquiry still needs an answer. By the
-          time the tour ends, that buyer may have moved on.
+          When your sales team is on a tour or off the clock, new leads still have questions. By the
+          time someone follows up, the buyer may have moved on.
         </p>
-        <p>Without a clear handoff, reps repeat questions and buyers repeat themselves.</p>
       </div>
     </div>
   </section>
 
-  <app-product-journey></app-product-journey>
+  <app-landing-details section="proof"></app-landing-details>
 
   <app-conversation-phones></app-conversation-phones>
 
+  <app-product-journey></app-product-journey>
+
   <app-landing-details id="soluciones" section="comparison"></app-landing-details>
-  <app-landing-details section="partners"></app-landing-details>
+
+  <app-product-showcase></app-product-showcase>
+
   <app-landing-details section="faq"></app-landing-details>
 
   <section id="waitlist" class="demo-section light-chapter" aria-labelledby="demo-title">

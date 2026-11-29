@@ -1,10 +1,20 @@
 <section id="how-it-works" class="workflow-section container" aria-labelledby="workflow-title">
   <div class="section-heading">
-    <p class="eyebrow">The connected journey</p>
-    <h2 id="workflow-title">A clearer path.<br /><span class="muted">At every step.</span></h2>
+    <p class="eyebrow">How it works</p>
+    <h2 id="workflow-title">
+      From campaign lead<br /><span class="muted">to booked meeting.</span>
+    </h2>
   </div>
+  <p class="journey-path" aria-label="Campaign lead, reply and qualify, book, hand off">
+    <span>Campaign lead</span><span aria-hidden="true">→</span> <span>Reply &amp; qualify</span
+    ><span aria-hidden="true">→</span> <span>Book</span><span aria-hidden="true">→</span
+    ><span>Hand off</span>
+  </p>
   <div class="workflow-layout">
-    <ol class="workflow-timeline" aria-label="Capture, qualify and book">
+    <ol
+      class="workflow-timeline"
+      aria-label="Set up your project, connect campaigns and book meetings"
+    >
       <li
         *ngFor="let step of workflow"
         class="timeline-step"
@@ -20,4 +30,5 @@
       </li>
     </ol>
   </div>
+  <app-demo-preview></app-demo-preview>
 </section>

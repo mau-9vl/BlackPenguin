@@ -1,33 +1,33 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { DemoPreviewComponent } from '../demo-preview/demo-preview';
 @Component({
   selector: 'app-product-journey',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, DemoPreviewComponent],
   templateUrl: './product-journey.html',
   styleUrl: './product-journey.scss',
 })
 export class ProductJourneyComponent {
   readonly workflow = [
     {
-      label: 'Capture',
-      title: 'Every enquiry, in context.',
+      label: 'Project setup',
+      title: 'Tell us about your project.',
       description:
-        'Connect Meta lead forms to the right project. Bring prospect details into a shared workspace, ready for the next conversation.',
+        'Chat with our AI, share your website or project materials, and review what it learned.',
       icon: '01',
     },
     {
-      label: 'Qualify',
-      title: 'A conversation with a purpose.',
-      description:
-        'Use project knowledge to answer questions, understand buyer needs, and keep qualification and conversation history together.',
+      label: 'Campaigns & calendar',
+      title: 'Connect your campaigns and calendar.',
+      description: 'Connect Meta lead forms and your team’s booking calendar.',
       icon: '02',
     },
     {
-      label: 'Book',
-      title: 'The next step, connected.',
+      label: 'Booking & handoff',
+      title: 'See new meetings on your calendar.',
       description:
-        'Coordinate property appointments and route the handoff to your sales team, with the context they need to continue.',
+        'Black Penguin books meetings and tours and passes the conversation history to your team.',
       icon: '03',
     },
   ];

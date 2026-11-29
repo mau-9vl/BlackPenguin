@@ -10,7 +10,6 @@ import { LivingNetworkDirective } from '../product-journey/living-network.direct
   styleUrl: './product-showcase.scss',
 })
 export class ProductShowcaseComponent {
-  demoNoticeVisible = false;
   selectedAgent = 0;
   networkPaused = false;
   readonly agents = [
