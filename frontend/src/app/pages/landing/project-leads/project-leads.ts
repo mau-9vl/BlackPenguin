@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
 
 @Component({
   selector: 'app-project-leads',
@@ -9,6 +9,47 @@ import { Component } from '@angular/core';
   styleUrl: './project-leads.scss',
 })
 export class ProjectLeadsComponent {
+  readonly activeLead = signal(0);
+  pointerActive = false;
+  keyboardActive = false;
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly destroyRef = inject(DestroyRef);
+
+  constructor() {
+    afterNextRender(() => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let timer: ReturnType<typeof setInterval> | undefined;
+      const stop = () => {
+        clearInterval(timer);
+        timer = undefined;
+      };
+      const start = () => {
+        if (timer) return;
+        timer = setInterval(() => {
+          if (!document.hidden && !this.pointerActive && !this.keyboardActive) {
+            this.activeLead.update((index) => (index + 1) % this.leads.length);
+          }
+        }, 3600);
+      };
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry?.isIntersecting) start();
+          else stop();
+        },
+        { threshold: 0.2 },
+      );
+      observer.observe(this.host.nativeElement.querySelector('.lead-list')!);
+      this.destroyRef.onDestroy(() => {
+        stop();
+        observer.disconnect();
+      });
+    });
+  }
+
+  highlightLead(index: number): void {
+    this.activeLead.set(index);
+  }
+
   readonly leads = [
     {
       name: 'Sofia Martinez',
@@ -18,7 +59,7 @@ export class ProjectLeadsComponent {
     },
     {
       name: 'James Carter',
-      interest: 'Looking for a two-bedroom home',
+      interest: 'Interested in a Type B apartment',
       detail: 'Balcony preferred · Budget $850k–$950k',
       stage: 'Qualified',
     },
@@ -36,7 +77,7 @@ export class ProjectLeadsComponent {
     },
     {
       name: 'Camila Torres',
-      interest: 'Looking for a three-bedroom home',
+      interest: 'Interested in a Type C apartment',
       detail: 'Family home · Moving within six months',
       stage: 'Qualified',
     },

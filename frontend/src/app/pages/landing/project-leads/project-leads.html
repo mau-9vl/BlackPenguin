@@ -21,6 +21,8 @@
           <p class="project-tagline">Ocean views. A new place to call home.</p>
           <div class="inventory">
             <div><strong>121</strong><span>Type A apartments</span></div>
+            <div><strong>84</strong><span>Type B apartments</span></div>
+            <div><strong>56</strong><span>Type C apartments</span></div>
             <div><strong>13</strong><span>Penthouses</span></div>
           </div>
         </article>
@@ -51,7 +53,16 @@
         <span>Meet your next buyers</span><span>Sample lead activity</span>
       </div>
       <ol class="lead-list" aria-label="Fictional leads for Miami Residences">
-        <li *ngFor="let lead of leads; let index = index" class="lead-row" tabindex="0">
+        <li
+          *ngFor="let lead of leads; let index = index"
+          class="lead-row"
+          tabindex="0"
+          [class.is-active]="activeLead() === index"
+          (mouseenter)="highlightLead(index); pointerActive = true"
+          (mouseleave)="pointerActive = false"
+          (focusin)="highlightLead(index); keyboardActive = true"
+          (focusout)="keyboardActive = false"
+        >
           <div class="lead-person">
             <h4>{{ lead.name }}</h4>
             <p>{{ lead.interest }}</p>
