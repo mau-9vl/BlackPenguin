@@ -29,7 +29,7 @@ export class ProjectLeadsComponent {
           if (!document.hidden && !this.pointerActive && !this.keyboardActive) {
             this.activeLead.update((index) => (index + 1) % this.leads.length);
           }
-        }, 3600);
+        }, 6000);
       };
       const observer = new IntersectionObserver(
         ([entry]) => {
