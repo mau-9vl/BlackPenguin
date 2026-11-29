@@ -1,3 +1,4 @@
+import { ProjectLeadsComponent } from './project-leads/project-leads';
 import { ConversationPhonesComponent } from './conversation-phones/conversation-phones';
 import { LandingDetailsComponent } from './landing-details/landing-details';
 import { ProductShowcaseComponent } from './product-showcase/product-showcase';
@@ -31,6 +32,7 @@ import { API_V1_URL } from '../../core/config/api.config';
     ProductShowcaseComponent,
     ConversationPhonesComponent,
     LandingDetailsComponent,
+    ProjectLeadsComponent,
   ],
   templateUrl: './landing.html',
   styleUrl: './landing.scss',

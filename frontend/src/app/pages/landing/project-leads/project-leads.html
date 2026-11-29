@@ -1,0 +1,71 @@
+<section class="project-section" aria-labelledby="project-story-title">
+  <div class="project-container">
+    <div class="story-heading">
+      <div>
+        <p class="eyebrow">The problem</p>
+        <h2 id="project-story-title">
+          You paid for the lead.<br /><span>Don’t lose it waiting to reply.</span>
+        </h2>
+      </div>
+      <p class="story-copy">
+        When your sales team is on a tour or off the clock, new leads still have questions. By the
+        time someone follows up, the buyer may have moved on.
+      </p>
+    </div>
+
+    <div class="project-board" aria-label="Miami Residences illustrative project and lead activity">
+      <div class="board-summary">
+        <article class="project-card">
+          <div class="card-topline"><span>Featured project</span><span>Miami, Florida</span></div>
+          <h3>Miami<br />Residences<span class="title-period">.</span></h3>
+          <p class="project-tagline">Ocean views. A new place to call home.</p>
+          <div class="inventory">
+            <div><strong>121</strong><span>Type A apartments</span></div>
+            <div><strong>13</strong><span>Penthouses</span></div>
+          </div>
+        </article>
+        <article class="meta-card">
+          <div class="card-topline">
+            <span>Meta campaign snapshot</span><span class="sample-badge">Demo data</span>
+          </div>
+          <div class="lead-total"><strong>847</strong><span>campaign leads</span></div>
+          <div class="campaign-stats">
+            <div>
+              <strong>54<span>%</span></strong
+              ><span>Men</span>
+            </div>
+            <div>
+              <strong>46<span>%</span></strong
+              ><span>Women</span>
+            </div>
+            <div><strong>127</strong><span>Bookings</span></div>
+          </div>
+          <p class="stats-note">Illustrative audience split and bookings · not customer results</p>
+        </article>
+      </div>
+      <div class="activity-strip" aria-hidden="true">
+        <span>Meta campaign leads</span><i>✦</i><span>Reply &amp; qualify</span><i>✦</i
+        ><span>Book a meeting</span><i>✦</i><span>Hand off to your team</span>
+      </div>
+      <div class="list-heading">
+        <span>Meet your next buyers</span><span>Sample lead activity</span>
+      </div>
+      <ol class="lead-list" aria-label="Fictional leads for Miami Residences">
+        <li *ngFor="let lead of leads; let index = index" class="lead-row" tabindex="0">
+          <div class="lead-person">
+            <h4>{{ lead.name }}</h4>
+            <p>{{ lead.interest }}</p>
+          </div>
+          <div class="lead-context">
+            <span class="lead-stage">{{ lead.stage }}</span>
+            <p>{{ lead.detail }}</p>
+          </div>
+          <span class="lead-number" aria-hidden="true">{{ index + 1 | number: '2.0-0' }}</span>
+        </li>
+      </ol>
+      <p class="demo-disclosure">
+        Illustrative project · all names, inventory, audience statistics and bookings are fictional.
+      </p>
+    </div>
+  </div>
+</section>
