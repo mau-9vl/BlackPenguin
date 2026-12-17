@@ -1,0 +1,293 @@
+/* Quiet, neutral workspace surfaces; navigation structure stays intact. */
+.bp-client-app {
+  --app-canvas: #eaeae7;
+  --app-surface: #f8f8f6;
+  --app-surface-subtle: #eeeeeb;
+  --app-surface-hover: #e4e4df;
+  --app-glass: #f5f5f2;
+  --app-glass-border: #ffffff;
+  --app-ink: #232522;
+  --app-muted: #6b6e67;
+  --app-border: #d6d8d1;
+  --app-shadow: 0 4px 14px rgb(30 34 25 / 4%);
+  background: var(--app-canvas) !important;
+  .client-sidebar {
+    background: #f4f4f1;
+    border-right: 1px solid var(--app-border);
+    box-shadow: 3px 0 16px rgb(30 34 25 / 3%);
+  }
+  .client-brand-row {
+    background: transparent;
+  }
+  &.sidebar-collapsed:not(.mobile-nav-open) .client-sidebar {
+    width: 68px;
+    min-width: 68px;
+  }
+  #client-main {
+    background: var(--app-canvas) !important;
+  }
+  .client-top-actions {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    box-shadow: 0 2px 6px rgb(30 34 25 / 3%);
+    border-radius: 10px;
+  }
+  #client-main .client-page-title {
+    color: var(--app-ink) !important;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    text-transform: none;
+  }
+  .dashboard-page {
+    --app-card-background: var(--app-surface);
+    --app-card-border: var(--app-border);
+    --app-card-shadow: inset 0 1px #ffffff, 0 5px 16px rgb(30 34 25 / 4%);
+    --app-card-blur: none;
+  }
+  app-dashboard .app-panel {
+    border-radius: 12px;
+    box-shadow: var(--app-card-shadow);
+    backdrop-filter: none;
+  }
+  app-dashboard .app-panel-heading {
+    padding: 18px 22px;
+  }
+  app-dashboard .app-panel-heading h2 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  app-dashboard .app-panel-heading h2::before {
+    display: none;
+  }
+  app-dashboard .metric-grid {
+    gap: 16px;
+  }
+  app-dashboard app-metric article {
+    padding: 20px 22px 12px;
+    border-radius: 12px;
+    box-shadow: var(--app-card-shadow);
+  }
+  app-dashboard .metric-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  app-dashboard .metric-heading p {
+    color: var(--app-muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  app-dashboard .metric-icon {
+    color: var(--app-muted);
+    font-size: 18px;
+  }
+  app-dashboard .metric-value {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+  }
+  app-dashboard .metric-value strong {
+    font-size: 48px;
+    font-weight: 400;
+    letter-spacing: -0.055em;
+    line-height: 1.15;
+    margin: 18px 0 4px;
+  }
+  app-dashboard .metric-value small {
+    min-height: 36px;
+    font-size: 11px;
+  }
+  app-dashboard .metric-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--app-border);
+    padding-top: 10px;
+    margin-top: 10px;
+    min-height: 36px;
+    color: var(--app-muted);
+    font-size: 11px;
+  }
+  app-dashboard .metric-link:hover {
+    color: var(--app-accent);
+  }
+  app-dashboard .metrics-timestamp {
+    margin: 10px 0 20px;
+  }
+  app-dashboard .dashboard-grid {
+    margin-top: 20px;
+    gap: 20px;
+  }
+  app-dashboard .dashboard-primary,
+  app-dashboard .dashboard-secondary {
+    gap: 20px;
+  }
+  app-dashboard app-empty-state .material-symbols-outlined {
+    color: var(--app-muted);
+  }
+}
+.bp-client-app[data-theme='dark'] {
+  --app-canvas: #1d1f1d;
+  --app-surface: #252825;
+  --app-surface-subtle: #2c302c;
+  --app-glass: #252825;
+  --app-border: #3b403b;
+  --app-ink: #eceee8;
+  --app-muted: #a5aba1;
+  .client-sidebar {
+    background: #252825;
+  }
+  .dashboard-page {
+    --app-card-shadow: 0 4px 14px rgb(0 0 0 / 8%);
+  }
+}
+@media (max-width: 600px) {
+  .bp-client-app app-dashboard app-metric article {
+    padding: 16px 14px 10px;
+  }
+  .bp-client-app app-dashboard .metric-value strong {
+    font-size: 38px;
+  }
+}
+@media (max-width: 600px) {
+  .bp-client-app #client-main .dashboard-page .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .bp-client-app app-dashboard .metric-heading {
+    align-items: start;
+    gap: 6px;
+  }
+  .bp-client-app app-dashboard .metric-heading p {
+    min-height: 36px;
+  }
+  .bp-client-app app-dashboard .metric-value small {
+    min-height: 48px;
+  }
+}
+
+/* Shared materials for projects, company, conversations, leads, team and schedule. */
+.bp-client-app:not([data-theme='dark']) {
+  --app-canvas: #eaeae7;
+  --app-surface-subtle: #eeeeeb;
+  --app-surface-hover: #e4e4df;
+  --app-border: #d6d8d1;
+  --app-muted: #6b6e67;
+}
+.bp-client-app {
+  --app-radius: 12px;
+  --app-card-background: var(--app-surface);
+  --app-card-border: var(--app-border);
+  --app-card-shadow: 0 4px 16px rgb(30 34 25 / 4%);
+  --app-card-blur: none;
+  --app-control-border: #b8bdb2;
+
+  #client-main .client-page-title {
+    font-size: 23px !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.035em !important;
+    text-transform: none;
+  }
+  #client-main
+    :is(
+      .bp-brand-card,
+      .app-panel,
+      .liquid-glass,
+      app-company-overview .metric,
+      app-company-overview .panel,
+      app-company-overview .company-hero,
+      app-marketing .meta-state,
+      app-marketing .metrics > article,
+      app-marketing .board,
+      app-sales .metrics > article,
+      app-sales .calendar,
+      app-sales .workspace > aside,
+      app-sales .layout > .project,
+      app-sales .layout > .detail,
+      app-project-list .grid > div,
+      app-company-users .grid > div,
+      app-company-users .team-administrator,
+      app-agent .conversation,
+      app-agent .context,
+      app-agent .setup-card,
+      app-leads .leads-feed,
+      app-leads .workspace > aside
+    ) {
+    background: var(--app-surface) !important;
+    color: var(--app-ink) !important;
+    border: 1px solid var(--app-border) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--app-card-shadow) !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  #client-main :is(.bp-brand-card, .liquid-glass)::before {
+    display: none;
+  }
+  #client-main :is(.app-panel-heading, .panel-heading) h2 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--app-ink);
+  }
+  #client-main :is(.app-table, table) {
+    color: var(--app-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  #client-main .app-table thead {
+    background: var(--app-surface-subtle);
+  }
+  #client-main .app-table th {
+    color: var(--app-muted);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    font-weight: 500;
+  }
+  #client-main .app-table :is(th, td) {
+    border-color: var(--app-border);
+  }
+  #client-main .app-table tbody tr:hover {
+    background: var(--app-surface-hover);
+  }
+  #client-main :is(input:not([type='checkbox']):not([type='radio']), textarea, select) {
+    box-shadow: inset 0 1px 2px rgb(30 34 25 / 3%);
+  }
+  #client-main :is(input, textarea):disabled {
+    background: var(--app-surface-subtle) !important;
+    color: var(--app-muted) !important;
+  }
+  #client-main :is(app-marketing, app-sales) .metrics strong {
+    font-size: 36px;
+    font-weight: 400;
+    letter-spacing: -0.045em;
+  }
+  #client-main .app-button {
+    border-radius: 8px;
+  }
+  #client-main app-onboarding-welcome .url-row {
+    background: var(--app-surface) !important;
+    border: 1px solid var(--app-control-border) !important;
+    border-radius: 12px;
+    padding: 8px 10px;
+    box-shadow: var(--app-card-shadow);
+  }
+  #client-main app-onboarding-welcome .url-row input {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none;
+    color: var(--app-ink) !important;
+  }
+  #client-main app-onboarding-welcome .url-row:focus-within {
+    outline: 2px solid var(--app-accent);
+    outline-offset: 3px;
+  }
+  #client-main app-onboarding-welcome .url-row.invalid {
+    border-color: var(--app-danger) !important;
+  }
+}
+.bp-client-app[data-theme='dark'] {
+  --app-control-border: #656e62;
+}

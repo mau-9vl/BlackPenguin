@@ -7,15 +7,6 @@
   [class.onboarding-layout]="isClientOnboarding"
   class="flex h-screen bg-black text-white font-sans overflow-hidden"
 >
-  <div
-    *ngIf="userRole !== 'superadmin'"
-    class="client-starfield"
-    [class.is-paused]="backgroundPaused"
-    aria-hidden="true"
-  >
-    <span class="star-layer stars-far"></span><span class="star-layer stars-mid"></span
-    ><span class="star-layer stars-near"></span>
-  </div>
   <a *ngIf="userRole !== 'superadmin'" class="client-skip" href="#client-main">Skip to workspace</a>
   <button
     *ngIf="userRole !== 'superadmin' && mobileNavOpen"

@@ -3,15 +3,13 @@
 @use './app/shared/theme/client-shell';
 @use './app/shared/theme/client-workflows';
 @use './app/shared/theme/client-polish';
-@use './app/shared/theme/dashboard-cards';
-@use './app/shared/theme/client-starfield';
 @use './app/shared/theme/client-section-titles';
-@use './app/shared/theme/client-input-effects';
 @use './app/shared/theme/landing-header';
 @use './app/shared/theme/landing-demo-footer';
 @use './app/shared/theme/landing-showcase-layout';
 @use './app/shared/theme/landing-phone-layout';
 @use './app/shared/theme/client-compact-header';
+@use './app/shared/theme/client-premium';
 @use './app/shared/ui/timezone-select/timezone-panel';
 
 @tailwind base;
