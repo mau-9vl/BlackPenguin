@@ -12,6 +12,7 @@ import {
   ViewChild,
   ViewChildren,
   QueryList,
+  signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -36,6 +37,13 @@ import { API_V1_URL } from '../../core/config/api.config';
   styleUrl: './landing.scss',
 })
 export class LandingComponent implements AfterViewInit, OnDestroy {
+  readonly headerScrolled = signal(typeof window !== 'undefined' && window.scrollY > 24);
+
+  @HostListener('window:scroll')
+  updateHeaderBackground(): void {
+    this.headerScrolled.set(window.scrollY > 24);
+  }
+
   readonly backgroundVideoSrc =
     'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4';
   backgroundMotionAllowed =

@@ -216,3 +216,59 @@ app-landing .hero .hero-eyebrow {
     -webkit-text-fill-color: currentColor;
   }
 }
+
+/* Keep the hero message and calls to action together. */
+app-landing .hero-stage.hero-stage {
+  padding-top: 152px;
+  padding-bottom: 64px;
+}
+app-landing .hero-copy h1 {
+  margin-top: 20px;
+}
+app-landing .hero-copy .hero-intro {
+  margin-top: 20px;
+  max-width: 680px;
+}
+app-landing .hero-copy .hero-actions {
+  margin-top: 24px;
+  gap: 24px;
+}
+@media (max-width: 1068px) {
+  app-landing .hero-stage.hero-stage {
+    padding-top: 136px;
+  }
+}
+@media (max-width: 734px) {
+  app-landing .hero-stage.hero-stage {
+    padding-top: 120px;
+    padding-bottom: 56px;
+  }
+  app-landing .hero-copy h1 {
+    margin-top: 16px;
+  }
+  app-landing .hero-copy .hero-intro {
+    margin-top: 18px;
+  }
+  app-landing .hero-copy .hero-actions {
+    gap: 8px;
+  }
+}
+
+/* Keep account actions accessible throughout the landing page. */
+app-landing .site-header.site-header {
+  position: fixed;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+app-landing .site-header.site-header.is-scrolled {
+  background: rgb(10 10 12 / 92%);
+  border-bottom-color: rgb(255 255 255 / 8%);
+}
+@media (prefers-reduced-motion: reduce) {
+  app-landing .site-header.site-header {
+    transition: none;
+  }
+}
